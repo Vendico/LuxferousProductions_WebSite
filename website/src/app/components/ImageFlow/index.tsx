@@ -38,14 +38,13 @@ export function ImageFlow(props: { slides: IImageFlowSlide[] }) {
 
   return (
     <SlidesWrapper>
+      <button onClick={() => dispatch({ type: 'PREV' })}>‹</button>
+      <button onClick={() => dispatch({ type: 'NEXT' })}>›</button>
       <Slides>
-        <button onClick={() => dispatch({ type: 'PREV' })}>‹</button>
-
         {[...slides, ...slides, ...slides].map((slide, i) => {
           let offset = slides.length + (state.slideIndex - i);
           return <Slide slide={slide} offset={offset} key={i} />;
         })}
-        <button onClick={() => dispatch({ type: 'NEXT' })}>›</button>
       </Slides>
     </SlidesWrapper>
   );
@@ -58,6 +57,38 @@ const SlidesWrapper = styled.div`
 
 const Slides = styled.div`
   display: grid;
+  justify-content: center;
+  width: 90vw;
+  overflow: hidden;
+
+  @media only screen and (min-width: 320px) {
+    //selectors
+  }
+
+  @media only screen and (min-width: 480px) {
+    //selectors
+  }
+
+  /* Mobile phones/Tablets/Phablets ------- */
+  @media only screen and (min-width: 600px) {
+    //selectors
+  }
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 800px) {
+    //selectors
+  }
+
+  /* Desktop/Laptops ----------- */
+  @media only screen and (min-width: 1024px) {
+    //selectors
+  }
+
+  /* Desktop/Laptops ----------- */
+  @media only screen and (min-width: 1200px) {
+    //selectors
+  }
+
   > .slide {
     grid-area: 1 / -1;
   }

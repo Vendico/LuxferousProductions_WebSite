@@ -29,9 +29,38 @@ export function Nav() {
 const Wrapper = styled.nav`
   display: flex;
   margin-right: -1rem;
+
+  @media only screen and (min-width: 320px) {
+    margin-right: 0;
+  }
+
+  @media only screen and (min-width: 480px) {
+    //selectors
+  }
+
+  /* Mobile phones/Tablets/Phablets ------- */
+  @media only screen and (min-width: 600px) {
+    //selectors
+  }
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 800px) {
+    margin-right: -1rem;
+  }
+
+  /* Desktop/Laptops ----------- */
+  @media only screen and (min-width: 1024px) {
+    //selectors
+  }
+
+  /* Desktop/Laptops ----------- */
+  @media only screen and (min-width: 1200px) {
+    //selectors
+  }
 `;
 
 const Item = styled.a`
+  align-items: center;
   color: ${p => p.theme.primary};
   cursor: pointer;
   text-decoration: none;
@@ -39,7 +68,7 @@ const Item = styled.a`
   padding: 0.25rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;
-  align-items: center;
+  white-space: nowrap;
 
   &:hover {
     opacity: 0.8;
@@ -51,5 +80,33 @@ const Item = styled.a`
 
   .icon {
     margin-right: 0.25rem;
+  }
+
+  @media only screen and (min-width: 320px) {
+    //selectors
+  }
+
+  @media only screen and (min-width: 480px) {
+    //selectors
+  }
+
+  /* Mobile phones/Tablets/Phablets ------- */
+  @media only screen and (min-width: 600px) {
+    //selectors
+  }
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 800px) {
+    //selectors
+  }
+
+  /* Desktop/Laptops ----------- */
+  @media only screen and (min-width: 1024px) {
+    //selectors
+  }
+
+  /* Desktop/Laptops ----------- */
+  @media only screen and (min-width: 1200px) {
+    //selectors
   }
 `;

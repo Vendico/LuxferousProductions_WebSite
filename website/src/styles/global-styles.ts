@@ -4,8 +4,8 @@ import { StyleConstants } from './StyleConstants';
 export const GlobalStyle = createGlobalStyle`
   html,
   body {
-    height: 100%;
-    width: 100%;
+    // width: 900px;
+    // min-height: 800px;
     line-height: 1.5;
   }
 
@@ -32,5 +32,39 @@ export const GlobalStyle = createGlobalStyle`
   .icon {
     width: 1.5rem;
     height: 1.5rem;
+  }
+
+  @media only screen and (min-width : 320px) {
+    // body {
+    //   width: 320px;
+    // }
+  }
+
+  @media only screen and (min-width : 375px) {
+    //selectors
+  }
+
+  @media only screen and (min-width : 480px) {
+    //selectors
+  }
+
+  /* Mobile phones/Tablets/Phablets ------- */
+    @media only screen and (min-width : 600px) {
+    //selectors
+  }
+
+  /* Tablets/Phablets ----------- */
+    @media only screen and (min-width : 800px) {
+    //selectors
+  }
+  
+  /* Desktop/Laptops ----------- */
+    @media only screen and (min-width : 1024px) {
+    //selectors
+  }
+  
+  /* Desktop/Laptops ----------- */
+    @media only screen and (min-width : 1200px) {
+    //selectors
   }
 `;

@@ -100,12 +100,6 @@ const SlideItem = styled.div`
       opacity: 1;
   
       transform: perspective(1000px);
-  
-      &:hover {
-        transition: none;
-        transform: perspective(1000px) rotateY(calc(var(--x) * 45deg))
-          rotateX(calc(var(--y) * -45deg));
-      }
     }
   }
 }  
@@ -138,7 +132,7 @@ const SlideContentInner = styled.div`
   position: fixed;
   color: white;
   width: 290px;
-  left: 10px;
+  left: 5px;
 
   .slideSubtitle,
   .slideTitle {
