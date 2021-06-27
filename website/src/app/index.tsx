@@ -13,7 +13,7 @@ import { Switch, Route, BrowserRouter } from 'react-router-dom';
 import { GlobalStyle } from '../styles/global-styles';
 
 import { HomePage } from './pages/HomePage/Loadable';
-import { Films } from './pages/Films/Loadable';
+import { Filmogrophy } from './pages/Filmogrophy/Loadable';
 import { NotFoundPage } from './pages/NotFoundPage/Loadable';
 import { useTranslation } from 'react-i18next';
 
@@ -22,16 +22,16 @@ export function App() {
   return (
     <BrowserRouter>
       <Helmet
-        titleTemplate="%s - React Boilerplate"
-        defaultTitle="React Boilerplate"
+        titleTemplate="%s - Luxferous Productions"
+        defaultTitle="Luxferous Productions2"
         htmlAttributes={{ lang: i18n.language }}
       >
-        <meta name="description" content="A React Boilerplate application" />
+        <meta name="description" content="Luxferous Productions" />
       </Helmet>
 
       <Switch>
         <Route exact path="/" component={HomePage} />
-        <Route exact path="/films" component={Films} />
+        <Route exact path="/filmogrophy" component={Filmogrophy} />
         <Route component={NotFoundPage} />
       </Switch>
       <GlobalStyle />

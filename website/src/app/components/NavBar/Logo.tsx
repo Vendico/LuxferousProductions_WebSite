@@ -1,11 +1,12 @@
 import * as React from 'react';
 import styled from 'styled-components/macro';
+import { ReactComponent as CRALogo } from './assets/cra-logo.svg';
 
 export function Logo() {
   return (
     <Wrapper>
-      <Title>React Boilerplate</Title>
-      <Description>Create React App Template</Description>
+      <Title>Luxferous Productions</Title>
+      <CRALogo className="logo" />
     </Wrapper>
   );
 }
@@ -13,6 +14,11 @@ export function Logo() {
 const Wrapper = styled.div`
   display: flex;
   align-items: center;
+
+  .logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 `;
 
 const Title = styled.div`
