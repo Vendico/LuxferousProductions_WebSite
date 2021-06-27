@@ -1,11 +1,14 @@
 import * as React from 'react';
 import styled from 'styled-components/macro';
 import { ReactComponent as CRALogo } from './assets/cra-logo.svg';
+import { Link } from './Link';
 
 export function Logo() {
   return (
     <Wrapper>
-      <Title>Luxferous Productions</Title>
+      <Title>
+        <Link to={process.env.PUBLIC_URL + '/'}>Luxferous Productions</Link>
+      </Title>
       <CRALogo className="logo" />
     </Wrapper>
   );

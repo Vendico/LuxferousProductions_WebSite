@@ -16,7 +16,7 @@ const Wrapper = styled.main`
   // height: 33vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-height: 100px;
 `;
