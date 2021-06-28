@@ -14,7 +14,7 @@ export function Masthead() {
 
 const Wrapper = styled.main`
   // height: 33vh;
-  box-sizing: content-box;
+  // box-sizing: content-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

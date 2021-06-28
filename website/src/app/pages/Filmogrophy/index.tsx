@@ -15,7 +15,7 @@ export function Filmogrophy() {
       </Helmet>
       <NavBar />
       <PageWrapper>
-        <Masthead />
+        {/* <Masthead /> */}
         <Featured />
         <WebSeries />
       </PageWrapper>

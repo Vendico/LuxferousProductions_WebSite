@@ -55,9 +55,9 @@ export function Slide({ slide, offset }) {
       >
         <SlideBackground
           className="slideBackground"
-          style={{
-            backgroundImage: `url('${slide.image}')`,
-          }}
+          // style={{
+          //   backgroundImage: `url('${slide.image}')`,
+          // }}
         />
         <SlideContent
           className="slideContent"
@@ -86,7 +86,7 @@ const SlideItem = styled.div`
     pointer-events: auto;
   
     .slideBackground {
-      opacity: 0.02;
+      opacity: 0.09;
       transform: none;
     }
   
@@ -120,6 +120,31 @@ const SlideContent = styled.div`
   transform-style: preserve-3d;
   transform: perspective(1000px) translateX(calc(100% * var(--offset)))
     rotateY(calc(-45deg * var(--dir)));
+
+  @media only screen and (min-width: 320px) and (orientation: portrait) {
+    width: 260px;
+    height: 430px;
+    background-size: 260px 300px;
+  }
+
+  @media only screen and (min-width: 768px) and (orientation: portrait) {
+    width: 300px;
+    height: 600px;
+    background-size: 300px 400px;
+  }
+
+  @media only screen and (min-width: 320px) and (orientation: landscape) {
+    width: 130px;
+    height: 255px;
+    background-size: 130px 145px;
+  }
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 900px) and (orientation: landscape) {
+    width: 300px;
+    height: 600px;
+    background-size: 300px 400px;
+  }
 `;
 
 const SlideContentInner = styled.div`
@@ -128,17 +153,23 @@ const SlideContentInner = styled.div`
   transition: opacity 0.3s linear;
   text-shadow: 0 0.1rem 1rem #000;
   opacity: 0;
+  height: auto;
   top: 405px;
   position: fixed;
   color: white;
   width: 290px;
   left: 5px;
 
+  .slideTitle {
+    font-size: 1.2rem;
+  }
+
   .slideSubtitle,
   .slideTitle {
-    font-size: 2rem;
+    word-break: keep-all;
     font-weight: normal;
     letter-spacing: 0.2ch;
+    padding-right: 10px;
     text-transform: uppercase;
     margin: 0;
   }
@@ -149,14 +180,78 @@ const SlideContentInner = styled.div`
 
   .slideDescription {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 1rem;
     letter-spacing: 0.2ch;
+  }
+
+  @media only screen and (min-width: 320px) and (orientation: portrait) {
+    flex-direction: column;
+    height: auto;
+    top: 305px;
+    position: fixed;
+    color: white;
+    width: 230px;
+    left: 15px;
+
+    .slideTitle {
+      font-size: 1rem;
+    }
+
+    .slideDescription {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media only screen and (min-width: 768px) and (orientation: portrait) {
+    top: 405px;
+    width: 290px;
+    left: 5px;
+
+    .slideTitle {
+      font-size: 1.2rem;
+    }
+
+    .slideDescription {
+      font-size: 1rem;
+    }
+  }
+
+  @media only screen and (min-width: 320px) and (orientation: landscape) {
+    display: flex;
+    height: 120px;
+    left: -135px;
+    position: relative;
+    top: 85px;
+    width: 400px;
+
+    .slideTitle {
+      font-size: 1.2rem;
+    }
+
+    .slideDescription {
+      font-size: 1rem;
+    }
+  }
+
+  @media only screen and (min-width: 667px) and (orientation: landscape) {
+    left: -185px;
+    width: 500px;
+  }
+
+  @media only screen and (min-width: 900px) and (orientation: landscape) {
+    flex-direction: column;
+    height: auto;
+    top: 405px;
+    position: fixed;
+    color: white;
+    width: 290px;
+    left: 5px;
   }
 `;
 
 const SlideBackground = styled.div`
   position: fixed;
-  top: 60px;
+  top: 50px;
   left: -10%;
   right: -10%;
   bottom: 0;
@@ -168,4 +263,19 @@ const SlideBackground = styled.div`
   pointer-events: none;
 
   transform: translateX(calc(10% * var(--dir)));
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 320px) {
+    top: 115px;
+  }
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 470px) {
+    top: 85px;
+  }
+
+  /* Tablets/Phablets ----------- */
+  @media only screen and (min-width: 768px) {
+    top: 50px;
+  }
 `;

@@ -11,7 +11,7 @@ export const GlobalStyle = createGlobalStyle`
 
   body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    padding-top: ${StyleConstants.NAV_BAR_HEIGHT};
+    // padding-top: ${StyleConstants.NAV_BAR_HEIGHT};
     background-color: ${p => p.theme.background};
   }
 
@@ -34,37 +34,9 @@ export const GlobalStyle = createGlobalStyle`
     height: 1.5rem;
   }
 
-  @media only screen and (min-width : 320px) {
-    // body {
-    //   width: 320px;
-    // }
-  }
-
-  @media only screen and (min-width : 375px) {
-    //selectors
-  }
-
-  @media only screen and (min-width : 480px) {
-    //selectors
-  }
-
-  /* Mobile phones/Tablets/Phablets ------- */
-    @media only screen and (min-width : 600px) {
-    //selectors
-  }
-
-  /* Tablets/Phablets ----------- */
-    @media only screen and (min-width : 800px) {
-    //selectors
-  }
-  
-  /* Desktop/Laptops ----------- */
-    @media only screen and (min-width : 1024px) {
-    //selectors
-  }
-  
-  /* Desktop/Laptops ----------- */
-    @media only screen and (min-width : 1200px) {
-    //selectors
+  @media only screen and (max-width : 319px) {
+    body {
+      content: 'TOO SMALL';
+    }
   }
 `;

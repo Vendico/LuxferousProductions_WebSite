@@ -39,59 +39,20 @@ export function ImageFlow(props: { slides: IImageFlowSlide[] }) {
   return (
     <SlidesWrapper>
       <button onClick={() => dispatch({ type: 'PREV' })}>‹</button>
-      <button onClick={() => dispatch({ type: 'NEXT' })}>›</button>
       <Slides>
         {[...slides, ...slides, ...slides].map((slide, i) => {
           let offset = slides.length + (state.slideIndex - i);
           return <Slide slide={slide} offset={offset} key={i} />;
         })}
       </Slides>
+      <button onClick={() => dispatch({ type: 'NEXT' })}>›</button>
     </SlidesWrapper>
   );
 }
 
 const SlidesWrapper = styled.div`
-  box-sizing: border-box;
+  // box-sizing: border-box;
   position: relative;
-`;
-
-const Slides = styled.div`
-  display: grid;
-  justify-content: center;
-  width: 90vw;
-  overflow: hidden;
-
-  @media only screen and (min-width: 320px) {
-    //selectors
-  }
-
-  @media only screen and (min-width: 480px) {
-    //selectors
-  }
-
-  /* Mobile phones/Tablets/Phablets ------- */
-  @media only screen and (min-width: 600px) {
-    //selectors
-  }
-
-  /* Tablets/Phablets ----------- */
-  @media only screen and (min-width: 800px) {
-    //selectors
-  }
-
-  /* Desktop/Laptops ----------- */
-  @media only screen and (min-width: 1024px) {
-    //selectors
-  }
-
-  /* Desktop/Laptops ----------- */
-  @media only screen and (min-width: 1200px) {
-    //selectors
-  }
-
-  > .slide {
-    grid-area: 1 / -1;
-  }
 
   > button {
     appearance: none;
@@ -116,10 +77,65 @@ const Slides = styled.div`
     }
 
     &:first-child {
-      left: -50%;
+      left: 25%;
     }
     &:last-child {
-      right: -50%;
+      right: 25%;
     }
+
+    @media only screen and (min-width: 320px) and (orientation: portrait) {
+      top: 280px;
+
+      &:first-child {
+        left: -10%;
+      }
+      &:last-child {
+        right: -10%;
+      }
+    }
+
+    @media only screen and (min-width: 768px) and (orientation: portrait) {
+      top: 400px;
+
+      &:first-child {
+        left: 17%;
+      }
+      &:last-child {
+        right: 17%;
+      }
+    }
+
+    @media only screen and (min-width: 320px) and (orientation: landscape) {
+      top: 120px;
+
+      &:first-child {
+        left: -5%;
+      }
+      &:last-child {
+        right: -5%;
+      }
+    }
+
+    @media only screen and (min-width: 900px) and (orientation: landscape) {
+      top: 400px;
+
+      &:first-child {
+        left: 25%;
+      }
+      &:last-child {
+        right: 25%;
+      }
+    }
+  }
+`;
+
+const Slides = styled.div`
+  display: grid;
+  justify-content: center;
+  width: 90vw;
+  overflow: hidden;
+
+  > .slide {
+    grid-area: 1 / -1;
   }
 `;
