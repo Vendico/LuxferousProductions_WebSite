@@ -69,6 +69,47 @@ const SlidesWrapper = styled.div`
   position: relative;
   width: 100%;
 
+  --background: white;
+  --size: 15px;
+  background-image: linear-gradient(
+      to bottom,
+      var(--background) var(--size),
+      transparent var(--size)
+    ),
+    linear-gradient(
+      to right,
+      var(--background) var(--size),
+      transparent var(--size)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--background) var(--size),
+      transparent var(--size)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--background) var(--size),
+      transparent var(--size)
+    ),
+    linear-gradient(
+      to right,
+      var(--background) var(--size),
+      transparent var(--size)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--background) var(--size),
+      transparent var(--size)
+    );
+  background-size: calc(var(--size) * 2) 5px, calc(var(--size) * 2) 20px,
+    calc(var(--size) * 2) 5px, calc(var(--size) * 2) 5px,
+    calc(var(--size) * 2) 20px, calc(var(--size) * 2) 5px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 5px 5px, 0 25px, 0 calc(100% - 30px),
+    5px calc(100% - 10px), 0 calc(100% - 5px);
+  padding: calc(var(--size) * 3) 0;
+  box-sizing: border-box;
+
   > button {
     appearance: none;
     background: transparent;
@@ -91,10 +132,10 @@ const SlidesWrapper = styled.div`
   }
 
   .left {
-    flex-grow: 1;
+    // flex-grow: 1;
   }
   .right {
-    flex-grow: 2;
+    // flex-grow: 2;
   }
 
   @media only screen and (min-width: 320px) and (orientation: portrait) {

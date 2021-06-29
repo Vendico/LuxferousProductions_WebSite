@@ -119,7 +119,7 @@ const SlideContent = styled.div`
 
   transform-style: preserve-3d;
   transform: perspective(1000px) translateX(calc(100% * var(--offset)))
-    rotateY(calc(-45deg * var(--dir)));
+    rotateY(calc(-30deg * var(--dir)));
 
   @media only screen and (min-width: 320px) and (orientation: portrait) {
     width: 255px;
