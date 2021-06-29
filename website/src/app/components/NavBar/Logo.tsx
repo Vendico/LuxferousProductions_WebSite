@@ -25,37 +25,29 @@ const Wrapper = styled.div`
 `;
 
 const Title = styled.div`
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   color: ${p => p.theme.text};
   font-weight: bold;
   margin-right: 1rem;
 
-  @media only screen and (min-width: 320px) {
-    //selectors
-  }
-
-  @media only screen and (min-width: 480px) {
-    //selectors
-  }
-
-  /* Mobile phones/Tablets/Phablets ------- */
-  @media only screen and (min-width: 600px) {
-    //selectors
-  }
-
-  /* Tablets/Phablets ----------- */
-  @media only screen and (min-width: 800px) {
+  @media only screen and (min-width: 320px) and (orientation: portrait) {
     font-size: 1.25rem;
   }
 
-  /* Desktop/Laptops ----------- */
-  @media only screen and (min-width: 1024px) {
-    //selectors
+  @media only screen and (min-width: 768px) and (orientation: portrait) {
+    font-size: 1.45rem;
   }
 
-  /* Desktop/Laptops ----------- */
-  @media only screen and (min-width: 1200px) {
-    //selectors
+  @media only screen and (min-width: 320px) and (orientation: landscape) {
+    font-size: 1.45rem;
+  }
+
+  @media only screen and (min-width: 900px) and (orientation: landscape) {
+    font-size: 1.75rem;
+  }
+
+  @media only screen and (min-width: 1366px) and (orientation: landscape) {
+    font-size: 1.75rem;
   }
 `;
 

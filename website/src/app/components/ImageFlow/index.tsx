@@ -70,44 +70,83 @@ const SlidesWrapper = styled.div`
   width: 100%;
 
   --background: white;
-  --size: 15px;
+  --borderSize: 5px;
+  --sizeRectWidth: 15px;
+  --sizeRectHeight: 20px;
+
+  @media only screen and (min-width: 320px) and (orientation: portrait) {
+    --borderSize: 2px;
+    --sizeRectWidth: 7px;
+    --sizeRectHeight: 10px;
+  }
+
+  @media only screen and (min-width: 768px) and (orientation: portrait) {
+    --borderSize: 3px;
+    --sizeRectWidth: 9px;
+    --sizeRectHeight: 12px;
+  }
+
+  @media only screen and (min-width: 320px) and (orientation: landscape) {
+    --borderSize: 2px;
+    --sizeRectWidth: 7px;
+    --sizeRectHeight: 10px;
+  }
+
+  @media only screen and (min-width: 900px) and (orientation: landscape) {
+    --borderSize: 4px;
+    --sizeRectWidth: 11px;
+    --sizeRectHeight: 16px;
+  }
+
+  @media only screen and (min-width: 1366px) and (orientation: landscape) {
+    --borderSize: 5px;
+    --sizeRectWidth: 15px;
+    --sizeRectHeight: 20px;
+  }
+
   background-image: linear-gradient(
       to bottom,
-      var(--background) var(--size),
-      transparent var(--size)
+      var(--background) var(--sizeRectWidth),
+      transparent var(--sizeRectWidth)
     ),
     linear-gradient(
       to right,
-      var(--background) var(--size),
-      transparent var(--size)
+      var(--background) var(--sizeRectWidth),
+      transparent var(--sizeRectWidth)
     ),
     linear-gradient(
       to bottom,
-      var(--background) var(--size),
-      transparent var(--size)
+      var(--background) var(--sizeRectWidth),
+      transparent var(--sizeRectWidth)
     ),
     linear-gradient(
       to bottom,
-      var(--background) var(--size),
-      transparent var(--size)
+      var(--background) var(--sizeRectWidth),
+      transparent var(--sizeRectWidth)
     ),
     linear-gradient(
       to right,
-      var(--background) var(--size),
-      transparent var(--size)
+      var(--background) var(--sizeRectWidth),
+      transparent var(--sizeRectWidth)
     ),
     linear-gradient(
       to bottom,
-      var(--background) var(--size),
-      transparent var(--size)
+      var(--background) var(--sizeRectWidth),
+      transparent var(--sizeRectWidth)
     );
-  background-size: calc(var(--size) * 2) 5px, calc(var(--size) * 2) 20px,
-    calc(var(--size) * 2) 5px, calc(var(--size) * 2) 5px,
-    calc(var(--size) * 2) 20px, calc(var(--size) * 2) 5px;
+  background-size: calc(var(--sizeRectWidth) * 2) var(--borderSize),
+    calc(var(--sizeRectWidth) * 2) var(--sizeRectHeight),
+    calc(var(--sizeRectWidth) * 2) var(--borderSize),
+    calc(var(--sizeRectWidth) * 2) var(--borderSize),
+    calc(var(--sizeRectWidth) * 2) var(--sizeRectHeight),
+    calc(var(--sizeRectWidth) * 2) var(--borderSize);
   background-repeat: repeat-x;
-  background-position: 0 0, 5px 5px, 0 25px, 0 calc(100% - 30px),
-    5px calc(100% - 10px), 0 calc(100% - 5px);
-  padding: calc(var(--size) * 3) 0;
+  background-position: 0 0, var(--borderSize) var(--borderSize),
+    0 calc(var(--borderSize) + var(--sizeRectHeight)),
+    0 calc(100% - calc(var(--borderSize) + var(--sizeRectHeight) + 5px)),
+    var(--borderSize) calc(100% - var(--borderSize) - 5px),
+    0 calc(100% - calc(var(--borderSize) + 5px));
+  padding: calc(var(--sizeRectWidth) * 3) 0;
   box-sizing: border-box;
 
   > button {

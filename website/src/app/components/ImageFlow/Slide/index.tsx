@@ -129,25 +129,25 @@ const SlideContent = styled.div`
 
   @media only screen and (min-width: 768px) and (orientation: portrait) {
     width: 300px;
-    height: 600px;
+    height: 540px;
     background-size: 300px 400px;
   }
 
   @media only screen and (min-width: 320px) and (orientation: landscape) {
     width: 130px;
-    height: 255px;
+    height: 215px;
     background-size: 130px 145px;
   }
 
   @media only screen and (min-width: 900px) and (orientation: landscape) {
     width: 300px;
-    height: 600px;
+    height: 495px;
     background-size: 300px 400px;
   }
 
   @media only screen and (min-width: 1366px) and (orientation: landscape) {
     width: 400px;
-    height: 800px;
+    height: 745px;
     background-size: 400px 575px;
   }
 `;
@@ -209,8 +209,8 @@ const SlideContentInner = styled.div`
 
   @media only screen and (min-width: 768px) and (orientation: portrait) {
     top: 405px;
-    width: 290px;
-    left: 5px;
+    width: 500px;
+    left: -90px;
 
     .slideTitle {
       font-size: 1.2rem;
@@ -221,41 +221,44 @@ const SlideContentInner = styled.div`
     }
   }
 
+  @media only screen and (min-width: 1024px) and (orientation: portrait) {
+    width: 500px;
+    left: -90px;
+  }
+
   @media only screen and (min-width: 320px) and (orientation: landscape) {
     display: flex;
-    height: 120px;
-    left: -135px;
+    height: 60px;
+    left: -165px;
     position: relative;
-    top: 85px;
-    width: 400px;
+    top: 70px;
+    width: 500px;
 
     .slideTitle {
-      font-size: 1.2rem;
+      font-size: 1rem;
     }
 
     .slideDescription {
-      font-size: 1rem;
+      font-size: 0.75rem;
     }
   }
 
   @media only screen and (min-width: 667px) and (orientation: landscape) {
     left: -185px;
-    width: 500px;
   }
 
   @media only screen and (min-width: 900px) and (orientation: landscape) {
     flex-direction: column;
     height: auto;
-    top: 405px;
+    left: -90px;
     position: fixed;
-    color: white;
-    width: 290px;
-    left: 5px;
+    top: 405px;
+    width: 500px;
   }
 
   @media only screen and (min-width: 1366px) and (orientation: landscape) {
     top: 575px;
-    width: 390px;
+    width: 600px;
 
     .slideTitle {
       font-size: 2rem;
