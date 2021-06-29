@@ -122,9 +122,9 @@ const SlideContent = styled.div`
     rotateY(calc(-45deg * var(--dir)));
 
   @media only screen and (min-width: 320px) and (orientation: portrait) {
-    width: 260px;
+    width: 255px;
     height: 430px;
-    background-size: 260px 300px;
+    background-size: 225px 300px;
   }
 
   @media only screen and (min-width: 768px) and (orientation: portrait) {
@@ -139,11 +139,16 @@ const SlideContent = styled.div`
     background-size: 130px 145px;
   }
 
-  /* Tablets/Phablets ----------- */
   @media only screen and (min-width: 900px) and (orientation: landscape) {
     width: 300px;
     height: 600px;
     background-size: 300px 400px;
+  }
+
+  @media only screen and (min-width: 1366px) and (orientation: landscape) {
+    width: 400px;
+    height: 800px;
+    background-size: 400px 575px;
   }
 `;
 
@@ -246,6 +251,19 @@ const SlideContentInner = styled.div`
     color: white;
     width: 290px;
     left: 5px;
+  }
+
+  @media only screen and (min-width: 1366px) and (orientation: landscape) {
+    top: 575px;
+    width: 390px;
+
+    .slideTitle {
+      font-size: 2rem;
+    }
+
+    .slideDescription {
+      font-size: 1.2rem;
+    }
   }
 `;
 

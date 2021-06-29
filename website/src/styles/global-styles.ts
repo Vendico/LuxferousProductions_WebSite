@@ -33,10 +33,4 @@ export const GlobalStyle = createGlobalStyle`
     width: 1.5rem;
     height: 1.5rem;
   }
-
-  @media only screen and (max-width : 319px) {
-    body {
-      content: 'TOO SMALL';
-    }
-  }
 `;
