@@ -7,7 +7,6 @@ import * as React from 'react';
 import styled from 'styled-components/macro';
 import { ImageFlow, IImageFlowSlide } from '../../../components/ImageFlow';
 import { Title } from '../../../components/elements/Title';
-
 interface Props {}
 
 export function WebSeries(props: Props) {
