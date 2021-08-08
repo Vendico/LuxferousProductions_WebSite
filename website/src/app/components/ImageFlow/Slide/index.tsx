@@ -64,13 +64,7 @@ export function Slide({ slide, offset }) {
           style={{
             backgroundImage: `url('${slide.image}')`,
           }}
-        >
-          <SlideContentInner className="slideContentInner">
-            <h2 className="slideTitle">{slide.title}</h2>
-            {/* <h3 className="slideSubtitle">{slide.subtitle}</h3> */}
-            <p className="slideDescription">{slide.description}</p>
-          </SlideContentInner>
-        </SlideContent>
+        ></SlideContent>
       </SlideItem>
     </>
   );
@@ -88,10 +82,6 @@ const SlideItem = styled.div`
     .slideBackground {
       opacity: 0.09;
       transform: none;
-    }
-  
-    .slideContentInner {
-      opacity: 1;
     }
   
     .slideContent {
@@ -149,124 +139,6 @@ const SlideContent = styled.div`
     width: 400px;
     height: 745px;
     background-size: 400px 575px;
-  }
-`;
-
-const SlideContentInner = styled.div`
-  transform-style: preserve-3d;
-  transform: translateZ(2rem);
-  transition: opacity 0.3s linear;
-  text-shadow: 0 0.1rem 1rem #000;
-  opacity: 0;
-  height: auto;
-  top: 405px;
-  position: fixed;
-  color: white;
-  width: 290px;
-  left: 5px;
-
-  .slideTitle {
-    font-size: 1.2rem;
-  }
-
-  .slideSubtitle,
-  .slideTitle {
-    word-break: keep-all;
-    font-weight: normal;
-    letter-spacing: 0.2ch;
-    padding-right: 10px;
-    text-transform: uppercase;
-    margin: 0;
-  }
-
-  .slideSubtitle::before {
-    content: '— ';
-  }
-
-  .slideDescription {
-    margin: 0;
-    font-size: 1rem;
-    letter-spacing: 0.2ch;
-  }
-
-  @media only screen and (min-width: 320px) and (orientation: portrait) {
-    flex-direction: column;
-    height: auto;
-    top: 305px;
-    position: fixed;
-    color: white;
-    width: 230px;
-    left: 15px;
-
-    .slideTitle {
-      font-size: 1rem;
-    }
-
-    .slideDescription {
-      font-size: 0.8rem;
-    }
-  }
-
-  @media only screen and (min-width: 768px) and (orientation: portrait) {
-    top: 405px;
-    width: 500px;
-    left: -90px;
-
-    .slideTitle {
-      font-size: 1.2rem;
-    }
-
-    .slideDescription {
-      font-size: 1rem;
-    }
-  }
-
-  @media only screen and (min-width: 1024px) and (orientation: portrait) {
-    width: 500px;
-    left: -90px;
-  }
-
-  @media only screen and (min-width: 320px) and (orientation: landscape) {
-    display: flex;
-    height: 60px;
-    left: -165px;
-    position: relative;
-    top: 70px;
-    width: 500px;
-
-    .slideTitle {
-      font-size: 1rem;
-    }
-
-    .slideDescription {
-      font-size: 0.75rem;
-    }
-  }
-
-  @media only screen and (min-width: 667px) and (orientation: landscape) {
-    left: -185px;
-  }
-
-  @media only screen and (min-width: 900px) and (orientation: landscape) {
-    flex-direction: column;
-    height: auto;
-    left: -90px;
-    position: fixed;
-    top: 405px;
-    width: 500px;
-  }
-
-  @media only screen and (min-width: 1366px) and (orientation: landscape) {
-    top: 575px;
-    width: 600px;
-
-    .slideTitle {
-      font-size: 2rem;
-    }
-
-    .slideDescription {
-      font-size: 1.2rem;
-    }
   }
 `;
 

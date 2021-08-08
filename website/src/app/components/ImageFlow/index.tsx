@@ -6,6 +6,7 @@
 import * as React from 'react';
 import styled from 'styled-components/macro';
 import { Slide } from './Slide';
+import { Description } from './Description';
 
 export interface IImageFlowSlide {
   title: string;
@@ -48,7 +49,12 @@ export function ImageFlow(props: { slides: IImageFlowSlide[] }) {
       <Slides>
         {[...slides, ...slides, ...slides].map((slide, i) => {
           let offset = slides.length + (state.slideIndex - i);
-          return <Slide slide={slide} offset={offset} key={i} />;
+          return (
+            <>
+              <Slide slide={slide} offset={offset} key={i} />
+              <Description slide={slide} offset={offset} />
+            </>
+          );
         })}
       </Slides>
       <button
