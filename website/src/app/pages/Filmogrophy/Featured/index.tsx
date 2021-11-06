@@ -20,43 +20,43 @@ export function Featured() {
     {
       title: 'King Toad',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut pharetra sit amet aliquam id diam maecenas ultricies.',
+        'Inhabitants of a small town learn redemption comes at a price. Drama/Action. Feature length. (R)',
       image: kingtoad,
     },
     {
       title: 'Penny Man',
       description:
-        'Risus viverra adipiscing at in tellus. Laoreet id donec ultrices tincidunt. Diam maecenas ultricies mi eget mauris pharetra et.',
+        'Only an insane young man can handle saving the world. Science Fiction/Drama. Feature length. (R)',
       image: pennyman,
     },
     {
       title: 'Creeps',
       description:
-        'Elit eget gravida cum sociis natoque penatibus et. In mollis nunc sed id semper risus in hendrerit gravida.',
+        'A trio of teenagers decide to fight when monsters move into their town. Horror/Comedy. Feature length. (PG-13)',
       image: creeps,
     },
     {
       title: 'Top Secret Crush',
       description:
-        'Nascetur ridiculus mus mauris vitae ultricies. Posuere morbi leo urna molestie at.',
+        'The world of high stakes espionage collides with ordinary people. Action/Comedy. Feature length. (PG-13)',
       image: topsecretcrush,
     },
     {
       title: 'Bury The Hatchet',
       description:
-        'Lacus viverra vitae congue eu consequat ac felis. Id nibh tortor id aliquet lectus proin.',
+        'A wealthy family exposes their true selves to get their hands on a massive inheritance. Mystery/Comedy. Feature length. (PG-13)',
       image: burythehatchet,
     },
     {
       title: 'Anathema',
       description:
-        'Lacus viverra vitae congue eu consequat ac felis. Id nibh tortor id aliquet lectus proin.',
+        'Are humans a curse? This short film collection portrays themes ranging from evil criminals to deadly diseases and revenge. Open your eyes and discover fear.',
       image: anathema,
     },
     {
       title: 'Panacea',
       description:
-        'Lacus viverra vitae congue eu consequat ac felis. Id nibh tortor id aliquet lectus proin.',
+        'This huge compilation of stories has something for everyone. From the macabre to the bizarre; the humorous to dramatic. Find it all here on Panacea.',
       image: panacea,
     },
   ];
