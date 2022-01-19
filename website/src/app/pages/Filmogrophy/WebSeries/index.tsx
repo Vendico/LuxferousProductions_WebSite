@@ -11,7 +11,7 @@ import barbarians from './images/barbarians.jpg';
 import cobaltblue from './images/cobaltblue.jpg';
 import devilscircus from './images/devilscircus.jpg';
 import grandemal from './images/grandemal.jpg';
-import stranger from './images/grandemal.jpg';
+import stranger from './images/stranger.jpg';
 
 interface Props {}
 
