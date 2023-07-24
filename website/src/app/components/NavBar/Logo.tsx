@@ -1,6 +1,6 @@
 import * as React from 'react';
 import styled from 'styled-components/macro';
-import { ReactComponent as CRALogo } from './assets/cra-logo.svg';
+import { ReactComponent as CRALogo } from './assets/lp.svg';
 import { Link } from './Link';
 
 export function Logo() {

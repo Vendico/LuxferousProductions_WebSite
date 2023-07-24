@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { NavBar } from 'app/components/NavBar';
-import { Masthead } from './Masthead';
+// import { Masthead } from './Masthead';
 import { PageWrapper } from 'app/components/PageWrapper';
 import { Featured } from '../Filmogrophy/Featured';
 import { WebSeries } from '../Filmogrophy/WebSeries';
@@ -15,7 +15,7 @@ export function HomePage() {
       </Helmet>
       <NavBar />
       <PageWrapper>
-        <Masthead />
+        {/* <Masthead /> */}
         <Featured />
         <WebSeries />
       </PageWrapper>
