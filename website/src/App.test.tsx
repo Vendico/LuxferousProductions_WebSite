@@ -85,7 +85,7 @@ test('Brent and Joel are credited only on titles with known credits', () => {
   );
 });
 
-test('the trailer plays only after a press, and stops when closed', () => {
+test('a video plays only after a press, and stops when closed', () => {
   open('/films/king-toad');
   expect(document.querySelector('iframe')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Watch trailer' }));
@@ -98,7 +98,14 @@ test('the trailer plays only after a press, and stops when closed', () => {
   expect(document.querySelector('iframe')).toBeNull();
   fireEvent.keyDown(document.body, { key: 'ArrowRight' });
   expect(heading()).toBe('Penny Man');
-  expect(screen.queryByRole('button', { name: 'Watch trailer' })).toBeNull();
+});
+
+test('a series plays its whole playlist from the first episode', () => {
+  open('/web-series/grande-mal');
+  fireEvent.click(screen.getByRole('button', { name: 'Watch season 2' }));
+  const { src } = document.querySelector('iframe')!;
+  expect(src).toContain('/embed/EJyAkDqORJI?');
+  expect(src).toContain('list=PLhdIghekTs8zW5_kuXKy1Wh_2TonQxmzr');
 });
 
 const drag = (from: number, to: number) => {

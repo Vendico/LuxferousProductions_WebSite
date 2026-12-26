@@ -5,7 +5,7 @@ import { Links } from './Links';
 import { Link, replacePath } from './navigation';
 import { addressIn, type Room } from './pages';
 import type { Title } from './titles';
-import { Trailer } from './Trailer';
+import { Videos } from './Videos';
 
 /** Fewer posters than this would leave gaps at the end of a wide filmstrip. */
 const MIN_REEL = 10;
@@ -75,7 +75,7 @@ export function ScreeningRoom({ room, showing }: Props) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      // The title stays put while its trailer is playing
+      // The title stays put while a video is playing
       if (document.querySelector('dialog[open]')) return;
       if (e.key === 'ArrowLeft') step(-1);
       if (e.key === 'ArrowRight') step(1);
@@ -110,8 +110,8 @@ export function ScreeningRoom({ room, showing }: Props) {
               </span>
               {now.links && <Links links={now.links} />}
             </div>
-            {now.trailer && (
-              <Trailer key={now.name} name={now.name} video={now.trailer} />
+            {now.videos && (
+              <Videos key={now.name} name={now.name} videos={now.videos} />
             )}
             {now.description && <p>{now.description}</p>}
             {now.credits && (
