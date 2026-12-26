@@ -38,6 +38,8 @@ export interface Title {
   award?: Award;
   /** The title's own pages elsewhere. */
   links?: PageLink[];
+  /** The trailer's YouTube id: the part after "v=" in its address. */
+  trailer?: string;
   poster: string;
   /** The poster's width divided by its height. */
   shape: number;
@@ -64,6 +66,7 @@ export const titles: Title[] = [
     line: '“If I wasn’t so amused, I’d be deeply disturbed by your stupidity.”',
     description:
       'Inhabitants of a small town learn redemption comes at a price.',
+    trailer: 'Xt9hNDcLugg',
     poster: kingtoad,
     shape: 511 / 758,
     color: '#33291f',
@@ -89,6 +92,7 @@ export const titles: Title[] = [
     line: 'Scream all you like. It won’t save you.',
     description:
       'A trio of teenagers decide to fight when monsters move into their town.',
+    trailer: 'vuWxpoIbSFU',
     poster: creeps,
     shape: 720 / 1213,
     color: '#343437',
@@ -102,6 +106,7 @@ export const titles: Title[] = [
     details: 'Action, comedy. Feature length',
     rating: 'PG-13',
     line: 'High stakes espionage collides with ordinary people.',
+    trailer: 'pBkiQ-Ar0LY',
     poster: topsecretcrush,
     shape: 677 / 600,
     color: '#6b1210',

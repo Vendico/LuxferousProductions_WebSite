@@ -26,8 +26,15 @@ const preferReducedMotion = (matches: boolean) => {
 
 beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-  // jsdom has neither of these
+  // jsdom has none of these
   animate = Element.prototype.animate = vi.fn();
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+    this.dispatchEvent(new Event('close'));
+  };
   preferReducedMotion(false);
 });
 afterEach(cleanup);
@@ -76,6 +83,22 @@ test('Brent and Joel are credited only on titles with known credits', () => {
   expect(screen.getByText('Joel Rook').parentElement!.textContent).toBe(
     'Joel Rook Writer, plays John Doe',
   );
+});
+
+test('the trailer plays only after a press, and stops when closed', () => {
+  open('/films/king-toad');
+  expect(document.querySelector('iframe')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Watch trailer' }));
+  expect(document.querySelector('iframe')!.src).toContain('Xt9hNDcLugg');
+
+  fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+  expect(heading()).toBe('King Toad');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(document.querySelector('iframe')).toBeNull();
+  fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+  expect(heading()).toBe('Penny Man');
+  expect(screen.queryByRole('button', { name: 'Watch trailer' })).toBeNull();
 });
 
 const drag = (from: number, to: number) => {
