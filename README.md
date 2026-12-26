@@ -1,7 +1,7 @@
 # Luxferous Productions website
 
 The website of Luxferous Productions, the film company of Brent Jones and Joel
-Rook. It shows their films, short film collections and web series, with
+Rook. It shows their films, short films, web series and music videos, with
 trailers, full films, episodes and awards.
 
 **Live site:** <https://vendico.github.io>
@@ -53,6 +53,11 @@ The poster also lights the page behind it and makes the title's link preview.
 Each of a title's `videos` gets a button that plays it from YouTube. The first
 button is the filled one.
 Titles with an `award` also appear on the Awards page.
+
+## Changing the Music and Vintage pages
+
+Their videos are in `src/galleries.ts`, each with a 16:9 picture in
+`src/stills/`.
 
 ## Adding a page
 

@@ -24,7 +24,7 @@ export function Videos({ name, videos }: Props) {
       {playing &&
         createPortal(
           <Player
-            name={name}
+            label={`${name}: ${playing.label}`}
             video={playing}
             onClose={() => setPlaying(undefined)}
           />,
@@ -35,15 +35,15 @@ export function Videos({ name, videos }: Props) {
 }
 
 interface PlayerProps {
-  name: string;
-  video: Video;
+  /** Says what's playing, for screen readers. */
+  label: string;
+  video: Pick<Video, 'id' | 'list' | 'then'>;
   onClose: () => void;
 }
 
-function Player({ name, video, onClose }: PlayerProps) {
+export function Player({ label, video, onClose }: PlayerProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current!.close();
-  const label = `${name}: ${video.label}`;
   const list = video.list ? `&list=${video.list}` : '';
   const then = video.then ? `&playlist=${video.then.join()}` : '';
 

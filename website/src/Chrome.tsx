@@ -12,6 +12,8 @@ export function Header() {
         <Link href="/films">Films</Link>
         <Link href="/web-series">Web series</Link>
         <Link href="/short-films">Short films</Link>
+        <Link href="/music">Music</Link>
+        <Link href="/vintage">Vintage</Link>
         <Link href="/awards">Awards</Link>
       </nav>
     </header>
