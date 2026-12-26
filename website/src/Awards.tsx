@@ -1,4 +1,7 @@
 import { Footer, Header } from './Chrome';
+import { Links } from './Links';
+import { Link } from './navigation';
+import { addressOf } from './pages';
 import { titles } from './titles';
 
 /** Every title that has an award, in filmstrip order. */
@@ -9,36 +12,36 @@ export function Awards() {
       <main className="awards">
         <h1>Awards</h1>
         <ul>
-          {titles.map(
-            ({ name, award, poster, color }) =>
-              award && (
-                <li
-                  key={name}
-                  className="entry"
-                  style={{ backgroundColor: color }}
-                >
+          {titles.map(title => {
+            const { name, award, poster, color, links = [] } = title;
+            if (!award) return null;
+            return (
+              <li
+                key={name}
+                className="entry"
+                style={{ backgroundColor: color }}
+              >
+                {/* The name beside it is the same link */}
+                <Link href={addressOf(title)} tabIndex={-1} aria-hidden="true">
                   <img src={poster} alt="" />
-                  <div>
-                    <h2>{name}</h2>
-                    <ul className="honors">
-                      {award.honors.map(honor => (
-                        <li key={honor}>{honor}</li>
-                      ))}
-                    </ul>
-                    <p className="festival">{award.festival}</p>
-                    {award.links && (
-                      <p className="links">
-                        {award.links.map(({ label, url }) => (
-                          <a key={url} href={url}>
-                            {label}
-                          </a>
-                        ))}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ),
-          )}
+                </Link>
+                <div>
+                  <h2>
+                    <Link href={addressOf(title)}>{name}</Link>
+                  </h2>
+                  <ul className="honors">
+                    {award.honors.map(honor => (
+                      <li key={honor}>
+                        {award.result} {honor}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="festival">{award.festival}</p>
+                  <Links links={[...(award.proof ?? []), ...links]} />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </main>
       <Footer />

@@ -28,11 +28,23 @@ export function usePath() {
   return useSyncExternalStore(subscribe, currentPath);
 }
 
-type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+/** Changes the address without adding a step for the Back button. */
+export function replacePath(path: string) {
+  window.history.replaceState(null, '', path);
+  window.dispatchEvent(new Event(NAVIGATED));
+}
+
+type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'onClick'> & {
+  href: string;
+  /** Called when the link was followed in this tab. */
+  onFollow?: () => void;
+};
 
 /** A link to another page of this site that doesn't reload everything. */
-export function Link({ href, ...rest }: LinkProps) {
-  const isCurrent = usePath() === href;
+export function Link({ href, onFollow, ...rest }: LinkProps) {
+  const path = usePath();
+  const isCurrent = path === href;
+  const isInside = path.startsWith(`${href}/`);
 
   const onClick = (e: MouseEvent) => {
     // Leave "open in a new tab" and the like to the browser
@@ -43,13 +55,14 @@ export function Link({ href, ...rest }: LinkProps) {
       window.dispatchEvent(new Event(NAVIGATED));
     }
     window.scrollTo({ top: 0 });
+    onFollow?.();
   };
 
   return (
     <a
       {...rest}
       href={href}
-      aria-current={isCurrent ? 'page' : undefined}
+      aria-current={isCurrent ? 'page' : isInside || undefined}
       onClick={onClick}
     />
   );

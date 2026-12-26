@@ -143,8 +143,18 @@ h1:focus {
 }
 
 .copy .details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 24px;
   margin-top: 20px;
   font-weight: 600;
+}
+
+/* The padding makes the links easier to tap without moving the text */
+.copy .links {
+  margin: -10px 0;
+  font-weight: 400;
 }
 
 .copy .credits {
@@ -167,8 +177,15 @@ h1:focus {
 
 .controls {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin-top: 28px;
+}
+
+.count {
+  margin-left: 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .controls button {
@@ -194,14 +211,13 @@ h1:focus {
   height: var(--frame-height);
   overflow: hidden;
   touch-action: pan-y;
+  user-select: none;
 }
 
 .strip button {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
-  width: var(--frame-width);
-  height: var(--frame-height);
   background: #08070a;
   transform-origin: 0 100%;
   transition:
@@ -209,12 +225,48 @@ h1:focus {
     opacity 0.4s;
 }
 
-.strip button:focus-visible {
-  outline-offset: -3px;
+.strip button[aria-current='true'] {
+  cursor: grab;
+}
+
+.strip img {
+  transition: transform 0.25s;
+}
+
+@media (hover: hover) {
+  .strip:not(.dragging) button[aria-current='false']:hover {
+    background: none;
+  }
+
+  .strip:not(.dragging) button[aria-current='false']:hover img {
+    transform: translateY(-14px);
+  }
+}
+
+.strip.dragging button {
+  cursor: grabbing;
+  transition: none;
 }
 
 .rating {
   white-space: nowrap;
+}
+
+/* Links to other sites */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+
+.links a {
+  padding-block: 10px;
+  text-underline-offset: 4px;
+}
+
+.links a:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* Awards */
@@ -254,26 +306,18 @@ h1:focus {
   margin-top: 10px;
 }
 
+.awards h2 a {
+  text-underline-offset: 4px;
+}
+
+.awards .links {
+  margin: 0;
+}
+
 .awards .festival {
   margin: 18px 0 0;
   color: #ffd98a;
   font-weight: 600;
-}
-
-.awards .links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 24px;
-  margin: 0;
-}
-
-.awards .links a {
-  padding-block: 10px;
-  text-underline-offset: 4px;
-}
-
-.awards .links a:hover {
-  text-decoration-thickness: 2px;
 }
 
 .awards + .footer {
@@ -302,27 +346,36 @@ h1:focus {
   list-style: none;
 }
 
-.shelf button {
+.shelf a {
   display: block;
-  width: 100%;
+  text-decoration: none;
 }
 
-.shelf button > span {
+.shelf a > span {
   display: block;
 }
 
-.shelf .thumb {
+.shelf a > .thumb {
+  display: flex;
+  align-items: flex-end;
   aspect-ratio: 2 / 3;
-  background: #1a181c;
-  overflow: hidden;
 }
 
 .shelf img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   transition: transform 0.4s;
 }
 
-.shelf button:hover img {
+.shelf a:hover img {
   transform: scale(1.04);
+}
+
+.shelf .showing img {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .shelf .name {

@@ -11,13 +11,19 @@ import pennyman from './posters/pennyman.jpg';
 import stranger from './posters/stranger.jpg';
 import topsecretcrush from './posters/topsecretcrush.jpg';
 
+export interface PageLink {
+  label: string;
+  url: string;
+}
+
 interface Award {
-  /** What it won, "Nominated for ..." or "Official Selection". */
+  /** Goes before each honor. Leave out for an Official Selection. */
+  result?: 'Won' | 'Nominated for';
   honors: string[];
   /** Year and festival. */
   festival: string;
-  /** Pages that confirm it, or the title's own pages. */
-  links?: { label: string; url: string }[];
+  /** Pages that confirm it, shown only on the Awards page. */
+  proof?: PageLink[];
 }
 
 export interface Title {
@@ -30,7 +36,11 @@ export interface Title {
   description?: string;
   /** Also puts the title on the Awards page. */
   award?: Award;
+  /** The title's own pages elsewhere. */
+  links?: PageLink[];
   poster: string;
+  /** The poster's width divided by its height. */
+  shape: number;
   /** Page background while this title is showing. Must be dark enough for white text. */
   color: string;
   series?: boolean;
@@ -38,16 +48,24 @@ export interface Title {
   credits?: { 'Brent Jones': string; 'Joel Rook': string };
 }
 
+/** The end of a title's address: "Devil’s Circus" is devils-circus. */
+export const slugOf = ({ name }: Title) =>
+  name
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-');
+
 /** In filmstrip order. */
 export const titles: Title[] = [
   {
     name: 'King Toad',
     details: 'Drama, action. Feature length',
     rating: 'R',
-    line: "If I wasn't so amused, I'd be deeply disturbed by your stupidity.",
+    line: '“If I wasn’t so amused, I’d be deeply disturbed by your stupidity.”',
     description:
       'Inhabitants of a small town learn redemption comes at a price.',
     poster: kingtoad,
+    shape: 511 / 758,
     color: '#33291f',
   },
   {
@@ -57,6 +75,7 @@ export const titles: Title[] = [
     line: 'Time to save the world.',
     description: 'Only an insane young man can handle saving the world.',
     poster: pennyman,
+    shape: 480 / 736,
     color: '#262a63',
     credits: {
       'Brent Jones': 'Director',
@@ -67,10 +86,11 @@ export const titles: Title[] = [
     name: 'Creeps',
     details: 'Horror, comedy. Feature length',
     rating: 'PG-13',
-    line: "Scream all you like. It won't save you.",
+    line: 'Scream all you like. It won’t save you.',
     description:
       'A trio of teenagers decide to fight when monsters move into their town.',
     poster: creeps,
+    shape: 720 / 1213,
     color: '#343437',
     credits: {
       'Brent Jones': 'Director',
@@ -83,6 +103,7 @@ export const titles: Title[] = [
     rating: 'PG-13',
     line: 'High stakes espionage collides with ordinary people.',
     poster: topsecretcrush,
+    shape: 677 / 600,
     color: '#6b1210',
   },
   {
@@ -93,6 +114,7 @@ export const titles: Title[] = [
     description:
       'A wealthy family exposes their true selves to get their hands on a massive inheritance.',
     poster: burythehatchet,
+    shape: 720 / 1067,
     color: '#8a1111',
     credits: {
       'Brent Jones': 'Director, executive producer, cinematographer, editor',
@@ -106,6 +128,7 @@ export const titles: Title[] = [
     description:
       'This short film collection portrays themes ranging from evil criminals to deadly diseases and revenge. Open your eyes and discover fear.',
     poster: anathema,
+    shape: 720 / 1048,
     color: '#4a2a0b',
   },
   {
@@ -115,28 +138,31 @@ export const titles: Title[] = [
     description:
       'This huge compilation of stories has something for everyone. Find it all here on Panacea.',
     poster: panacea,
+    shape: 457 / 640,
     color: '#6a3f14',
   },
   {
-    name: "Devil's Circus",
+    name: 'Devil’s Circus',
     details: 'Web series',
     line: 'A life of death forges them into cold hearted killers.',
     description:
-      "Devil's Circus follows three murderers from childhood trauma to adulthood, on a rampage of home invasions, robbery, and brutality. Local law enforcement and the FBI always seem to be one step behind.",
+      'Devil’s Circus follows three murderers from childhood trauma to adulthood, on a rampage of home invasions, robbery, and brutality. Local law enforcement and the FBI always seem to be one step behind.',
     award: {
+      result: 'Won',
       honors: [
         'Outstanding Drama Series',
         'Outstanding Director in a Drama Series',
       ],
       festival: '2014 LA Webfest',
-      links: [
-        {
-          label: 'See it at Moxie Cinema',
-          url: 'https://www.moxiecinema.com/films/devils-circus',
-        },
-      ],
     },
+    links: [
+      {
+        label: 'Moxie Cinema',
+        url: 'https://www.moxiecinema.com/films/devils-circus',
+      },
+    ],
     poster: devilscircus,
+    shape: 373 / 523,
     color: '#6b3705',
     series: true,
   },
@@ -149,28 +175,30 @@ export const titles: Title[] = [
     award: {
       honors: ['Official Selection'],
       festival: '2015 LA Webfest',
-      links: [
-        {
-          label: 'See it on Facebook',
-          url: 'https://www.facebook.com/profile.php?id=100066534623396',
-        },
-        {
-          label: 'Stranger on IMDb',
-          url: 'https://www.imdb.com/title/tt3564022/',
-        },
-      ],
     },
+    links: [
+      {
+        label: 'IMDb',
+        url: 'https://www.imdb.com/title/tt3564022/',
+      },
+      {
+        label: 'Facebook',
+        url: 'https://www.facebook.com/profile.php?id=100066534623396',
+      },
+    ],
     poster: stranger,
+    shape: 720 / 917,
     color: '#1f2d78',
     series: true,
   },
   {
     name: 'Cobalt Blue',
     details: 'Web series',
-    line: 'All my life I wanted to be a private investigator.',
+    line: '“All my life I wanted to be a private investigator.”',
     description:
       'Jackson Hobbs is a private investigator who works by the codes set forth by characters such as Magnum P.I. and Simon & Simon. Join him and his unhinged partner as they take on whatever mysterious case they can get their hands on.',
     poster: cobaltblue,
+    shape: 457 / 640,
     color: '#0b4c74',
     series: true,
   },
@@ -181,20 +209,28 @@ export const titles: Title[] = [
     description:
       'Who am I? An amnesiac tries to discover his true identity and the odd cast of characters he meets along the way.',
     award: {
-      honors: ['Nominated for Outstanding Special/Visual Effects in a Drama'],
+      result: 'Nominated for',
+      honors: ['Outstanding Special/Visual Effects in a Drama'],
       festival: '2016 LA Webfest',
-      links: [
+      proof: [
         {
-          label: 'See it on Facebook',
+          label: 'See the laurel on Facebook',
           url: 'https://www.facebook.com/photo/?fbid=759530187515295&set=a.381824000777575',
-        },
-        {
-          label: 'Grande Mal on IMDb',
-          url: 'https://www.imdb.com/title/tt4425140/',
         },
       ],
     },
+    links: [
+      {
+        label: 'IMDb',
+        url: 'https://www.imdb.com/title/tt4425140/',
+      },
+      {
+        label: 'Facebook',
+        url: 'https://www.facebook.com/profile.php?id=100068499336997',
+      },
+    ],
     poster: grandemal,
+    shape: 362 / 523,
     color: '#36494c',
     series: true,
     credits: {
@@ -207,6 +243,7 @@ export const titles: Title[] = [
     details: 'Web series',
     description: 'Description to come.',
     poster: barbarians,
+    shape: 720 / 1048,
     color: '#532410',
     series: true,
     credits: {
