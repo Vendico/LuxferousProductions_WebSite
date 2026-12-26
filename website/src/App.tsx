@@ -1,27 +1,46 @@
+import { useEffect } from 'react';
 import { Footer, Header } from './Chrome';
-import { Home } from './Home';
+import { Link, usePath } from './navigation';
+import { ScreeningRoom, type Shelf } from './ScreeningRoom';
+import { titles } from './titles';
 
-const OLD_FILMOGRAPHY = '/filmogrophy';
-const HOME_PATHS = ['/', '/filmography'];
-
-function currentPath() {
-  const path = window.location.pathname
-    .replace(/(\/index)?\.html$/, '')
-    .replace(/\/+$/, '');
-  if (path === OLD_FILMOGRAPHY) {
-    // Links to the old, misspelled address still work
-    window.history.replaceState(
-      null,
-      '',
-      '/filmography' + window.location.hash,
-    );
-    return '/filmography';
-  }
-  return path || '/';
+interface Page {
+  title: string;
+  shelves: Shelf[];
 }
 
+const SITE = 'Luxferous Productions';
+const films: Shelf = { name: 'Films', titles: titles.filter(t => !t.series) };
+const webSeries: Shelf = {
+  name: 'Web series',
+  titles: titles.filter(t => t.series),
+};
+
+const home: Page = {
+  title: `${SITE}: films and web series`,
+  shelves: [films, webSeries],
+};
+
+/** Each address here also needs a file in vite.config.ts. */
+const pages: Record<string, Page | undefined> = {
+  '/': home,
+  '/films': { title: `Films - ${SITE}`, shelves: [films] },
+  '/web-series': { title: `Web series - ${SITE}`, shelves: [webSeries] },
+  // Older addresses that people may still have
+  '/filmography': home,
+  '/filmogrophy': home,
+};
+
 export function App() {
-  return HOME_PATHS.includes(currentPath()) ? <Home /> : <NotFound />;
+  const path = usePath();
+  const page = pages[path];
+  const title = page?.title ?? `Page not found - ${SITE}`;
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  return page ? <ScreeningRoom shelves={page.shelves} /> : <NotFound />;
 }
 
 function NotFound() {
@@ -32,7 +51,7 @@ function NotFound() {
         <h1>Page not found</h1>
         <p>There's nothing at this address.</p>
         <p>
-          <a href="/">See the films and web series</a>
+          <Link href="/">See the films and web series</Link>
         </p>
       </main>
       <Footer />

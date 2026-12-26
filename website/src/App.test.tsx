@@ -52,7 +52,7 @@ test('one step never moves a visible poster across the strip', () => {
 
 test('choosing a title from a list shows it at the top', () => {
   open('/');
-  const series = document.getElementById('series')!;
+  const series = screen.getByRole('region', { name: 'Web series' });
   fireEvent.click(within(series).getByRole('button', { name: /Cobalt Blue/ }));
   expect(heading()).toBe('Cobalt Blue');
 });
@@ -71,17 +71,36 @@ test.each([
   '/',
   '/filmography',
   '/filmography/',
-  '/filmography.html',
+  '/filmogrophy',
   '/index.html',
+  '/films.html',
 ])('%s shows the films', path => {
   open(path);
   expect(heading()).toBe(titles[0].name);
 });
 
-test('the old misspelled address still works', () => {
-  open('/filmogrophy');
-  expect(heading()).toBe(titles[0].name);
-  expect(window.location.pathname).toBe('/filmography');
+const stepThrough = (count: number) =>
+  Array.from({ length: count }, () => {
+    const name = heading();
+    fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+    return name;
+  });
+
+test('the menu opens a page of films only, and one of web series only', () => {
+  open('/');
+  const menu = within(screen.getByRole('navigation'));
+
+  fireEvent.click(menu.getByRole('link', { name: 'Films' }));
+  expect(window.location.pathname).toBe('/films');
+  expect(document.title).toBe('Films - Luxferous Productions');
+  const films = titles.filter(t => !t.series).map(t => t.name);
+  expect(stepThrough(films.length + 1)).toEqual([...films, films[0]]);
+
+  fireEvent.click(menu.getByRole('link', { name: 'Web series' }));
+  expect(window.location.pathname).toBe('/web-series');
+  const series = titles.filter(t => t.series).map(t => t.name);
+  expect(stepThrough(series.length + 1)).toEqual([...series, series[0]]);
+  expect(screen.queryByRole('region', { name: 'Films' })).toBeNull();
 });
 
 test('an unknown address says so', () => {
