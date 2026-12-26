@@ -56,6 +56,15 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               <Details title={now} />
             </p>
             {now.description && <p>{now.description}</p>}
+            {now.credits && (
+              <ul className="credits">
+                {Object.entries(now.credits).map(([name, roles]) => (
+                  <li key={name}>
+                    <strong>{name}</strong> {roles}
+                  </li>
+                ))}
+              </ul>
+            )}
             {now.award && (
               <p className="award">
                 {now.award.honors.join(' and ')}, {now.award.festival}

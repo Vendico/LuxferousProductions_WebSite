@@ -57,6 +57,16 @@ test('choosing a title from a list shows it at the top', () => {
   expect(heading()).toBe('Cobalt Blue');
 });
 
+test('Brent and Joel are credited only on titles with known credits', () => {
+  open('/');
+  expect(screen.queryByText('Joel Rook')).toBeNull();
+  const series = screen.getByRole('region', { name: 'Web series' });
+  fireEvent.click(within(series).getByRole('button', { name: /Grande Mal/ }));
+  expect(screen.getByText('Joel Rook').parentElement!.textContent).toBe(
+    'Joel Rook Writer, plays John Doe',
+  );
+});
+
 test('swiping the filmstrip changes the title', () => {
   open('/');
   const strip = document.querySelector('.strip')!;

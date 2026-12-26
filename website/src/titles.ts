@@ -34,6 +34,8 @@ export interface Title {
   /** Page background while this title is showing. Must be dark enough for white text. */
   color: string;
   series?: boolean;
+  /** What Brent Jones and Joel Rook did on it. Nobody else is credited on the site. */
+  credits?: { 'Brent Jones': string; 'Joel Rook': string };
 }
 
 /** In filmstrip order. */
@@ -56,6 +58,10 @@ export const titles: Title[] = [
     description: 'Only an insane young man can handle saving the world.',
     poster: pennyman,
     color: '#262a63',
+    credits: {
+      'Brent Jones': 'Director',
+      'Joel Rook': 'Writer',
+    },
   },
   {
     name: 'Creeps',
@@ -66,6 +72,10 @@ export const titles: Title[] = [
       'A trio of teenagers decide to fight when monsters move into their town.',
     poster: creeps,
     color: '#343437',
+    credits: {
+      'Brent Jones': 'Director',
+      'Joel Rook': 'Writer',
+    },
   },
   {
     name: 'Top Secret Crush',
@@ -84,6 +94,10 @@ export const titles: Title[] = [
       'A wealthy family exposes their true selves to get their hands on a massive inheritance.',
     poster: burythehatchet,
     color: '#8a1111',
+    credits: {
+      'Brent Jones': 'Director, executive producer, cinematographer, editor',
+      'Joel Rook': 'Writer',
+    },
   },
   {
     name: 'Anathema',
@@ -183,6 +197,10 @@ export const titles: Title[] = [
     poster: grandemal,
     color: '#36494c',
     series: true,
+    credits: {
+      'Brent Jones': 'Director, executive producer, cinematographer, editor',
+      'Joel Rook': 'Writer, plays John Doe',
+    },
   },
   {
     name: 'Barbarians',
@@ -191,5 +209,9 @@ export const titles: Title[] = [
     poster: barbarians,
     color: '#532410',
     series: true,
+    credits: {
+      'Brent Jones': 'Director, writer, producer, cinematographer, editor',
+      'Joel Rook': 'Writer, author of the novel',
+    },
   },
 ];
