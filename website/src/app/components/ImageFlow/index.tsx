@@ -14,52 +14,49 @@ export interface IImageFlowSlide {
   image: string;
 }
 
+// How many slides to render on each side of the active one. It has to reach past
+// the screen edge, with room to spare for fast clicking, so that slides are only
+// ever added and removed out of sight.
+const SLIDES_PER_SIDE = 15;
+
 export function ImageFlow(props: { slides: IImageFlowSlide[] }) {
   const { slides } = props;
-  const initialState = {
-    slideIndex: 0,
-  };
+  // Counts up or down without limit. Wrapping it at the ends of the list would
+  // animate the whole strip back to the start.
+  const [position, setPosition] = React.useState(0);
 
-  const slidesReducer = (state, event) => {
-    if (event.type === 'NEXT') {
-      return {
-        ...state,
-        slideIndex: (state.slideIndex + 1) % slides.length,
-      };
-    }
-    if (event.type === 'PREV') {
-      return {
-        ...state,
-        slideIndex:
-          state.slideIndex === 0 ? slides.length - 1 : state.slideIndex - 1,
-      };
-    }
-  };
-  const [state, dispatch] = React.useReducer(slidesReducer, initialState);
+  const visiblePositions = Array.from(
+    { length: SLIDES_PER_SIDE * 2 + 1 },
+    (_, i) => position - SLIDES_PER_SIDE + i,
+  );
 
   return (
     <SlidesWrapper>
       <button
         className="left"
-        onClick={() => dispatch({ type: 'PREV' })}
+        onClick={() => setPosition(p => p - 1)}
         title="Scroll Left"
       >
         ‹
       </button>
       <Slides>
-        {[...slides, ...slides, ...slides].map((slide, i) => {
-          let offset = slides.length + (state.slideIndex - i);
+        {visiblePositions.map(slidePosition => {
+          const slide =
+            slides[
+              ((slidePosition % slides.length) + slides.length) % slides.length
+            ];
+          const offset = position - slidePosition;
           return (
-            <>
-              <Slide slide={slide} offset={offset} key={i} />
+            <React.Fragment key={slidePosition}>
+              <Slide slide={slide} offset={offset} />
               <Description slide={slide} offset={offset} />
-            </>
+            </React.Fragment>
           );
         })}
       </Slides>
       <button
         className="right"
-        onClick={() => dispatch({ type: 'NEXT' })}
+        onClick={() => setPosition(p => p + 1)}
         title="Scroll Right"
       >
         ›
