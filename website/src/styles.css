@@ -249,6 +249,20 @@ h1:focus {
   font-weight: 600;
 }
 
+.awards .source {
+  margin: 0;
+}
+
+.awards .source a {
+  display: inline-block;
+  padding-block: 10px;
+  text-underline-offset: 4px;
+}
+
+.awards .source a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .awards + .footer {
   margin-top: 0;
 }
