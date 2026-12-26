@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Footer, Header } from './Chrome';
+import { CreditsSection } from './CreditsSection';
 import { Filmstrip } from './Filmstrip';
 import type { Title } from './titles';
 
@@ -81,6 +82,7 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               onClick={() => step(1)}
             />
           </div>
+          <CreditsSection title={now} />
         </main>
       </div>
       {shelves.map(shelf => (
@@ -109,10 +111,15 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
 }
 
 function Details({ title }: { title: Title }) {
-  if (!title.rating) return title.details;
   return (
     <>
-      {title.details}, <span className="rating">{title.rating}</span>
+      {title.details}
+      {title.year && `, ${title.year}`}
+      {title.rating && (
+        <>
+          , <span className="rating">{title.rating}</span>
+        </>
+      )}
     </>
   );
 }

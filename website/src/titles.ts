@@ -20,6 +20,19 @@ interface Award {
   source?: { name: string; url: string };
 }
 
+interface Credit {
+  name: string;
+  /** The job or character. Left out when it isn't known. */
+  role?: string;
+}
+
+export interface Credits {
+  crew?: Credit[];
+  cast: Credit[];
+  /** The title's IMDb page. */
+  imdb?: string;
+}
+
 export interface Title {
   name: string;
   /** Genre and length, or the kind of title. */
@@ -34,6 +47,10 @@ export interface Title {
   /** Page background while this title is showing. Must be dark enough for white text. */
   color: string;
   series?: boolean;
+  /** Shown after the details. */
+  year?: number;
+  /** Shown under the filmstrip. Leave out until they are known. */
+  credits?: Credits;
 }
 
 /** In filmstrip order. */
@@ -56,6 +73,25 @@ export const titles: Title[] = [
     description: 'Only an insane young man can handle saving the world.',
     poster: pennyman,
     color: '#262a63',
+    year: 2015,
+    credits: {
+      crew: [
+        { name: 'Brent Jones', role: 'Director' },
+        { name: 'Joel Rook', role: 'Writer' },
+      ],
+      cast: [
+        { name: 'David Link' },
+        { name: 'John Cockroft' },
+        { name: 'Teri Austin' },
+        { name: 'Andrew Ormiston' },
+        { name: 'Timothy Grassi' },
+        { name: 'Richie Lee' },
+        { name: 'Luke Cockroft' },
+        { name: 'David Marr' },
+        { name: 'Sarah Dameron' },
+        { name: 'Edward Brandt' },
+      ],
+    },
   },
   {
     name: 'Creeps',
@@ -66,6 +102,28 @@ export const titles: Title[] = [
       'A trio of teenagers decide to fight when monsters move into their town.',
     poster: creeps,
     color: '#343437',
+    year: 2016,
+    credits: {
+      crew: [
+        { name: 'Brent Jones', role: 'Director' },
+        { name: 'Joel Rook', role: 'Writer' },
+      ],
+      cast: [
+        { name: 'Mark Cockroft' },
+        { name: 'Sam Hook' },
+        { name: 'Luke Cockroft' },
+        { name: 'Kolyn Marshall' },
+        { name: 'Teri Austin' },
+        { name: 'Helena Lee' },
+        { name: 'Hemlock Knight' },
+        { name: 'Troy Dunkle' },
+        { name: 'Jared Hinde' },
+        { name: 'Jerry Freeman' },
+        { name: 'Ed Thompson' },
+        { name: 'Sheri Lynn Baker' },
+        { name: 'John Cockroft' },
+      ],
+    },
   },
   {
     name: 'Top Secret Crush',
@@ -74,6 +132,14 @@ export const titles: Title[] = [
     line: 'High stakes espionage collides with ordinary people.',
     poster: topsecretcrush,
     color: '#6b1210',
+    credits: {
+      cast: [
+        { name: 'Brandon Johnson' },
+        { name: 'Helena Lee' },
+        { name: 'John Cockroft' },
+        { name: 'Teri Austin' },
+      ],
+    },
   },
   {
     name: 'Bury the Hatchet',
@@ -84,6 +150,18 @@ export const titles: Title[] = [
       'A wealthy family exposes their true selves to get their hands on a massive inheritance.',
     poster: burythehatchet,
     color: '#8a1111',
+    credits: {
+      crew: [
+        { name: 'Brent Jones', role: 'Director' },
+        { name: 'Joel Rook', role: 'Writer' },
+        { name: 'Brent Jones', role: 'Executive producer' },
+        { name: 'April Deweese', role: 'Co-producer' },
+        { name: 'Brent Jones', role: 'Cinematographer' },
+        { name: 'Brent Jones', role: 'Editor' },
+        { name: 'Dylan Law', role: 'Poster' },
+      ],
+      cast: [{ name: 'James Norris' }, { name: 'Carmen Patterson' }],
+    },
   },
   {
     name: 'Anathema',
@@ -157,6 +235,28 @@ export const titles: Title[] = [
     poster: grandemal,
     color: '#36494c',
     series: true,
+    year: 2015,
+    credits: {
+      crew: [
+        { name: 'Brent Jones', role: 'Director' },
+        { name: 'Joel Rook', role: 'Writer' },
+        { name: 'Brent Jones', role: 'Executive producer' },
+        { name: 'Brent Jones', role: 'Cinematographer' },
+        { name: 'Brent Jones', role: 'Editor' },
+      ],
+      cast: [
+        { name: 'Joel Rook', role: 'John Doe' },
+        { name: 'David Link', role: 'Man, Sirius and others' },
+        { name: 'Sarah Rebottaro', role: 'Allie Hammond' },
+        { name: 'John Cockroft', role: 'Carlin Astrid' },
+        { name: 'Sheri Lynn Baker', role: 'Delilah' },
+        { name: 'Jose Avendano', role: 'Simon' },
+        { name: 'Edward Brandt' },
+        { name: 'Ed Thompson', role: 'Silas Dover' },
+        { name: 'Troy Dunkle', role: 'Belus' },
+      ],
+      imdb: 'https://www.imdb.com/title/tt4425140/',
+    },
   },
   {
     name: 'Barbarians',
@@ -165,5 +265,27 @@ export const titles: Title[] = [
     poster: barbarians,
     color: '#532410',
     series: true,
+    credits: {
+      crew: [
+        { name: 'Brent Jones', role: 'Director' },
+        { name: 'Joel Rook', role: 'Writer, and author of the novel' },
+        { name: 'Brent Jones', role: 'Writer' },
+        { name: 'Brent Jones', role: 'Producer' },
+        { name: 'Brent Jones', role: 'Cinematographer' },
+        { name: 'Brent Jones', role: 'Editor' },
+        { name: 'Matt Hyde', role: 'Composer' },
+      ],
+      cast: [
+        { name: 'Brent Custer' },
+        { name: 'Jordan Fox' },
+        { name: 'Anthony Narvaez' },
+        { name: 'John Creson' },
+        { name: 'David Link' },
+        { name: 'Edward Brandt' },
+        { name: 'Sarah Dameron' },
+        { name: 'Michael Stout' },
+        { name: 'Lance Mellenbruch' },
+      ],
+    },
   },
 ];

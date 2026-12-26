@@ -57,6 +57,20 @@ test('choosing a title from a list shows it at the top', () => {
   expect(heading()).toBe('Cobalt Blue');
 });
 
+test('credits show only for a title that has them', () => {
+  open('/');
+  expect(screen.queryByRole('region', { name: 'Credits' })).toBeNull();
+  const series = screen.getByRole('region', { name: 'Web series' });
+  fireEvent.click(within(series).getByRole('button', { name: /Grande Mal/ }));
+  const credits = within(screen.getByRole('region', { name: 'Credits' }));
+  expect(credits.getByText('John Doe')).toBeTruthy();
+  expect(
+    credits
+      .getByRole('link', { name: 'Grande Mal on IMDb' })
+      .getAttribute('href'),
+  ).toBe('https://www.imdb.com/title/tt4425140/');
+});
+
 test('swiping the filmstrip changes the title', () => {
   open('/');
   const strip = document.querySelector('.strip')!;
