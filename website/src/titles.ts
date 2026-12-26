@@ -12,12 +12,12 @@ import stranger from './posters/stranger.jpg';
 import topsecretcrush from './posters/topsecretcrush.jpg';
 
 interface Award {
-  /** What it won, or "Official Selection". */
+  /** What it won, "Nominated for ..." or "Official Selection". */
   honors: string[];
   /** Year and festival. */
   festival: string;
-  /** A page that confirms it. */
-  source?: { name: string; url: string };
+  /** Pages that confirm it, or the title's own pages. */
+  links?: { label: string; url: string }[];
 }
 
 interface Credit {
@@ -193,10 +193,12 @@ export const titles: Title[] = [
         'Outstanding Director in a Drama Series',
       ],
       festival: '2014 LA Webfest',
-      source: {
-        name: 'Moxie Cinema',
-        url: 'https://www.moxiecinema.com/films/devils-circus',
-      },
+      links: [
+        {
+          label: 'See it at Moxie Cinema',
+          url: 'https://www.moxiecinema.com/films/devils-circus',
+        },
+      ],
     },
     poster: devilscircus,
     color: '#6b3705',
@@ -211,6 +213,16 @@ export const titles: Title[] = [
     award: {
       honors: ['Official Selection'],
       festival: '2015 LA Webfest',
+      links: [
+        {
+          label: 'See it on Facebook',
+          url: 'https://www.facebook.com/profile.php?id=100066534623396',
+        },
+        {
+          label: 'Stranger on IMDb',
+          url: 'https://www.imdb.com/title/tt3564022/',
+        },
+      ],
     },
     poster: stranger,
     color: '#1f2d78',
@@ -232,6 +244,20 @@ export const titles: Title[] = [
     line: 'Everything is a clue. Pay attention.',
     description:
       'Who am I? An amnesiac tries to discover his true identity and the odd cast of characters he meets along the way.',
+    award: {
+      honors: ['Nominated for Outstanding Special/Visual Effects in a Drama'],
+      festival: '2016 LA Webfest',
+      links: [
+        {
+          label: 'See it on Facebook',
+          url: 'https://www.facebook.com/photo/?fbid=759530187515295&set=a.381824000777575',
+        },
+        {
+          label: 'Grande Mal on IMDb',
+          url: 'https://www.imdb.com/title/tt4425140/',
+        },
+      ],
+    },
     poster: grandemal,
     color: '#36494c',
     series: true,

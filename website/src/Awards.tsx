@@ -26,11 +26,13 @@ export function Awards() {
                       ))}
                     </ul>
                     <p className="festival">{award.festival}</p>
-                    {award.source && (
-                      <p className="source">
-                        <a href={award.source.url}>
-                          See it at {award.source.name}
-                        </a>
+                    {award.links && (
+                      <p className="links">
+                        {award.links.map(({ label, url }) => (
+                          <a key={url} href={url}>
+                            {label}
+                          </a>
+                        ))}
                       </p>
                     )}
                   </div>
