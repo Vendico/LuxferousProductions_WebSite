@@ -73,11 +73,13 @@ doesn't publish: copy the contents of `build/` to the root of that repository.
 GitHub Pages can take about 10 minutes to show the change to people who have
 visited recently.
 
-## Rights
+## License
 
-No license has been chosen for this code yet, so being able to read it here
-doesn't give permission to reuse it. The posters, logo, film descriptions and
-videos aren't part of the code: they belong to Luxferous Productions or their
-respective owners. The parts credited above keep their own licenses, and the
-[Archivo](https://fontsource.org/fonts/archivo) font is under the SIL Open Font
-License.
+The code is under the [MIT License](LICENSE), so you're free to reuse it.
+
+The license doesn't cover the posters and other pictures, the logo, the film
+descriptions and taglines, or the videos. Those belong to Luxferous Productions
+or their respective owners, so please don't reuse them without permission.
+
+The [Archivo](https://fontsource.org/fonts/archivo) font is under the SIL Open
+Font License, and the work credited above keeps its own license.
