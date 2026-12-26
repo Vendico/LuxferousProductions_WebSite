@@ -108,6 +108,14 @@ test('a series plays its whole playlist from the first episode', () => {
   expect(src).toContain('list=PLhdIghekTs8zW5_kuXKy1Wh_2TonQxmzr');
 });
 
+test('Behind the scenes plays every clip, one after another', () => {
+  open('/films/penny-man');
+  fireEvent.click(screen.getByRole('button', { name: 'Behind the scenes' }));
+  const { src } = document.querySelector('iframe')!;
+  expect(src).toContain('/embed/xHxn8mRaQAQ?');
+  expect(src).toContain('playlist=cMnPdb-iyoQ,SV-oZ4Yw-Wo,EYY2IkbvW4o');
+});
+
 const drag = (from: number, to: number) => {
   const strip = document.querySelector('.strip')!;
   strip.setPointerCapture = () => {};
@@ -209,21 +217,26 @@ const stepThrough = (count: number) =>
     return name;
   });
 
-test('the menu opens a page of films only, and one of web series only', () => {
+test('the menu opens a page for each kind of title', () => {
   open('/');
   const menu = within(screen.getByRole('navigation'));
 
   fireEvent.click(menu.getByRole('link', { name: 'Films' }));
   expect(window.location.pathname).toBe('/films');
   expect(document.title).toBe('Films - Luxferous Productions');
-  const films = titles.filter(t => !t.series).map(t => t.name);
+  const films = titles.filter(t => !t.kind).map(t => t.name);
   expect(stepThrough(films.length + 1)).toEqual([...films, films[0]]);
 
   fireEvent.click(menu.getByRole('link', { name: 'Web series' }));
   expect(window.location.pathname).toBe('/web-series');
-  const series = titles.filter(t => t.series).map(t => t.name);
+  const series = titles.filter(t => t.kind === 'series').map(t => t.name);
   expect(stepThrough(series.length + 1)).toEqual([...series, series[0]]);
   expect(screen.queryByRole('region', { name: 'Films' })).toBeNull();
+
+  fireEvent.click(menu.getByRole('link', { name: 'Short films' }));
+  expect(window.location.pathname).toBe('/short-films');
+  const shorts = titles.filter(t => t.kind === 'short').map(t => t.name);
+  expect(stepThrough(shorts.length + 1)).toEqual([...shorts, shorts[0]]);
 });
 
 test('the Awards page lists every title that has an award', () => {

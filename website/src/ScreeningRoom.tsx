@@ -171,7 +171,7 @@ export function ScreeningRoom({ room, showing }: Props) {
                     <img src={title.poster} alt="" loading="lazy" />
                   </span>
                   <span className="name">{title.name}</span>
-                  {!title.series && (
+                  {title.kind !== 'series' && (
                     <span className="details">
                       <Details title={title} />
                     </span>

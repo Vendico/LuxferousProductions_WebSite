@@ -21,15 +21,19 @@ interface Page {
 const SITE = 'Luxferous Productions';
 export const NOT_FOUND = `Page not found - ${SITE}`;
 
-const films: Shelf = { name: 'Films', titles: titles.filter(t => !t.series) };
+const films: Shelf = { name: 'Films', titles: titles.filter(t => !t.kind) };
 const webSeries: Shelf = {
   name: 'Web series',
-  titles: titles.filter(t => t.series),
+  titles: titles.filter(t => t.kind === 'series'),
+};
+const shortFilms: Shelf = {
+  name: 'Short films',
+  titles: titles.filter(t => t.kind === 'short'),
 };
 
 const home: Page = {
-  title: `${SITE}: films and web series`,
-  room: { base: '/titles', shelves: [films, webSeries] },
+  title: `${SITE}: films, short films and web series`,
+  room: { base: '/titles', shelves: [films, webSeries, shortFilms] },
 };
 
 /** The build makes a file for each of these, and for each title in a room. */
@@ -43,6 +47,10 @@ const pages: Record<string, Page | undefined> = {
     title: `Web series - ${SITE}`,
     room: { base: '/web-series', shelves: [webSeries] },
   },
+  '/short-films': {
+    title: `Short films - ${SITE}`,
+    room: { base: '/short-films', shelves: [shortFilms] },
+  },
   '/awards': { title: `Awards - ${SITE}` },
   '/titles': home,
   // Older addresses that people may still have
@@ -54,8 +62,10 @@ export const addressIn = (room: Room, title: Title) =>
   `${room.base}/${slugOf(title)}`;
 
 /** The address of a title among its own kind. */
-export const addressOf = (title: Title) =>
-  `${title.series ? '/web-series' : '/films'}/${slugOf(title)}`;
+export const addressOf = (title: Title) => {
+  const page = { series: '/web-series', short: '/short-films', film: '/films' };
+  return `${page[title.kind ?? 'film']}/${slugOf(title)}`;
+};
 
 export interface Place {
   title: string;

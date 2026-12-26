@@ -26,7 +26,7 @@ function NotFound() {
         <h1>Page not found</h1>
         <p>There’s nothing at this address.</p>
         <p>
-          <Link href="/">See the films and web series</Link>
+          <Link href="/">See all the titles</Link>
         </p>
       </main>
       <Footer />
