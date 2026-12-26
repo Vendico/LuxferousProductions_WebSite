@@ -1,3 +1,4 @@
+import { music, vintage, type Gallery } from './galleries';
 import { slugOf, titles, type Title } from './titles';
 
 export interface Shelf {
@@ -14,8 +15,9 @@ export interface Room {
 
 interface Page {
   title: string;
-  /** The Awards page has none. */
   room?: Room;
+  /** The Awards page has neither a room nor a gallery. */
+  gallery?: Gallery;
 }
 
 const SITE = 'Luxferous Productions';
@@ -51,6 +53,8 @@ const pages: Record<string, Page | undefined> = {
     title: `Short films - ${SITE}`,
     room: { base: '/short-films', shelves: [shortFilms] },
   },
+  '/music': { title: `${music.name} - ${SITE}`, gallery: music },
+  '/vintage': { title: `${vintage.name} - ${SITE}`, gallery: vintage },
   '/awards': { title: `Awards - ${SITE}` },
   '/titles': home,
   // Older addresses that people may still have
@@ -70,6 +74,7 @@ export const addressOf = (title: Title) => {
 export interface Place {
   title: string;
   room?: Room;
+  gallery?: Gallery;
   /** The title that the address names, if it names one. */
   showing?: Title;
 }

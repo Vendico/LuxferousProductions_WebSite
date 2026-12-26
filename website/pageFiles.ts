@@ -4,6 +4,8 @@ import sharp from 'sharp';
 import { runnerImport, type Plugin } from 'vite';
 import type { Title } from './src/titles';
 
+type Picture = Pick<Title, 'poster' | 'shape'>;
+
 /** Link previews need full addresses. Change this when the domain changes. */
 const SITE_URL = 'https://vendico.github.io';
 
@@ -17,7 +19,7 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Up to four titles, spread evenly over the list. */
-const pick = (titles: Title[]) => {
+const pick = (titles: Picture[]) => {
   const count = Math.min(CARD_POSTERS, titles.length);
   return Array.from(
     { length: count },
@@ -26,7 +28,7 @@ const pick = (titles: Title[]) => {
 };
 
 /** The picture in a link preview: posters in a row, lit by the first one. */
-async function drawCard(titles: Title[]) {
+async function drawCard(titles: Picture[]) {
   const shapes = titles.reduce((sum, { shape }) => sum + shape, 0);
   const gaps = CARD_GAP * (titles.length - 1);
   const height = Math.floor(
@@ -35,7 +37,7 @@ async function drawCard(titles: Title[]) {
       (CARD.width - 2 * CARD_MARGIN - gaps) / shapes,
     ),
   );
-  const file = ({ poster }: Title) => `.${poster}`;
+  const file = ({ poster }: Picture) => `.${poster}`;
 
   let left = Math.round((CARD.width - gaps - height * shapes) / 2);
   const posters = [];
@@ -85,7 +87,7 @@ export function pageFiles(): Plugin {
       /** The page for each place, by its main address. */
       const pages = new Map<string, string>();
       for (const [path, place] of places) {
-        const { title, room, showing } = place;
+        const { title, room, gallery, showing } = place;
         // The home page is also at /filmography, and a film also at /titles/…
         const address = showing
           ? addressOf(showing)
@@ -96,15 +98,16 @@ export function pageFiles(): Plugin {
           const card = `/previews/${address.slice(1).replaceAll('/', '-') || 'home'}.jpg`;
           const onPage = room
             ? room.shelves.flatMap(s => s.titles)
-            : home.filter(t => t.award);
+            : (gallery?.clips.map(c => ({ poster: c.still, shape: 16 / 9 })) ??
+              home.filter(t => t.award));
           write(
             card.slice(1),
             await drawCard(showing ? [showing] : pick(onPage)),
           );
 
-          const about =
-            showing &&
-            (showing.line ?? `${showing.details} from Luxferous Productions.`);
+          const about = showing
+            ? (showing.line ?? `${showing.details} from Luxferous Productions.`)
+            : gallery?.intro;
           const tags = {
             'og:type': 'website',
             'og:site_name': 'Luxferous Productions',

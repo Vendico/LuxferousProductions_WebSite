@@ -96,7 +96,8 @@ h1:focus {
 
 .header nav {
   display: flex;
-  gap: min(28px, 4.5vw);
+  flex-wrap: wrap;
+  gap: 0 min(28px, 4.5vw);
   white-space: nowrap;
 }
 
@@ -461,6 +462,67 @@ h1:focus {
   margin-top: 0;
 }
 
+/* Music and Vintage */
+
+.gallery {
+  padding: 40px var(--gutter) 0;
+}
+
+.gallery p {
+  margin: 14px 0 40px;
+}
+
+.gallery ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 36px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery button {
+  width: 100%;
+}
+
+.gallery button > span {
+  display: block;
+}
+
+.gallery .still {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.gallery img {
+  transition: transform 0.4s;
+}
+
+.gallery button:hover img {
+  transform: scale(1.04);
+}
+
+.gallery svg {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  fill: rgb(0 0 0 / 0.65);
+}
+
+.gallery .name {
+  margin-top: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gallery .details {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 /* All titles */
 
 .shelf {
@@ -592,7 +654,7 @@ h1:focus {
   }
 }
 
-/* Keeps the menu on one line on phones */
+/* Keeps the menu to two lines on phones */
 @media (max-width: 430px) {
   .header nav {
     font-size: 15px;

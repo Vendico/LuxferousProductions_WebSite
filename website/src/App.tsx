@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Awards } from './Awards';
 import { Footer, Header } from './Chrome';
+import { GalleryPage } from './GalleryPage';
 import { Link, usePath } from './navigation';
 import { NOT_FOUND, places } from './pages';
 import { ScreeningRoom } from './ScreeningRoom';
@@ -14,6 +15,10 @@ export function App() {
   }, [title]);
 
   if (!place) return <NotFound />;
+  if (place.gallery) {
+    // The key closes the player and starts afresh on another gallery
+    return <GalleryPage key={place.title} gallery={place.gallery} />;
+  }
   if (!place.room) return <Awards />;
   return <ScreeningRoom room={place.room} showing={place.showing} />;
 }

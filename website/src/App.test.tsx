@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { App } from './App';
 import { slotOf } from './Filmstrip';
 import { addressOf } from './pages';
+import { music, vintage } from './galleries';
 import { titles } from './titles';
 
 const open = (path: string) => {
@@ -237,6 +238,22 @@ test('the menu opens a page for each kind of title', () => {
   expect(window.location.pathname).toBe('/short-films');
   const shorts = titles.filter(t => t.kind === 'short').map(t => t.name);
   expect(stepThrough(shorts.length + 1)).toEqual([...shorts, shorts[0]]);
+});
+
+test.each([
+  ['Music', music],
+  ['Vintage', vintage],
+])('the %s page plays each of its videos', (name, { clips }) => {
+  open('/');
+  const menu = within(screen.getByRole('navigation'));
+  fireEvent.click(menu.getByRole('link', { name }));
+  expect(heading()).toBe(name);
+  expect(document.title).toBe(`${name} - Luxferous Productions`);
+  for (const clip of clips) {
+    fireEvent.click(screen.getByText(clip.name));
+    expect(document.querySelector('iframe')!.src).toContain(clip.id);
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  }
 });
 
 test('the Awards page lists every title that has an award', () => {
