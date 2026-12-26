@@ -170,7 +170,7 @@ test('the address follows the title, and Back returns to it', async () => {
   open('/films');
   fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
   expect(window.location.pathname).toBe('/films/penny-man');
-  expect(screen.getByText('2 of 7')).toBeTruthy();
+  expect(screen.getByText('2 of 8')).toBeTruthy();
   fireEvent.click(screen.getByRole('link', { name: 'Awards' }));
   expect(heading()).toBe('Awards');
   window.history.back();

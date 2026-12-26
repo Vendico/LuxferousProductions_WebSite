@@ -1,5 +1,6 @@
 import anathema from './posters/anathema.jpg';
 import barbarians from './posters/barbarians.jpg';
+import blackrabbit from './posters/blackrabbit.jpg';
 import burythehatchet from './posters/burythehatchet.jpg';
 import cobaltblue from './posters/cobaltblue.jpg';
 import creeps from './posters/creeps.jpg';
@@ -109,7 +110,7 @@ export const titles: Title[] = [
     description:
       'A trio of teenagers decide to fight when monsters move into their town.',
     videos: [
-      { label: 'Watch trailer', id: 'vuWxpoIbSFU' },
+      { label: 'Watch trailer', id: 'D05ojxqX7SY' },
       { label: 'Watch full film', id: 'T3sIx2z9EsA' },
     ],
     poster: creeps,
@@ -126,7 +127,7 @@ export const titles: Title[] = [
     rating: 'PG-13',
     line: 'High stakes espionage collides with ordinary people.',
     videos: [
-      { label: 'Watch trailer', id: 'pBkiQ-Ar0LY' },
+      { label: 'Watch trailer', id: 'APLXSCuFxXQ' },
       { label: 'Watch full film', id: 'aDgM_W1WJY0' },
     ],
     poster: topsecretcrush,
@@ -176,6 +177,16 @@ export const titles: Title[] = [
     poster: panacea,
     shape: 457 / 640,
     color: '#6a3f14',
+  },
+  {
+    name: 'Black Rabbit',
+    details: 'In production',
+    line: 'Take a trip down the rabbit hole of death.',
+    videos: [{ label: 'Watch trailer', id: 'jnWqYtBZwK4' }],
+    // The trailer's picture, until there's a poster
+    poster: blackrabbit,
+    shape: 640 / 329,
+    color: '#2b1830',
   },
   {
     name: 'Devil’s Circus',
