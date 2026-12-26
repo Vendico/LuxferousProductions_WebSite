@@ -11,6 +11,13 @@ import pennyman from './posters/pennyman.jpg';
 import stranger from './posters/stranger.jpg';
 import topsecretcrush from './posters/topsecretcrush.jpg';
 
+export interface Award {
+  /** What it won, or "Official Selection". */
+  honors: string[];
+  /** Year and festival. */
+  festival: string;
+}
+
 export interface Title {
   name: string;
   /** Genre and length, or the kind of title. */
@@ -19,7 +26,8 @@ export interface Title {
   /** The big line under the name: a poster tagline or a line from the description. */
   line?: string;
   description?: string;
-  award?: string;
+  /** Also puts the title on the Awards page. */
+  award?: Award;
   poster: string;
   /** Page background while this title is showing. Must be dark enough for white text. */
   color: string;
@@ -99,8 +107,13 @@ export const titles: Title[] = [
     line: 'A life of death forges them into cold hearted killers.',
     description:
       "Devil's Circus follows three murderers from childhood trauma to adulthood, on a rampage of home invasions, robbery, and brutality. Local law enforcement and the FBI always seem to be one step behind.",
-    award:
-      'Won Best Dramatic Series and Best Director of a Dramatic Series, 2014 LA Webfest',
+    award: {
+      honors: [
+        'Outstanding Drama Series',
+        'Outstanding Director in a Drama Series',
+      ],
+      festival: '2014 LA Webfest',
+    },
     poster: devilscircus,
     color: '#6b3705',
     series: true,
@@ -111,6 +124,10 @@ export const titles: Title[] = [
     line: 'This will probably include breaking the law.',
     description:
       'When an introverted slave to routine meets Charlie Boone, his life is turned upside down. Charlie uses insane methods to pull this introvert out of his shell and live life to its fullest.',
+    award: {
+      honors: ['Official Selection'],
+      festival: '2015 LA Webfest',
+    },
     poster: stranger,
     color: '#1f2d78',
     series: true,

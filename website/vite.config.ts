@@ -17,6 +17,7 @@ function githubPagesFallbacks(): Plugin {
       for (const file of [
         'films.html',
         'web-series.html',
+        'awards.html',
         'filmography.html',
         'filmogrophy.html',
         '404.html',

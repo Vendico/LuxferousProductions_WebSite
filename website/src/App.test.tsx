@@ -103,6 +103,20 @@ test('the menu opens a page of films only, and one of web series only', () => {
   expect(screen.queryByRole('region', { name: 'Films' })).toBeNull();
 });
 
+test('the Awards page lists every title that has an award', () => {
+  open('/');
+  const menu = within(screen.getByRole('navigation'));
+  fireEvent.click(menu.getByRole('link', { name: 'Awards' }));
+  expect(window.location.pathname).toBe('/awards');
+  expect(document.title).toBe('Awards - Luxferous Productions');
+  expect(heading()).toBe('Awards');
+  const names = screen
+    .getAllByRole('heading', { level: 2 })
+    .map(h => h.textContent);
+  expect(names).toEqual(["Devil's Circus", 'Stranger']);
+  expect(screen.getByText('Outstanding Drama Series')).toBeTruthy();
+});
+
 test('an unknown address says so', () => {
   open('/nope');
   expect(heading()).toBe('Page not found');
