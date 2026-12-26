@@ -14,14 +14,35 @@ import rocknthestutter from './stills/rocknthestutter.jpg';
 import sasquatch from './stills/sasquatch.jpg';
 import thewoods from './stills/thewoods.jpg';
 import unheardvoices from './stills/unheardvoices.jpg';
+import alienhand from './stills/clips/alienhand.jpg';
+import alreadydead from './stills/clips/alreadydead.jpg';
+import basement from './stills/clips/basement.jpg';
+import behindkingtoad from './stills/clips/behindkingtoad.jpg';
+import brutalmurders from './stills/clips/brutalmurders.jpg';
+import burying from './stills/clips/burying.jpg';
+import crawled from './stills/clips/crawled.jpg';
+import donttalk from './stills/clips/donttalk.jpg';
+import hadenough from './stills/clips/hadenough.jpg';
+import infrontofhim from './stills/clips/infrontofhim.jpg';
+import makingkingtoad from './stills/clips/makingkingtoad.jpg';
+import neverseen from './stills/clips/neverseen.jpg';
+import promised from './stills/clips/promised.jpg';
+import rockpaperscissors from './stills/clips/rockpaperscissors.jpg';
+import selfishness from './stills/clips/selfishness.jpg';
+import sidelined from './stills/clips/sidelined.jpg';
+import target from './stills/clips/target.jpg';
+import teleporter from './stills/clips/teleporter.jpg';
+import unexplained from './stills/clips/unexplained.jpg';
+import vampire from './stills/clips/vampire.jpg';
+import whathappened from './stills/clips/whathappened.jpg';
 
 export interface Clip {
   name: string;
   /** Who it's by or where it's from, and its length. */
-  details: string;
+  details?: string;
   /** Its YouTube id: the part after "v=" in its address. */
   id: string;
-  /** A picture from the video, 16 by 9. */
+  /** A picture from the video, 16 by 9, or 9 by 16 in an upright gallery. */
   still: string;
 }
 
@@ -29,6 +50,8 @@ export interface Clip {
 export interface Gallery {
   name: string;
   intro: string;
+  /** Its videos are taller than they're wide, like YouTube Shorts. */
+  upright?: boolean;
   clips: Clip[];
 }
 
@@ -138,6 +161,121 @@ export const vintage: Gallery = {
       details: '5 minutes',
       id: 'S6T_K-_a7eU',
       still: lured,
+    },
+  ],
+};
+
+export const clips: Gallery = {
+  name: 'Clips',
+  intro: 'Short moments from the films and web series.',
+  upright: true,
+  clips: [
+    {
+      name: 'What the Hell Happened?',
+      id: 'eqDFhWWDaKc',
+      still: whathappened,
+    },
+    {
+      name: 'Don’t Talk to the Hand',
+      id: 'd-z-BE-xwqg',
+      still: donttalk,
+    },
+    {
+      name: 'Serious Game of Rock, Paper, Scissors',
+      details: 'From Gape Wide Open',
+      id: 'rM37lndhamo',
+      still: rockpaperscissors,
+    },
+    {
+      name: 'These Pimps Were Sidelined',
+      id: 'e_5Ux0x6hiA',
+      still: sidelined,
+    },
+    {
+      name: 'The Making of King Toad',
+      id: 'mIVjEFisMWs',
+      still: makingkingtoad,
+    },
+    {
+      name: 'The Making of King Toad: Behind the Scenes',
+      id: 'PqDZHhnhqFE',
+      still: behindkingtoad,
+    },
+    {
+      name: 'Discovery of Multiple Brutal Murders',
+      id: 'TGsxbMYeX8A',
+      still: brutalmurders,
+    },
+    {
+      name: 'Your Selfishness Has Affected Others',
+      id: 'LhXbmySX_i0',
+      still: selfishness,
+    },
+    {
+      name: 'Look at What Crawled in Their Bed',
+      id: 'wkmSRotwKU0',
+      still: crawled,
+    },
+    {
+      name: 'Always Check Your Target Before Taking the Shot',
+      id: 'lIG-lmZGyrM',
+      still: target,
+    },
+    {
+      name: '“I Got a Teleporter… Zap!!”',
+      id: 'b1igBgQtZpA',
+      still: teleporter,
+    },
+    {
+      name: 'He Has Had Enough',
+      id: 'hFZzJHXIT_U',
+      still: hadenough,
+    },
+    {
+      name: 'He Promised to Help Her',
+      id: '5_Zg-EldUZM',
+      still: promised,
+    },
+    {
+      name: 'She Was Kidnapped in Front of Him',
+      id: 'I6im5uLfK3Y',
+      still: infrontofhim,
+    },
+    {
+      name: 'These Two Were Never Seen Again',
+      id: 'AJDPvAFpjYs',
+      still: neverseen,
+    },
+    {
+      name: 'She Was Already Dead',
+      id: 't9IDkotURjA',
+      still: alreadydead,
+    },
+    {
+      name: 'She Should Have Avoided the Basement',
+      id: '-s6Wu4QOUjI',
+      still: basement,
+    },
+    {
+      name: 'Locked in the Room with a Vampire',
+      id: '-EIKnPxOe6I',
+      still: vampire,
+    },
+    {
+      name: 'Unexplained Force Takes Father',
+      id: '1s1l3otaLRI',
+      still: unexplained,
+    },
+    {
+      name: 'Plan Ahead When Burying the Body',
+      id: 'OnxxaxWBYw4',
+      still: burying,
+    },
+    {
+      name: 'Alien Hand',
+      details: 'From the short film',
+      id: 'Caw8QCUpsNM',
+      still: alienhand,
     },
   ],
 };

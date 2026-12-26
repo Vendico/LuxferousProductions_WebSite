@@ -10,7 +10,7 @@ export function GalleryPage({ gallery }: { gallery: Gallery }) {
   return (
     <>
       <Header />
-      <main className="gallery">
+      <main className={gallery.upright ? 'gallery upright' : 'gallery'}>
         <h1>{gallery.name}</h1>
         <p>{gallery.intro}</p>
         <ul>
@@ -30,7 +30,9 @@ export function GalleryPage({ gallery }: { gallery: Gallery }) {
                   </svg>
                 </span>
                 <span className="name">{clip.name}</span>
-                <span className="details">{clip.details}</span>
+                {clip.details && (
+                  <span className="details">{clip.details}</span>
+                )}
               </button>
             </li>
           ))}
@@ -42,6 +44,7 @@ export function GalleryPage({ gallery }: { gallery: Gallery }) {
           <Player
             label={playing.name}
             video={playing}
+            upright={gallery.upright}
             onClose={() => setPlaying(undefined)}
           />,
           document.body,

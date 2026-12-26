@@ -1,4 +1,4 @@
-import { music, vintage, type Gallery } from './galleries';
+import { clips, music, vintage, type Gallery } from './galleries';
 import { slugOf, titles, type Title } from './titles';
 
 export interface Shelf {
@@ -53,6 +53,7 @@ const pages: Record<string, Page | undefined> = {
     title: `Short films - ${SITE}`,
     room: { base: '/short-films', shelves: [shortFilms] },
   },
+  '/clips': { title: `${clips.name} - ${SITE}`, gallery: clips },
   '/music': { title: `${music.name} - ${SITE}`, gallery: music },
   '/vintage': { title: `${vintage.name} - ${SITE}`, gallery: vintage },
   '/awards': { title: `Awards - ${SITE}` },

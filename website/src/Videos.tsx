@@ -38,10 +38,12 @@ interface PlayerProps {
   /** Says what's playing, for screen readers. */
   label: string;
   video: Pick<Video, 'id' | 'list' | 'then'>;
+  /** The video is taller than it's wide. */
+  upright?: boolean;
   onClose: () => void;
 }
 
-export function Player({ label, video, onClose }: PlayerProps) {
+export function Player({ label, video, upright, onClose }: PlayerProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current!.close();
   const list = video.list ? `&list=${video.list}` : '';
@@ -54,7 +56,7 @@ export function Player({ label, video, onClose }: PlayerProps) {
   return (
     <dialog
       ref={dialog}
-      className="player"
+      className={upright ? 'player upright' : 'player'}
       aria-label={label}
       onClose={onClose}
       // Only a click outside the video lands on the dialog itself
