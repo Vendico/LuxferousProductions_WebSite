@@ -11,7 +11,7 @@ import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { App } from './App';
 import { slotOf } from './Filmstrip';
 import { addressOf } from './pages';
-import { music, vintage } from './galleries';
+import { clips, music, vintage } from './galleries';
 import { titles } from './titles';
 
 const open = (path: string) => {
@@ -241,6 +241,7 @@ test('the menu opens a page for each kind of title', () => {
 });
 
 test.each([
+  ['Clips', clips],
   ['Music', music],
   ['Vintage', vintage],
 ])('the %s page plays each of its videos', (name, { clips }) => {

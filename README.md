@@ -54,10 +54,10 @@ Each of a title's `videos` gets a button that plays it from YouTube. The first
 button is the filled one.
 Titles with an `award` also appear on the Awards page.
 
-## Changing the Music and Vintage pages
+## Changing the Clips, Music and Vintage pages
 
-Their videos are in `src/galleries.ts`, each with a 16:9 picture in
-`src/stills/`.
+Their videos are in `src/galleries.ts`, each with a picture in
+`src/stills/`: 16:9, or 9:16 for the upright videos on the Clips page.
 
 ## Adding a page
 

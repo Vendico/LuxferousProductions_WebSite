@@ -98,7 +98,10 @@ export function pageFiles(): Plugin {
           const card = `/previews/${address.slice(1).replaceAll('/', '-') || 'home'}.jpg`;
           const onPage = room
             ? room.shelves.flatMap(s => s.titles)
-            : (gallery?.clips.map(c => ({ poster: c.still, shape: 16 / 9 })) ??
+            : (gallery?.clips.map(c => ({
+                poster: c.still,
+                shape: gallery.upright ? 9 / 16 : 16 / 9,
+              })) ??
               home.filter(t => t.award));
           write(
             card.slice(1),

@@ -402,6 +402,14 @@ h1:focus {
   background: #000;
 }
 
+.player.upright {
+  width: min(92vw, 450px, (100dvh - 120px) * 9 / 16);
+}
+
+.player.upright iframe {
+  aspect-ratio: 9 / 16;
+}
+
 :root:has(.player[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
@@ -501,6 +509,14 @@ h1:focus {
 
 .gallery button:hover img {
   transform: scale(1.04);
+}
+
+.gallery.upright ul {
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 44%), 1fr));
+}
+
+.gallery.upright .still {
+  aspect-ratio: 9 / 16;
 }
 
 .gallery svg {
