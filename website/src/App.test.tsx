@@ -115,6 +115,10 @@ test('the Awards page lists every title that has an award', () => {
     .map(h => h.textContent);
   expect(names).toEqual(["Devil's Circus", 'Stranger']);
   expect(screen.getByText('Outstanding Drama Series')).toBeTruthy();
+  const source = screen.getByRole('link', { name: 'See it at Moxie Cinema' });
+  expect(source.getAttribute('href')).toBe(
+    'https://www.moxiecinema.com/films/devils-circus',
+  );
 });
 
 test('an unknown address says so', () => {

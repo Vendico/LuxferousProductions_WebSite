@@ -16,6 +16,8 @@ export interface Award {
   honors: string[];
   /** Year and festival. */
   festival: string;
+  /** A page that confirms it. */
+  source?: { name: string; url: string };
 }
 
 export interface Title {
@@ -113,6 +115,10 @@ export const titles: Title[] = [
         'Outstanding Director in a Drama Series',
       ],
       festival: '2014 LA Webfest',
+      source: {
+        name: 'Moxie Cinema',
+        url: 'https://www.moxiecinema.com/films/devils-circus',
+      },
     },
     poster: devilscircus,
     color: '#6b3705',
