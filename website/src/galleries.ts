@@ -5,7 +5,6 @@ import boundbeneath from './stills/boundbeneath.jpg';
 import deadweight from './stills/deadweight.jpg';
 import eleven from './stills/eleven.jpg';
 import grandmashouse from './stills/grandmashouse.jpg';
-import inheadlights from './stills/inheadlights.jpg';
 import lured from './stills/lured.jpg';
 import miserysinkhole from './stills/miserysinkhole.jpg';
 import onecityblock from './stills/onecityblock.jpg';
@@ -84,10 +83,10 @@ export const music: Gallery = {
       still: unheardvoices,
     },
     {
-      name: 'In Headlights',
-      details: 'Long Island High. An ode to Sheriff Fred from King Toad. 3 minutes',
-      id: 'L8vvVHAffNA',
-      still: inheadlights,
+      name: 'The Band That Quit Before It Even Got Started',
+      details: '2 minutes',
+      id: 'fPCzsT8Qhw0',
+      still: bandthatquit,
     },
     {
       name: 'Rockn’ the Stutter',
@@ -106,12 +105,6 @@ export const music: Gallery = {
       details: '2 minutes',
       id: 'kDWFHG3kFCQ',
       still: onecityblock,
-    },
-    {
-      name: 'The Band That Quit Before It Even Got Started',
-      details: '2 minutes',
-      id: 'fPCzsT8Qhw0',
-      still: bandthatquit,
     },
   ],
 };
