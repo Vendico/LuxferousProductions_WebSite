@@ -10,8 +10,8 @@ export function Filmogrophy() {
   return (
     <>
       <Helmet>
-        <title>Home Page</title>
-        <meta name="description" content="Luxferous Productions homepage" />
+        <title>Filmography</title>
+        <meta name="description" content="Luxferous Productions filmography" />
       </Helmet>
       <NavBar />
       <PageWrapper>

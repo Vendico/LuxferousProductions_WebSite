@@ -8,7 +8,7 @@
 
 import * as React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Switch, Route, BrowserRouter } from 'react-router-dom';
+import { Switch, Route, Redirect, BrowserRouter } from 'react-router-dom';
 
 import { GlobalStyle } from '../styles/global-styles';
 
@@ -31,7 +31,9 @@ export function App() {
 
       <Switch>
         <Route exact path="/" component={HomePage} />
-        <Route exact path="/filmogrophy" component={Filmogrophy} />
+        <Route exact path="/filmography" component={Filmogrophy} />
+        {/* Keep links to the old, misspelled address working */}
+        <Redirect exact from="/filmogrophy" to="/filmography" />
         <Route component={NotFoundPage} />
       </Switch>
       <GlobalStyle />

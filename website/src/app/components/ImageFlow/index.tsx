@@ -159,7 +159,7 @@ const SlidesWrapper = styled.div`
     appearance: none;
     background: transparent;
     border: none;
-    color: white;
+    color: ${p => p.theme.text};
     // position: absolute;
     font-size: 5rem;
     height: 400px;
