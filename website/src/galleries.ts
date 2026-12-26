@@ -84,6 +84,12 @@ export const music: Gallery = {
       still: unheardvoices,
     },
     {
+      name: 'The Band That Quit Before It Even Got Started',
+      details: '2 minutes',
+      id: 'fPCzsT8Qhw0',
+      still: bandthatquit,
+    },
+    {
       name: 'In Headlights',
       details: 'Long Island High. An ode to Sheriff Fred from King Toad. 3 minutes',
       id: 'L8vvVHAffNA',
@@ -106,12 +112,6 @@ export const music: Gallery = {
       details: '2 minutes',
       id: 'kDWFHG3kFCQ',
       still: onecityblock,
-    },
-    {
-      name: 'The Band That Quit Before It Even Got Started',
-      details: '2 minutes',
-      id: 'fPCzsT8Qhw0',
-      still: bandthatquit,
     },
   ],
 };
