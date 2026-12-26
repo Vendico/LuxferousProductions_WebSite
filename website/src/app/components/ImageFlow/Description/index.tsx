@@ -28,10 +28,9 @@ const SlideContentInner = styled.div`
   transform-style: preserve-3d;
   transform: translateZ(2rem);
   transition: opacity 0.3s linear;
-  text-shadow: 0 0.1rem 1rem #000;
   opacity: 0;
   height: auto;
-  color: white;
+  color: ${p => p.theme.text};
   position: absolute;
   left: calc((100vw / 2) - 300px);
   width: 600px;
@@ -68,7 +67,6 @@ const SlideContentInner = styled.div`
     flex-direction: column;
     height: auto;
     top: 320px;
-    color: white;
     width: 300px;
     left: calc((100vw / 2) - 145px);
     padding-right: 15px;

@@ -6,7 +6,7 @@ import { Lead } from '../../components/elements/Lead';
 export function Masthead() {
   return (
     <Wrapper>
-      <Title>Filmogrophy</Title>
+      <Title>Filmography</Title>
       <Lead>Words about films</Lead>
     </Wrapper>
   );

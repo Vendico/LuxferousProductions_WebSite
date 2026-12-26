@@ -1,27 +1,15 @@
 import * as React from 'react';
 import styled from 'styled-components/macro';
 import { ReactComponent as DocumentationIcon } from './assets/documentation-icon.svg';
-import { ReactComponent as GithubIcon } from './assets/github-icon.svg';
 
 export function Nav() {
   return (
     <Wrapper>
-      <Item href="/filmogrophy" target="_self" title="Filmogrophy">
+      <Item href="/filmography" target="_self" title="Filmography">
         <DocumentationIcon />
-        Filmogrophy
+        Filmography
       </Item>
-      <Item href="/events" target="_self" title="Events">
-        <DocumentationIcon />
-        Events
-      </Item>
-      <Item href="/awards" target="_self" title="Awards">
-        <GithubIcon />
-        Awards
-      </Item>
-      <Item href="/about" target="_self" title="About">
-        <GithubIcon />
-        About
-      </Item>
+      {/* Hidden until these pages exist: /events, /awards, /about */}
     </Wrapper>
   );
 }
