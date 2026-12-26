@@ -56,7 +56,11 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               <Details title={now} />
             </p>
             {now.description && <p>{now.description}</p>}
-            {now.award && <p className="award">{now.award}</p>}
+            {now.award && (
+              <p className="award">
+                {now.award.honors.join(' and ')}, {now.award.festival}
+              </p>
+            )}
           </div>
           <Filmstrip
             key={shelves.map(s => s.name).join()}

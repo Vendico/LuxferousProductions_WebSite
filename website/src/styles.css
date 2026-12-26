@@ -206,6 +206,53 @@ h1:focus {
   white-space: nowrap;
 }
 
+/* Awards */
+
+.awards h1 {
+  padding: 40px var(--gutter) 48px;
+}
+
+.awards ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards .entry {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  gap: 4vw;
+  padding: 48px var(--gutter);
+}
+
+.awards h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.awards .honors {
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.awards .honors li + li {
+  margin-top: 10px;
+}
+
+.awards .festival {
+  margin: 18px 0 0;
+  color: #ffd98a;
+  font-weight: 600;
+}
+
+.awards + .footer {
+  margin-top: 0;
+}
+
 /* All titles */
 
 .shelf {
@@ -295,6 +342,12 @@ h1:focus {
 
   .strip {
     order: 1;
+  }
+
+  .awards .entry {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 32px;
   }
 
   .controls {

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Awards } from './Awards';
 import { Footer, Header } from './Chrome';
 import { Link, usePath } from './navigation';
 import { ScreeningRoom, type Shelf } from './ScreeningRoom';
@@ -6,7 +7,8 @@ import { titles } from './titles';
 
 interface Page {
   title: string;
-  shelves: Shelf[];
+  /** The films to show. The Awards page has none. */
+  shelves?: Shelf[];
 }
 
 const SITE = 'Luxferous Productions';
@@ -26,6 +28,7 @@ const pages: Record<string, Page | undefined> = {
   '/': home,
   '/films': { title: `Films - ${SITE}`, shelves: [films] },
   '/web-series': { title: `Web series - ${SITE}`, shelves: [webSeries] },
+  '/awards': { title: `Awards - ${SITE}` },
   // Older addresses that people may still have
   '/filmography': home,
   '/filmogrophy': home,
@@ -40,7 +43,8 @@ export function App() {
     document.title = title;
   }, [title]);
 
-  return page ? <ScreeningRoom shelves={page.shelves} /> : <NotFound />;
+  if (!page) return <NotFound />;
+  return page.shelves ? <ScreeningRoom shelves={page.shelves} /> : <Awards />;
 }
 
 function NotFound() {

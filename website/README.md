@@ -15,6 +15,7 @@ npm run preview  # serve build/ locally
 Everything about each title (name, description, tagline, award, background
 colour) is in `src/titles.ts`, in filmstrip order. Posters are in
 `src/posters/`. A new title needs a poster there and an entry in the list.
+Titles with an `award` also appear on the Awards page.
 
 ## Publishing
 
