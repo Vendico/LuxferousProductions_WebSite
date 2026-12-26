@@ -114,7 +114,7 @@ test('the Awards page lists every title that has an award', () => {
     .getAllByRole('heading', { level: 2 })
     .map(h => h.textContent);
   expect(names).toEqual(["Devil's Circus", 'Stranger']);
-  expect(screen.getByText('Best Dramatic Series')).toBeTruthy();
+  expect(screen.getByText('Outstanding Drama Series')).toBeTruthy();
 });
 
 test('an unknown address says so', () => {

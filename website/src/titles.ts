@@ -108,7 +108,10 @@ export const titles: Title[] = [
     description:
       "Devil's Circus follows three murderers from childhood trauma to adulthood, on a rampage of home invasions, robbery, and brutality. Local law enforcement and the FBI always seem to be one step behind.",
     award: {
-      honors: ['Best Dramatic Series', 'Best Director of a Dramatic Series'],
+      honors: [
+        'Outstanding Drama Series',
+        'Outstanding Director in a Drama Series',
+      ],
       festival: '2014 LA Webfest',
     },
     poster: devilscircus,
