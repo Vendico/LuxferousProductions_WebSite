@@ -56,7 +56,7 @@ export function Filmstrip({ titles, index, onSelect, onStep }: Props) {
         const slot = slotOf(position, index, titles.length);
         return (
           <button
-            key={title.name}
+            key={position}
             type="button"
             aria-label={`Show ${title.name}`}
             aria-current={slot === 0}

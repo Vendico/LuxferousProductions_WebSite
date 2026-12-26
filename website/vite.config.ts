@@ -14,7 +14,13 @@ function githubPagesFallbacks(): Plugin {
     name: 'github-pages-fallbacks',
     apply: 'build',
     closeBundle() {
-      for (const file of ['filmography.html', 'filmogrophy.html', '404.html']) {
+      for (const file of [
+        'films.html',
+        'web-series.html',
+        'filmography.html',
+        'filmogrophy.html',
+        '404.html',
+      ]) {
         copyFileSync(resolve(OUT_DIR, 'index.html'), resolve(OUT_DIR, file));
       }
     },

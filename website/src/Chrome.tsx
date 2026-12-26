@@ -1,14 +1,16 @@
+import { Link } from './navigation';
+
 export function Header() {
   return (
     <header className="header">
-      <a className="brand" href="/">
+      <Link className="brand" href="/">
         <Logo />
         Luxferous Productions
-      </a>
+      </Link>
       <nav aria-label="Main">
         {/* Events, Awards and About come back here once their pages exist */}
-        <a href="/#films">Films</a>
-        <a href="/#series">Web series</a>
+        <Link href="/films">Films</Link>
+        <Link href="/web-series">Web series</Link>
       </nav>
     </header>
   );

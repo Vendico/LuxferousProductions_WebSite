@@ -1,28 +1,43 @@
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Footer, Header } from './Chrome';
 import { Filmstrip } from './Filmstrip';
-import { titles, type Title } from './titles';
+import type { Title } from './titles';
 
-const sections = [
-  { id: 'films', name: 'Films', items: titles.filter(t => !t.series) },
-  { id: 'series', name: 'Web series', items: titles.filter(t => t.series) },
-];
+export interface Shelf {
+  name: string;
+  titles: Title[];
+}
 
-export function Home() {
+/** Fewer posters than this would leave gaps at the end of a wide filmstrip. */
+const MIN_REEL = 10;
+
+/** Repeats a short list until the filmstrip has enough posters to loop. */
+function reelOf(titles: Title[]) {
+  const copies = Math.ceil(MIN_REEL / titles.length);
+  return Array.from({ length: copies }, () => titles).flat();
+}
+
+/** One title at a time in a looping filmstrip, with every title listed below. */
+export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
+  const reel = useMemo(() => reelOf(shelves.flatMap(s => s.titles)), [shelves]);
   const [index, setIndex] = useState(0);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const now = titles[index];
 
-  // The browser looks for #films or #series before React has drawn them
-  useEffect(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, []);
+  // Another page starts on its first title. The header stays in place, so the
+  // menu keeps keyboard focus and the background fades to its new colour.
+  const [shownShelves, setShownShelves] = useState(shelves);
+  if (shownShelves !== shelves) {
+    setShownShelves(shelves);
+    setIndex(0);
+  }
+
+  const heading = useRef<HTMLHeadingElement>(null);
+  const now = reel[index % reel.length];
 
   const step = (by: number) =>
-    setIndex(i => (i + by + titles.length) % titles.length);
+    setIndex(i => (i + by + reel.length) % reel.length);
 
   const showFromGrid = (title: Title) => {
-    setIndex(titles.indexOf(title));
+    setIndex(reel.indexOf(title));
     window.scrollTo({ top: 0 });
     heading.current?.focus({ preventScroll: true });
   };
@@ -44,7 +59,8 @@ export function Home() {
             {now.award && <p className="award">{now.award}</p>}
           </div>
           <Filmstrip
-            titles={titles}
+            key={shelves.map(s => s.name).join()}
+            titles={reel}
             index={index}
             onSelect={setIndex}
             onStep={step}
@@ -63,11 +79,11 @@ export function Home() {
           </div>
         </main>
       </div>
-      {sections.map(section => (
-        <section key={section.id} id={section.id} className="shelf">
-          <h2>{section.name}</h2>
+      {shelves.map(shelf => (
+        <section key={shelf.name} className="shelf" aria-label={shelf.name}>
+          <h2>{shelf.name}</h2>
           <ul>
-            {section.items.map(title => (
+            {shelf.titles.map(title => (
               <li key={title.name}>
                 <button type="button" onClick={() => showFromGrid(title)}>
                   <span className="thumb">
