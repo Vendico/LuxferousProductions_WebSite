@@ -7,7 +7,7 @@ import {
   waitFor,
   within,
 } from '@testing-library/react';
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { App } from './App';
 import { slotOf } from './Filmstrip';
 import { addressOf } from './pages';
@@ -19,8 +19,16 @@ const open = (path: string) => {
 };
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
 
+let animate: Mock;
+const preferReducedMotion = (matches: boolean) => {
+  window.matchMedia = () => ({ matches }) as MediaQueryList;
+};
+
 beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  // jsdom has neither of these
+  animate = Element.prototype.animate = vi.fn();
+  preferReducedMotion(false);
 });
 afterEach(cleanup);
 
@@ -102,6 +110,21 @@ test('the arrow keys change the title', () => {
   expect(heading()).toBe(titles[1].name);
   fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
   expect(heading()).toBe(titles[0].name);
+});
+
+test('the text slides in only when the title changes', () => {
+  open('/');
+  expect(animate).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+  expect(animate).toHaveBeenCalled();
+});
+
+test('nothing slides in for people who turn animations off', () => {
+  preferReducedMotion(true);
+  open('/');
+  fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+  expect(heading()).toBe(titles[1].name);
+  expect(animate).not.toHaveBeenCalled();
 });
 
 test('every title has an address that opens it', () => {
