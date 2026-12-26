@@ -113,7 +113,7 @@ test('the Awards page lists every title that has an award', () => {
   const names = screen
     .getAllByRole('heading', { level: 2 })
     .map(h => h.textContent);
-  expect(names).toEqual(["Devil's Circus", 'Stranger']);
+  expect(names).toEqual(["Devil's Circus", 'Stranger', 'Grande Mal']);
   expect(screen.getByText('Outstanding Drama Series')).toBeTruthy();
   const urlOf = (name: string) =>
     screen.getByRole('link', { name }).getAttribute('href');
