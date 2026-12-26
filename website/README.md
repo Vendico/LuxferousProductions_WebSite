@@ -19,6 +19,8 @@ colour) is in `src/titles.ts`, in filmstrip order. Posters are in
 replace a poster (a test checks it). Each title's address comes from its name:
 Penny Man is at `/films/penny-man`.
 The poster also lights the page behind it and makes the title's link preview.
+Each of a title's `videos` gets a button that plays it from YouTube. The first
+button is the filled one.
 Titles with an `award` also appear on the Awards page.
 
 ## Adding a page

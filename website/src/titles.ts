@@ -16,6 +16,15 @@ export interface PageLink {
   url: string;
 }
 
+export interface Video {
+  /** The button's text. */
+  label: string;
+  /** Its YouTube id: the part after "v=" in its address. */
+  id: string;
+  /** The YouTube playlist it starts, for a series: the part after "list=". */
+  list?: string;
+}
+
 interface Award {
   /** Goes before each honor. Leave out for an Official Selection. */
   result?: 'Won' | 'Nominated for';
@@ -38,6 +47,8 @@ export interface Title {
   award?: Award;
   /** The title's own pages elsewhere. */
   links?: PageLink[];
+  /** Each gets a button that plays it on the page. */
+  videos?: Video[];
   poster: string;
   /** The poster's width divided by its height. */
   shape: number;
@@ -64,6 +75,10 @@ export const titles: Title[] = [
     line: '“If I wasn’t so amused, I’d be deeply disturbed by your stupidity.”',
     description:
       'Inhabitants of a small town learn redemption comes at a price.',
+    videos: [
+      { label: 'Watch trailer', id: 'Xt9hNDcLugg' },
+      { label: 'Watch full film', id: '0Lcej94zT4c' },
+    ],
     poster: kingtoad,
     shape: 511 / 758,
     color: '#33291f',
@@ -74,6 +89,10 @@ export const titles: Title[] = [
     rating: 'R',
     line: 'Time to save the world.',
     description: 'Only an insane young man can handle saving the world.',
+    videos: [
+      { label: 'Watch trailer', id: 'JLg-Lo2atI0' },
+      { label: 'Watch full film', id: 'jZsTdzfgejA' },
+    ],
     poster: pennyman,
     shape: 480 / 736,
     color: '#262a63',
@@ -89,6 +108,10 @@ export const titles: Title[] = [
     line: 'Scream all you like. It won’t save you.',
     description:
       'A trio of teenagers decide to fight when monsters move into their town.',
+    videos: [
+      { label: 'Watch trailer', id: 'vuWxpoIbSFU' },
+      { label: 'Watch full film', id: 'T3sIx2z9EsA' },
+    ],
     poster: creeps,
     shape: 720 / 1213,
     color: '#343437',
@@ -102,6 +125,10 @@ export const titles: Title[] = [
     details: 'Action, comedy. Feature length',
     rating: 'PG-13',
     line: 'High stakes espionage collides with ordinary people.',
+    videos: [
+      { label: 'Watch trailer', id: 'pBkiQ-Ar0LY' },
+      { label: 'Watch full film', id: 'aDgM_W1WJY0' },
+    ],
     poster: topsecretcrush,
     shape: 677 / 600,
     color: '#6b1210',
@@ -113,6 +140,9 @@ export const titles: Title[] = [
     line: 'This family is murder.',
     description:
       'A wealthy family exposes their true selves to get their hands on a massive inheritance.',
+    videos: [
+      { label: 'Watch trailer', id: 'TSOS5QmopTM' },
+    ],
     poster: burythehatchet,
     shape: 720 / 1067,
     color: '#8a1111',
@@ -127,6 +157,9 @@ export const titles: Title[] = [
     line: 'Are humans a curse?',
     description:
       'This short film collection portrays themes ranging from evil criminals to deadly diseases and revenge. Open your eyes and discover fear.',
+    videos: [
+      { label: 'Watch trailer', id: 'D8UgTNKBb-8' },
+    ],
     poster: anathema,
     shape: 720 / 1048,
     color: '#4a2a0b',
@@ -137,6 +170,9 @@ export const titles: Title[] = [
     line: 'From the macabre to the bizarre; the humorous to dramatic.',
     description:
       'This huge compilation of stories has something for everyone. Find it all here on Panacea.',
+    videos: [
+      { label: 'Watch trailer', id: 'C3icbqgxfqY' },
+    ],
     poster: panacea,
     shape: 457 / 640,
     color: '#6a3f14',
@@ -159,6 +195,14 @@ export const titles: Title[] = [
       {
         label: 'Moxie Cinema',
         url: 'https://www.moxiecinema.com/films/devils-circus',
+      },
+    ],
+    videos: [
+      { label: 'Watch trailer', id: 'HINJQOL-5Uo' },
+      {
+        label: 'Watch all episodes',
+        id: 'r1-GRcBRn20',
+        list: 'PLhdIghekTs8yY9H8O_bWS5NW0sPcdDfcl',
       },
     ],
     poster: devilscircus,
@@ -186,6 +230,14 @@ export const titles: Title[] = [
         url: 'https://www.facebook.com/profile.php?id=100066534623396',
       },
     ],
+    videos: [
+      { label: 'Watch trailer', id: 'mY92gGC3E44' },
+      {
+        label: 'Watch all episodes',
+        id: 'y_XbIb3VfmE',
+        list: 'PLhdIghekTs8w0m3LM4RJ45A9yVfo3aKYU',
+      },
+    ],
     poster: stranger,
     shape: 720 / 917,
     color: '#1f2d78',
@@ -197,6 +249,14 @@ export const titles: Title[] = [
     line: '“All my life I wanted to be a private investigator.”',
     description:
       'Jackson Hobbs is a private investigator who works by the codes set forth by characters such as Magnum P.I. and Simon & Simon. Join him and his unhinged partner as they take on whatever mysterious case they can get their hands on.',
+    videos: [
+      { label: 'Watch teaser', id: 'H0jToUWh1mM' },
+      {
+        label: 'Watch all episodes',
+        id: 'VcKF47qpOAA',
+        list: 'PLhdIghekTs8xL_iH0QQZbAlj5MZjw6hTI',
+      },
+    ],
     poster: cobaltblue,
     shape: 457 / 640,
     color: '#0b4c74',
@@ -229,6 +289,19 @@ export const titles: Title[] = [
         url: 'https://www.facebook.com/profile.php?id=100068499336997',
       },
     ],
+    videos: [
+      { label: 'Watch trailer', id: 'NPQCkDd5_Vc' },
+      {
+        label: 'Watch season 1',
+        id: 'pG8N07awbJ8',
+        list: 'PLhdIghekTs8yejO2Sni0vx9xoXZUMO2LW',
+      },
+      {
+        label: 'Watch season 2',
+        id: 'EJyAkDqORJI',
+        list: 'PLhdIghekTs8zW5_kuXKy1Wh_2TonQxmzr',
+      },
+    ],
     poster: grandemal,
     shape: 362 / 523,
     color: '#36494c',
@@ -242,6 +315,9 @@ export const titles: Title[] = [
     name: 'Barbarians',
     details: 'Web series',
     description: 'Description to come.',
+    videos: [
+      { label: 'Watch “Something Wicked”', id: 'sw4RMTMlSAw' },
+    ],
     poster: barbarians,
     shape: 720 / 1048,
     color: '#532410',
