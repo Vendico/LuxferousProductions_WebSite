@@ -1,3 +1,4 @@
+import alienhand from './posters/alienhand.jpg';
 import anathema from './posters/anathema.jpg';
 import barbarians from './posters/barbarians.jpg';
 import blackrabbit from './posters/blackrabbit.jpg';
@@ -5,12 +6,16 @@ import burythehatchet from './posters/burythehatchet.jpg';
 import cobaltblue from './posters/cobaltblue.jpg';
 import creeps from './posters/creeps.jpg';
 import devilscircus from './posters/devilscircus.jpg';
+import gapewideopen from './posters/gapewideopen.jpg';
 import grandemal from './posters/grandemal.jpg';
+import hunterofthesun from './posters/hunterofthesun.jpg';
+import immortal from './posters/immortal.jpg';
 import kingtoad from './posters/kingtoad.jpg';
 import panacea from './posters/panacea.jpg';
 import pennyman from './posters/pennyman.jpg';
 import stranger from './posters/stranger.jpg';
 import topsecretcrush from './posters/topsecretcrush.jpg';
+import waiting from './posters/waiting.jpg';
 
 export interface PageLink {
   label: string;
@@ -24,6 +29,8 @@ export interface Video {
   id: string;
   /** The YouTube playlist it starts, for a series: the part after "list=". */
   list?: string;
+  /** The ids of more videos to play after it. */
+  then?: string[];
 }
 
 interface Award {
@@ -55,7 +62,8 @@ export interface Title {
   shape: number;
   /** Page background while this title is showing. Must be dark enough for white text. */
   color: string;
-  series?: boolean;
+  /** Which page it's on. Films when left out. */
+  kind?: 'series' | 'short';
   /** What Brent Jones and Joel Rook did on it. Nobody else is credited on the site. */
   credits?: { 'Brent Jones': string; 'Joel Rook': string };
 }
@@ -79,6 +87,11 @@ export const titles: Title[] = [
     videos: [
       { label: 'Watch trailer', id: 'Xt9hNDcLugg' },
       { label: 'Watch full film', id: '0Lcej94zT4c' },
+      {
+        label: 'Behind the scenes',
+        id: '1VOe1laJx9g',
+        then: ['mIVjEFisMWs', 'PqDZHhnhqFE'],
+      },
     ],
     poster: kingtoad,
     shape: 511 / 758,
@@ -93,6 +106,11 @@ export const titles: Title[] = [
     videos: [
       { label: 'Watch trailer', id: 'JLg-Lo2atI0' },
       { label: 'Watch full film', id: 'jZsTdzfgejA' },
+      {
+        label: 'Behind the scenes',
+        id: 'xHxn8mRaQAQ',
+        then: ['cMnPdb-iyoQ', 'SV-oZ4Yw-Wo', 'EYY2IkbvW4o'],
+      },
     ],
     poster: pennyman,
     shape: 480 / 736,
@@ -219,7 +237,7 @@ export const titles: Title[] = [
     poster: devilscircus,
     shape: 373 / 523,
     color: '#6b3705',
-    series: true,
+    kind: 'series',
   },
   {
     name: 'Stranger',
@@ -252,7 +270,7 @@ export const titles: Title[] = [
     poster: stranger,
     shape: 720 / 917,
     color: '#1f2d78',
-    series: true,
+    kind: 'series',
   },
   {
     name: 'Cobalt Blue',
@@ -271,7 +289,7 @@ export const titles: Title[] = [
     poster: cobaltblue,
     shape: 457 / 640,
     color: '#0b4c74',
-    series: true,
+    kind: 'series',
   },
   {
     name: 'Grande Mal',
@@ -307,6 +325,7 @@ export const titles: Title[] = [
         id: 'pG8N07awbJ8',
         list: 'PLhdIghekTs8yejO2Sni0vx9xoXZUMO2LW',
       },
+      { label: 'Watch season 2 trailer', id: 'VXtsGPrOSSg' },
       {
         label: 'Watch season 2',
         id: 'EJyAkDqORJI',
@@ -316,7 +335,7 @@ export const titles: Title[] = [
     poster: grandemal,
     shape: 362 / 523,
     color: '#36494c',
-    series: true,
+    kind: 'series',
     credits: {
       'Brent Jones': 'Director, executive producer, cinematographer, editor',
       'Joel Rook': 'Writer, plays John Doe',
@@ -332,10 +351,62 @@ export const titles: Title[] = [
     poster: barbarians,
     shape: 720 / 1048,
     color: '#532410',
-    series: true,
+    kind: 'series',
     credits: {
       'Brent Jones': 'Director, writer, producer, cinematographer, editor',
       'Joel Rook': 'Writer, author of the novel',
     },
+  },
+  {
+    name: 'Alien Hand',
+    details: '8-minute short film',
+    line: 'Listen to the hand…',
+    description: 'From the Panacea short film collection.',
+    videos: [{ label: 'Watch short film', id: '3_TAnIXznyc' }],
+    poster: alienhand,
+    shape: 492 / 720,
+    color: '#0f3a18',
+    kind: 'short',
+  },
+  {
+    name: 'Waiting',
+    details: '5-minute short film',
+    description: 'From the Panacea short film collection.',
+    videos: [{ label: 'Watch short film', id: 'HRoF-10zm_M' }],
+    poster: waiting,
+    shape: 492 / 720,
+    color: '#4a1220',
+    kind: 'short',
+  },
+  {
+    name: 'Immortal',
+    details: '12-minute short film',
+    description: 'From the Panacea short film collection.',
+    videos: [{ label: 'Watch short film', id: 'XtXijSj8Fwg' }],
+    // A still from the film, until there's a poster
+    poster: immortal,
+    shape: 1280 / 720,
+    color: '#4a3020',
+    kind: 'short',
+  },
+  {
+    name: 'Gape Wide Open',
+    details: '1-minute short film',
+    description: 'From the Anathema short film collection.',
+    videos: [{ label: 'Watch short film', id: 'YXFClWqNWLY' }],
+    poster: gapewideopen,
+    shape: 538 / 720,
+    color: '#343c4c',
+    kind: 'short',
+  },
+  {
+    name: 'Hunter of the Sun',
+    details: 'Short film',
+    description: 'From the Anathema short film collection.',
+    videos: [{ label: 'Watch teaser', id: '5wJACYyjYDU' }],
+    poster: hunterofthesun,
+    shape: 492 / 720,
+    color: '#22401a',
+    kind: 'short',
   },
 ];

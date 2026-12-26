@@ -45,6 +45,7 @@ function Player({ name, video, onClose }: PlayerProps) {
   const close = () => dialog.current!.close();
   const label = `${name}: ${video.label}`;
   const list = video.list ? `&list=${video.list}` : '';
+  const then = video.then ? `&playlist=${video.then.join()}` : '';
 
   useEffect(() => {
     if (!dialog.current!.open) dialog.current!.showModal();
@@ -70,7 +71,7 @@ function Player({ name, video, onClose }: PlayerProps) {
       </div>
       {/* YouTube refuses to play (error 153) without a referrer */}
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0${list}`}
+        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0${list}${then}`}
         title={label}
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin"
