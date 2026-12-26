@@ -11,7 +11,7 @@ import pennyman from './posters/pennyman.jpg';
 import stranger from './posters/stranger.jpg';
 import topsecretcrush from './posters/topsecretcrush.jpg';
 
-export interface Award {
+interface Award {
   /** What it won, or "Official Selection". */
   honors: string[];
   /** Year and festival. */
