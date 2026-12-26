@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
 import { Footer, Header } from './Chrome';
-import { CreditsSection } from './CreditsSection';
 import { Filmstrip } from './Filmstrip';
 import type { Title } from './titles';
 
@@ -57,6 +56,15 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               <Details title={now} />
             </p>
             {now.description && <p>{now.description}</p>}
+            {now.credits && (
+              <ul className="credits">
+                {Object.entries(now.credits).map(([name, roles]) => (
+                  <li key={name}>
+                    <strong>{name}</strong> {roles}
+                  </li>
+                ))}
+              </ul>
+            )}
             {now.award && (
               <p className="award">
                 {now.award.honors.join(' and ')}, {now.award.festival}
@@ -82,7 +90,6 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               onClick={() => step(1)}
             />
           </div>
-          <CreditsSection title={now} />
         </main>
       </div>
       {shelves.map(shelf => (
@@ -111,15 +118,10 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
 }
 
 function Details({ title }: { title: Title }) {
+  if (!title.rating) return title.details;
   return (
     <>
-      {title.details}
-      {title.year && `, ${title.year}`}
-      {title.rating && (
-        <>
-          , <span className="rating">{title.rating}</span>
-        </>
-      )}
+      {title.details}, <span className="rating">{title.rating}</span>
     </>
   );
 }

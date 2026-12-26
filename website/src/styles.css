@@ -147,6 +147,17 @@ h1:focus {
   font-weight: 600;
 }
 
+.copy .credits {
+  max-width: 34em;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copy .credits strong {
+  margin-right: 6px;
+}
+
 .copy .award {
   max-width: 30em;
   margin-top: 14px;
@@ -204,55 +215,6 @@ h1:focus {
 
 .rating {
   white-space: nowrap;
-}
-
-/* Credits of the film on show, in the same two columns */
-
-.credits {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  margin-top: 56px;
-  padding-right: var(--gutter);
-}
-
-.credits h2 {
-  margin: 0 0 16px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.credits ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(170px, 44%), 1fr));
-  gap: 16px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.credits li {
-  line-height: 1.35;
-}
-
-.credits li > * {
-  display: block;
-}
-
-.credits p {
-  grid-column: 1 / -1;
-  margin: 12px 0 0;
-}
-
-.credits a {
-  display: inline-block;
-  padding-block: 10px;
-  text-underline-offset: 4px;
-}
-
-.credits a:hover {
-  text-decoration-thickness: 2px;
 }
 
 /* Awards */
@@ -407,16 +369,6 @@ h1:focus {
 
   .strip {
     order: 1;
-  }
-
-  .credits {
-    display: block;
-    order: 4;
-    margin-top: 40px;
-  }
-
-  .credits div + div {
-    margin-top: 28px;
   }
 
   .awards .entry {
