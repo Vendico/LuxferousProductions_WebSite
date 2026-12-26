@@ -249,17 +249,19 @@ h1:focus {
   font-weight: 600;
 }
 
-.awards .source {
+.awards .links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
   margin: 0;
 }
 
-.awards .source a {
-  display: inline-block;
+.awards .links a {
   padding-block: 10px;
   text-underline-offset: 4px;
 }
 
-.awards .source a:hover {
+.awards .links a:hover {
   text-decoration-thickness: 2px;
 }
 

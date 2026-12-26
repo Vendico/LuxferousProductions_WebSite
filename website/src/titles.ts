@@ -16,8 +16,8 @@ interface Award {
   honors: string[];
   /** Year and festival. */
   festival: string;
-  /** A page that confirms it. */
-  source?: { name: string; url: string };
+  /** Pages that confirm it, or the title's own pages. */
+  links?: { label: string; url: string }[];
 }
 
 export interface Title {
@@ -115,10 +115,12 @@ export const titles: Title[] = [
         'Outstanding Director in a Drama Series',
       ],
       festival: '2014 LA Webfest',
-      source: {
-        name: 'Moxie Cinema',
-        url: 'https://www.moxiecinema.com/films/devils-circus',
-      },
+      links: [
+        {
+          label: 'See it at Moxie Cinema',
+          url: 'https://www.moxiecinema.com/films/devils-circus',
+        },
+      ],
     },
     poster: devilscircus,
     color: '#6b3705',
@@ -133,6 +135,16 @@ export const titles: Title[] = [
     award: {
       honors: ['Official Selection'],
       festival: '2015 LA Webfest',
+      links: [
+        {
+          label: 'Stranger on IMDb',
+          url: 'https://www.imdb.com/title/tt3564022/',
+        },
+        {
+          label: 'Stranger on Facebook',
+          url: 'https://www.facebook.com/profile.php?id=100066534623396',
+        },
+      ],
     },
     poster: stranger,
     color: '#1f2d78',
