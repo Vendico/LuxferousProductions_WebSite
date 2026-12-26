@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Footer, Header } from './Chrome';
 import { Filmstrip } from './Filmstrip';
 import { Links } from './Links';
@@ -21,6 +21,31 @@ interface Props {
   showing?: Title;
 }
 
+/** Slides the text in, piece by piece, whenever the title changes. */
+function useEntrance(now: Title) {
+  const copy = useRef<HTMLDivElement>(null);
+  const last = useRef(now);
+
+  useLayoutEffect(() => {
+    if (last.current === now) return;
+    last.current = now;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [...copy.current!.children].forEach((piece, i) =>
+      piece.animate(
+        [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1 }],
+        {
+          duration: 400,
+          delay: 80 + i * 45,
+          easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+          fill: 'backwards',
+        },
+      ),
+    );
+  }, [now]);
+
+  return copy;
+}
+
 /** One title at a time in a looping filmstrip, with every title listed below. */
 export function ScreeningRoom({ room, showing }: Props) {
   const all = useMemo(() => room.shelves.flatMap(s => s.titles), [room]);
@@ -37,6 +62,7 @@ export function ScreeningRoom({ room, showing }: Props) {
     setIndex(index);
   }
 
+  const copy = useEntrance(now);
   const heading = useRef<HTMLHeadingElement>(null);
 
   const show = (position: number) => {
@@ -58,9 +84,19 @@ export function ScreeningRoom({ room, showing }: Props) {
   return (
     <>
       <div className="stage" style={{ backgroundColor: now.color }}>
+        <div className="glow" aria-hidden="true">
+          {all.map(title => (
+            <img
+              key={title.name}
+              src={title.poster}
+              alt=""
+              className={title === now ? 'lit' : undefined}
+            />
+          ))}
+        </div>
         <Header />
         <main className="hero">
-          <div className="copy" aria-live="polite">
+          <div ref={copy} className="copy" aria-live="polite">
             <h1 ref={heading} tabIndex={-1}>
               {now.name}
             </h1>

@@ -18,12 +18,19 @@ colour) is in `src/titles.ts`, in filmstrip order. Posters are in
 `shape` is the poster's width divided by its height, so change it when you
 replace a poster (a test checks it). Each title's address comes from its name:
 Penny Man is at `/films/penny-man`.
+The poster also lights the page behind it and makes the title's link preview.
 Titles with an `award` also appear on the Awards page.
 
 ## Adding a page
 
 Add its address to `src/pages.ts` and show it from `src/App.tsx`. The build makes
 an HTML file for every address, because GitHub Pages only serves files.
+
+## Link previews
+
+The build also draws the picture that Facebook and others show when someone
+shares a link, into `build/previews/` (see `pageFiles.ts`). Previews need the
+site's full address, so change `SITE_URL` there when the domain changes.
 
 ## Publishing
 
