@@ -1,12 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Footer, Header } from './Chrome';
 import { Filmstrip } from './Filmstrip';
+import { Links } from './Links';
+import { Link, replacePath } from './navigation';
+import { addressIn, type Room } from './pages';
 import type { Title } from './titles';
-
-export interface Shelf {
-  name: string;
-  titles: Title[];
-}
 
 /** Fewer posters than this would leave gaps at the end of a wide filmstrip. */
 const MIN_REEL = 10;
@@ -17,30 +15,45 @@ function reelOf(titles: Title[]) {
   return Array.from({ length: copies }, () => titles).flat();
 }
 
-/** One title at a time in a looping filmstrip, with every title listed below. */
-export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
-  const reel = useMemo(() => reelOf(shelves.flatMap(s => s.titles)), [shelves]);
-  const [index, setIndex] = useState(0);
+interface Props {
+  room: Room;
+  /** The title in the address. Without one, the first is shown. */
+  showing?: Title;
+}
 
-  // Another page starts on its first title. The header stays in place, so the
-  // menu keeps keyboard focus and the background fades to its new colour.
-  const [shownShelves, setShownShelves] = useState(shelves);
-  if (shownShelves !== shelves) {
-    setShownShelves(shelves);
-    setIndex(0);
+/** One title at a time in a looping filmstrip, with every title listed below. */
+export function ScreeningRoom({ room, showing }: Props) {
+  const all = useMemo(() => room.shelves.flatMap(s => s.titles), [room]);
+  const reel = useMemo(() => reelOf(all), [all]);
+  const now = showing ?? all[0];
+
+  // The address decides which title is shown. The index only says which copy of
+  // it is in front, so follow the address when the two differ: after a link,
+  // the Back button or a change of page.
+  const [storedIndex, setIndex] = useState(0);
+  let index = storedIndex;
+  if (reel[index] !== now) {
+    index = reel.indexOf(now);
+    setIndex(index);
   }
 
   const heading = useRef<HTMLHeadingElement>(null);
-  const now = reel[index % reel.length];
 
-  const step = (by: number) =>
-    setIndex(i => (i + by + reel.length) % reel.length);
-
-  const showFromGrid = (title: Title) => {
-    setIndex(reel.indexOf(title));
-    window.scrollTo({ top: 0 });
-    heading.current?.focus({ preventScroll: true });
+  const show = (position: number) => {
+    setIndex(position);
+    replacePath(addressIn(room, reel[position]));
   };
+  const step = (by: number) => show((index + by + reel.length) % reel.length);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   return (
     <>
@@ -52,9 +65,12 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               {now.name}
             </h1>
             {now.line && <p className="line">{now.line}</p>}
-            <p className="details">
-              <Details title={now} />
-            </p>
+            <div className="details">
+              <span>
+                <Details title={now} />
+              </span>
+              {now.links && <Links links={now.links} />}
+            </div>
             {now.description && <p>{now.description}</p>}
             {now.credits && (
               <ul className="credits">
@@ -67,15 +83,16 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
             )}
             {now.award && (
               <p className="award">
-                {now.award.honors.join(' and ')}, {now.award.festival}
+                {now.award.result} {now.award.honors.join(' and ')},{' '}
+                {now.award.festival}
               </p>
             )}
           </div>
           <Filmstrip
-            key={shelves.map(s => s.name).join()}
+            key={room.base}
             titles={reel}
             index={index}
-            onSelect={setIndex}
+            onSelect={show}
             onStep={step}
           />
           <div className="controls">
@@ -89,24 +106,35 @@ export function ScreeningRoom({ shelves }: { shelves: Shelf[] }) {
               path="M9 4l8 8-8 8"
               onClick={() => step(1)}
             />
+            <span className="count">
+              {all.indexOf(now) + 1} of {all.length}
+            </span>
           </div>
         </main>
       </div>
-      {shelves.map(shelf => (
+      {room.shelves.map(shelf => (
         <section key={shelf.name} className="shelf" aria-label={shelf.name}>
           <h2>{shelf.name}</h2>
           <ul>
             {shelf.titles.map(title => (
               <li key={title.name}>
-                <button type="button" onClick={() => showFromGrid(title)}>
+                <Link
+                  href={addressIn(room, title)}
+                  className={title === now ? 'showing' : undefined}
+                  onFollow={() =>
+                    heading.current?.focus({ preventScroll: true })
+                  }
+                >
                   <span className="thumb">
                     <img src={title.poster} alt="" loading="lazy" />
                   </span>
                   <span className="name">{title.name}</span>
-                  <span className="details">
-                    <Details title={title} />
-                  </span>
-                </button>
+                  {!title.series && (
+                    <span className="details">
+                      <Details title={title} />
+                    </span>
+                  )}
+                </Link>
               </li>
             ))}
           </ul>

@@ -15,7 +15,15 @@ npm run preview  # serve build/ locally
 Everything about each title (name, description, tagline, award, background
 colour) is in `src/titles.ts`, in filmstrip order. Posters are in
 `src/posters/`. A new title needs a poster there and an entry in the list.
+`shape` is the poster's width divided by its height, so change it when you
+replace a poster (a test checks it). Each title's address comes from its name:
+Penny Man is at `/films/penny-man`.
 Titles with an `award` also appear on the Awards page.
+
+## Adding a page
+
+Add its address to `src/pages.ts` and show it from `src/App.tsx`. The build makes
+an HTML file for every address, because GitHub Pages only serves files.
 
 ## Publishing
 

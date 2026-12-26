@@ -1,13 +1,16 @@
+import { readFileSync } from 'node:fs';
 import {
   cleanup,
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { App } from './App';
 import { slotOf } from './Filmstrip';
+import { addressOf } from './pages';
 import { titles } from './titles';
 
 const open = (path: string) => {
@@ -53,7 +56,7 @@ test('one step never moves a visible poster across the strip', () => {
 test('choosing a title from a list shows it at the top', () => {
   open('/');
   const series = screen.getByRole('region', { name: 'Web series' });
-  fireEvent.click(within(series).getByRole('button', { name: /Cobalt Blue/ }));
+  fireEvent.click(within(series).getByRole('link', { name: /Cobalt Blue/ }));
   expect(heading()).toBe('Cobalt Blue');
 });
 
@@ -61,20 +64,77 @@ test('Brent and Joel are credited only on titles with known credits', () => {
   open('/');
   expect(screen.queryByText('Joel Rook')).toBeNull();
   const series = screen.getByRole('region', { name: 'Web series' });
-  fireEvent.click(within(series).getByRole('button', { name: /Grande Mal/ }));
+  fireEvent.click(within(series).getByRole('link', { name: /Grande Mal/ }));
   expect(screen.getByText('Joel Rook').parentElement!.textContent).toBe(
     'Joel Rook Writer, plays John Doe',
   );
 });
 
-test('swiping the filmstrip changes the title', () => {
-  open('/');
+const drag = (from: number, to: number) => {
   const strip = document.querySelector('.strip')!;
-  fireEvent.touchStart(strip, { touches: [{ clientX: 200, clientY: 100 }] });
-  fireEvent.touchEnd(strip, {
-    changedTouches: [{ clientX: 100, clientY: 110 }],
+  strip.setPointerCapture = () => {};
+  const at = (clientX: number) => ({
+    clientX,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
   });
+  fireEvent.pointerDown(strip, at(from));
+  fireEvent.pointerMove(strip, at(to));
+  fireEvent.pointerUp(strip, at(to));
+};
+
+test('dragging the filmstrip far enough changes the title', () => {
+  open('/');
+  drag(200, 180);
+  expect(heading()).toBe(titles[0].name);
+  drag(200, 100);
   expect(heading()).toBe(titles[1].name);
+  drag(100, 200);
+  expect(heading()).toBe(titles[0].name);
+});
+
+test('the arrow keys change the title', () => {
+  open('/');
+  fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+  expect(heading()).toBe(titles[1].name);
+  fireEvent.keyDown(document.body, { key: 'ArrowRight', altKey: true });
+  expect(heading()).toBe(titles[1].name);
+  fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+  expect(heading()).toBe(titles[0].name);
+});
+
+test('every title has an address that opens it', () => {
+  for (const title of titles) {
+    open(addressOf(title));
+    expect(heading()).toBe(title.name);
+    expect(document.title).toBe(`${title.name} - Luxferous Productions`);
+    cleanup();
+  }
+});
+
+test('the address follows the title, and Back returns to it', async () => {
+  open('/films');
+  fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+  expect(window.location.pathname).toBe('/films/penny-man');
+  expect(screen.getByText('2 of 7')).toBeTruthy();
+  fireEvent.click(screen.getByRole('link', { name: 'Awards' }));
+  expect(heading()).toBe('Awards');
+  window.history.back();
+  await waitFor(() => expect(heading()).toBe('Penny Man'));
+});
+
+test('each shape matches its poster', () => {
+  for (const { name, poster, shape } of titles) {
+    const jpeg = readFileSync(`.${poster}`);
+    // Skip from marker to marker to the one that holds the size
+    let at = 2;
+    while (![0xc0, 0xc1, 0xc2].includes(jpeg[at + 1])) {
+      at += 2 + jpeg.readUInt16BE(at + 2);
+    }
+    const size = jpeg.readUInt16BE(at + 7) / jpeg.readUInt16BE(at + 5);
+    expect(shape, name).toBeCloseTo(size, 3);
+  }
 });
 
 test.each([
@@ -123,16 +183,19 @@ test('the Awards page lists every title that has an award', () => {
   const names = screen
     .getAllByRole('heading', { level: 2 })
     .map(h => h.textContent);
-  expect(names).toEqual(["Devil's Circus", 'Stranger', 'Grande Mal']);
-  expect(screen.getByText('Outstanding Drama Series')).toBeTruthy();
+  expect(names).toEqual(['Devil’s Circus', 'Stranger', 'Grande Mal']);
+  expect(screen.getByText('Won Outstanding Drama Series')).toBeTruthy();
   const urlOf = (name: string) =>
     screen.getByRole('link', { name }).getAttribute('href');
-  expect(urlOf('See it at Moxie Cinema')).toBe(
+  expect(urlOf('Moxie Cinema')).toBe(
     'https://www.moxiecinema.com/films/devils-circus',
   );
-  expect(urlOf('Stranger on IMDb')).toBe(
-    'https://www.imdb.com/title/tt3564022/',
-  );
+  expect(urlOf('See the laurel on Facebook')).toContain('fbid=');
+
+  fireEvent.click(screen.getByRole('link', { name: 'Stranger' }));
+  expect(window.location.pathname).toBe('/web-series/stranger');
+  expect(heading()).toBe('Stranger');
+  expect(urlOf('IMDb')).toBe('https://www.imdb.com/title/tt3564022/');
 });
 
 test('an unknown address says so', () => {
