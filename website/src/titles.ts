@@ -137,12 +137,12 @@ export const titles: Title[] = [
       festival: '2015 LA Webfest',
       links: [
         {
-          label: 'Stranger on IMDb',
-          url: 'https://www.imdb.com/title/tt3564022/',
+          label: 'See it on Facebook',
+          url: 'https://www.facebook.com/profile.php?id=100066534623396',
         },
         {
-          label: 'Stranger on Facebook',
-          url: 'https://www.facebook.com/profile.php?id=100066534623396',
+          label: 'Stranger on IMDb',
+          url: 'https://www.imdb.com/title/tt3564022/',
         },
       ],
     },
