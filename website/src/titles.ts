@@ -1,0 +1,163 @@
+import anathema from './posters/anathema.jpg';
+import barbarians from './posters/barbarians.jpg';
+import burythehatchet from './posters/burythehatchet.jpg';
+import cobaltblue from './posters/cobaltblue.jpg';
+import creeps from './posters/creeps.jpg';
+import devilscircus from './posters/devilscircus.jpg';
+import grandemal from './posters/grandemal.jpg';
+import kingtoad from './posters/kingtoad.jpg';
+import panacea from './posters/panacea.jpg';
+import pennyman from './posters/pennyman.jpg';
+import stranger from './posters/stranger.jpg';
+import topsecretcrush from './posters/topsecretcrush.jpg';
+
+export interface Award {
+  /** What it won, or "Official Selection". */
+  honors: string[];
+  /** Year and festival. */
+  festival: string;
+}
+
+export interface Title {
+  name: string;
+  /** Genre and length, or the kind of title. */
+  details: string;
+  rating?: string;
+  /** The big line under the name: a poster tagline or a line from the description. */
+  line?: string;
+  description?: string;
+  /** Also puts the title on the Awards page. */
+  award?: Award;
+  poster: string;
+  /** Page background while this title is showing. Must be dark enough for white text. */
+  color: string;
+  series?: boolean;
+}
+
+/** In filmstrip order. */
+export const titles: Title[] = [
+  {
+    name: 'King Toad',
+    details: 'Drama, action. Feature length',
+    rating: 'R',
+    line: "If I wasn't so amused, I'd be deeply disturbed by your stupidity.",
+    description:
+      'Inhabitants of a small town learn redemption comes at a price.',
+    poster: kingtoad,
+    color: '#33291f',
+  },
+  {
+    name: 'Penny Man',
+    details: 'Science fiction, drama. Feature length',
+    rating: 'R',
+    line: 'Time to save the world.',
+    description: 'Only an insane young man can handle saving the world.',
+    poster: pennyman,
+    color: '#262a63',
+  },
+  {
+    name: 'Creeps',
+    details: 'Horror, comedy. Feature length',
+    rating: 'PG-13',
+    line: "Scream all you like. It won't save you.",
+    description:
+      'A trio of teenagers decide to fight when monsters move into their town.',
+    poster: creeps,
+    color: '#343437',
+  },
+  {
+    name: 'Top Secret Crush',
+    details: 'Action, comedy. Feature length',
+    rating: 'PG-13',
+    line: 'High stakes espionage collides with ordinary people.',
+    poster: topsecretcrush,
+    color: '#6b1210',
+  },
+  {
+    name: 'Bury the Hatchet',
+    details: 'Mystery, comedy. Feature length',
+    rating: 'PG-13',
+    line: 'This family is murder.',
+    description:
+      'A wealthy family exposes their true selves to get their hands on a massive inheritance.',
+    poster: burythehatchet,
+    color: '#8a1111',
+  },
+  {
+    name: 'Anathema',
+    details: 'Short film collection',
+    line: 'Are humans a curse?',
+    description:
+      'This short film collection portrays themes ranging from evil criminals to deadly diseases and revenge. Open your eyes and discover fear.',
+    poster: anathema,
+    color: '#4a2a0b',
+  },
+  {
+    name: 'Panacea',
+    details: 'Short film collection',
+    line: 'From the macabre to the bizarre; the humorous to dramatic.',
+    description:
+      'This huge compilation of stories has something for everyone. Find it all here on Panacea.',
+    poster: panacea,
+    color: '#6a3f14',
+  },
+  {
+    name: "Devil's Circus",
+    details: 'Web series',
+    line: 'A life of death forges them into cold hearted killers.',
+    description:
+      "Devil's Circus follows three murderers from childhood trauma to adulthood, on a rampage of home invasions, robbery, and brutality. Local law enforcement and the FBI always seem to be one step behind.",
+    award: {
+      honors: [
+        'Outstanding Drama Series',
+        'Outstanding Director in a Drama Series',
+      ],
+      festival: '2014 LA Webfest',
+    },
+    poster: devilscircus,
+    color: '#6b3705',
+    series: true,
+  },
+  {
+    name: 'Stranger',
+    details: 'Web series',
+    line: 'This will probably include breaking the law.',
+    description:
+      'When an introverted slave to routine meets Charlie Boone, his life is turned upside down. Charlie uses insane methods to pull this introvert out of his shell and live life to its fullest.',
+    award: {
+      honors: ['Official Selection'],
+      festival: '2015 LA Webfest',
+    },
+    poster: stranger,
+    color: '#1f2d78',
+    series: true,
+  },
+  {
+    name: 'Cobalt Blue',
+    details: 'Web series',
+    line: 'All my life I wanted to be a private investigator.',
+    description:
+      'Jackson Hobbs is a private investigator who works by the codes set forth by characters such as Magnum P.I. and Simon & Simon. Join him and his unhinged partner as they take on whatever mysterious case they can get their hands on.',
+    poster: cobaltblue,
+    color: '#0b4c74',
+    series: true,
+  },
+  {
+    name: 'Grande Mal',
+    details: 'Web series',
+    line: 'Everything is a clue. Pay attention.',
+    description:
+      'Who am I? An amnesiac tries to discover his true identity and the odd cast of characters he meets along the way.',
+    poster: grandemal,
+    color: '#36494c',
+    series: true,
+  },
+  {
+    name: 'Barbarians',
+    details: 'Web series',
+    description: 'Description to come.',
+    poster: barbarians,
+    color: '#532410',
+    series: true,
+  },
+];
