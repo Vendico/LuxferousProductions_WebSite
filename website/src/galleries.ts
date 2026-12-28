@@ -49,6 +49,8 @@ export interface Clip {
 export interface Gallery {
   name: string;
   intro: string;
+  /** The light at the top of the page. Must be dark enough for white text. */
+  color: string;
   /** Its videos are taller than they're wide, like YouTube Shorts. */
   upright?: boolean;
   clips: Clip[];
@@ -57,6 +59,7 @@ export interface Gallery {
 export const music: Gallery = {
   name: 'Music',
   intro: 'Music videos from Luxferous Productions.',
+  color: '#3b2a6b',
   clips: [
     {
       name: 'Eleven 11',
@@ -112,6 +115,7 @@ export const music: Gallery = {
 export const vintage: Gallery = {
   name: 'Vintage',
   intro: 'Early short films from the Luxferous Productions vintage collection.',
+  color: '#6a4218',
   clips: [
     {
       name: 'Dead Weight',
@@ -161,6 +165,7 @@ export const vintage: Gallery = {
 export const clips: Gallery = {
   name: 'Clips',
   intro: 'Short moments from the films and web series.',
+  color: '#0f4f4a',
   upright: true,
   clips: [
     {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Footer, Header } from './Chrome';
 import type { Clip, Gallery } from './galleries';
@@ -8,7 +8,10 @@ import { Player } from './Videos';
 export function GalleryPage({ gallery }: { gallery: Gallery }) {
   const [playing, setPlaying] = useState<Clip>();
   return (
-    <>
+    <div
+      className="tinted"
+      style={{ '--tint': gallery.color } as CSSProperties}
+    >
       <Header />
       <main className={gallery.upright ? 'gallery upright' : 'gallery'}>
         <h1>{gallery.name}</h1>
@@ -49,6 +52,6 @@ export function GalleryPage({ gallery }: { gallery: Gallery }) {
           />,
           document.body,
         )}
-    </>
+    </div>
   );
 }

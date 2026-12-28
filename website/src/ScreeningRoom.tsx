@@ -16,6 +16,9 @@ function reelOf(titles: Title[]) {
   return Array.from({ length: copies }, () => titles).flat();
 }
 
+/** Whether a poster can fill a 2:3 tile with only a sliver trimmed off. */
+const fitsTile = ({ shape }: Title) => Math.abs(shape / (2 / 3) - 1) < 0.07;
+
 interface Props {
   room: Room;
   /** The title in the address. Without one, the first is shown. */
@@ -87,16 +90,7 @@ export function ScreeningRoom({ room, showing }: Props) {
   return (
     <>
       <div className="stage" style={{ backgroundColor: now.color }}>
-        <div className="glow" aria-hidden="true">
-          {all.map(title => (
-            <img
-              key={title.name}
-              src={title.poster}
-              alt=""
-              className={title === now ? 'lit' : undefined}
-            />
-          ))}
-        </div>
+        <Backdrop titles={all} now={now} />
         <Header />
         <main className="hero">
           <div ref={copy} className="copy" aria-live="polite">
@@ -168,7 +162,19 @@ export function ScreeningRoom({ room, showing }: Props) {
                   }
                 >
                   <span className="thumb">
-                    <img src={title.poster} alt="" loading="lazy" />
+                    {/* Fills the space beside posters of other shapes */}
+                    <img
+                      className="fill"
+                      src={title.poster}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <img
+                      className={fitsTile(title) ? 'snug' : undefined}
+                      src={title.poster}
+                      alt=""
+                      loading="lazy"
+                    />
                   </span>
                   <span className="name">{title.name}</span>
                   {title.kind !== 'series' && (
@@ -184,6 +190,43 @@ export function ScreeningRoom({ room, showing }: Props) {
       ))}
       <Footer />
     </>
+  );
+}
+
+/**
+ * A scene from the title, lit by its poster. Only the scenes on either side of
+ * the current one are loaded ahead, because they're large.
+ */
+function Backdrop({ titles, now }: { titles: Title[]; now: Title }) {
+  const at = titles.indexOf(now);
+  const near = [-1, 0, 1].map(
+    by => titles[(at + by + titles.length) % titles.length],
+  );
+  return (
+    <div className="backdrop" aria-hidden="true">
+      <div className="glow">
+        {titles.map(title => (
+          <img
+            key={title.name}
+            src={title.poster}
+            alt=""
+            className={title === now ? 'lit' : undefined}
+          />
+        ))}
+      </div>
+      {titles.map(
+        title =>
+          title.scene &&
+          near.includes(title) && (
+            <img
+              key={title.name}
+              src={title.scene}
+              alt=""
+              className={title === now ? 'scene lit' : 'scene'}
+            />
+          ),
+      )}
+    </div>
   );
 }
 
