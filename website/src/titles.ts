@@ -16,6 +16,23 @@ import pennyman from './posters/pennyman.jpg';
 import stranger from './posters/stranger.jpg';
 import topsecretcrush from './posters/topsecretcrush.jpg';
 import waiting from './posters/waiting.jpg';
+import alienhandScene from './scenes/alienhand.jpg';
+import anathemaScene from './scenes/anathema.jpg';
+import barbariansScene from './scenes/barbarians.jpg';
+import burythehatchetScene from './scenes/burythehatchet.jpg';
+import cobaltblueScene from './scenes/cobaltblue.jpg';
+import creepsScene from './scenes/creeps.jpg';
+import devilscircusScene from './scenes/devilscircus.jpg';
+import gapewideopenScene from './scenes/gapewideopen.jpg';
+import grandemalScene from './scenes/grandemal.jpg';
+import hunterofthesunScene from './scenes/hunterofthesun.jpg';
+import immortalScene from './scenes/immortal.jpg';
+import kingtoadScene from './scenes/kingtoad.jpg';
+import panaceaScene from './scenes/panacea.jpg';
+import pennymanScene from './scenes/pennyman.jpg';
+import strangerScene from './scenes/stranger.jpg';
+import topsecretcrushScene from './scenes/topsecretcrush.jpg';
+import waitingScene from './scenes/waiting.jpg';
 
 export interface PageLink {
   label: string;
@@ -60,6 +77,8 @@ export interface Title {
   poster: string;
   /** The poster's width divided by its height. */
   shape: number;
+  /** A picture from the title's video, wide enough to fill the page behind it. */
+  scene?: string;
   /** Page background while this title is showing. Must be dark enough for white text. */
   color: string;
   /** Which page it's on. Films when left out. */
@@ -95,6 +114,7 @@ export const titles: Title[] = [
     ],
     poster: kingtoad,
     shape: 511 / 758,
+    scene: kingtoadScene,
     color: '#33291f',
   },
   {
@@ -114,6 +134,7 @@ export const titles: Title[] = [
     ],
     poster: pennyman,
     shape: 480 / 736,
+    scene: pennymanScene,
     color: '#262a63',
     credits: {
       'Brent Jones': 'Director',
@@ -133,6 +154,7 @@ export const titles: Title[] = [
     ],
     poster: creeps,
     shape: 720 / 1213,
+    scene: creepsScene,
     color: '#343437',
     credits: {
       'Brent Jones': 'Director',
@@ -150,6 +172,7 @@ export const titles: Title[] = [
     ],
     poster: topsecretcrush,
     shape: 677 / 600,
+    scene: topsecretcrushScene,
     color: '#6b1210',
   },
   {
@@ -164,6 +187,7 @@ export const titles: Title[] = [
     ],
     poster: burythehatchet,
     shape: 720 / 1067,
+    scene: burythehatchetScene,
     color: '#8a1111',
     credits: {
       'Brent Jones': 'Director, executive producer, cinematographer, editor',
@@ -181,6 +205,7 @@ export const titles: Title[] = [
     ],
     poster: anathema,
     shape: 720 / 1048,
+    scene: anathemaScene,
     color: '#4a2a0b',
   },
   {
@@ -193,7 +218,8 @@ export const titles: Title[] = [
       { label: 'Watch trailer', id: 'C3icbqgxfqY' },
     ],
     poster: panacea,
-    shape: 457 / 640,
+    shape: 436 / 618,
+    scene: panaceaScene,
     color: '#6a3f14',
   },
   {
@@ -235,7 +261,8 @@ export const titles: Title[] = [
       },
     ],
     poster: devilscircus,
-    shape: 373 / 523,
+    shape: 341 / 523,
+    scene: devilscircusScene,
     color: '#6b3705',
     kind: 'series',
   },
@@ -269,6 +296,7 @@ export const titles: Title[] = [
     ],
     poster: stranger,
     shape: 720 / 917,
+    scene: strangerScene,
     color: '#1f2d78',
     kind: 'series',
   },
@@ -287,7 +315,8 @@ export const titles: Title[] = [
       },
     ],
     poster: cobaltblue,
-    shape: 457 / 640,
+    shape: 419 / 611,
+    scene: cobaltblueScene,
     color: '#0b4c74',
     kind: 'series',
   },
@@ -333,7 +362,8 @@ export const titles: Title[] = [
       },
     ],
     poster: grandemal,
-    shape: 362 / 523,
+    shape: 326 / 523,
+    scene: grandemalScene,
     color: '#36494c',
     kind: 'series',
     credits: {
@@ -350,6 +380,7 @@ export const titles: Title[] = [
     ],
     poster: barbarians,
     shape: 720 / 1048,
+    scene: barbariansScene,
     color: '#532410',
     kind: 'series',
     credits: {
@@ -365,6 +396,7 @@ export const titles: Title[] = [
     videos: [{ label: 'Watch short film', id: '3_TAnIXznyc' }],
     poster: alienhand,
     shape: 492 / 720,
+    scene: alienhandScene,
     color: '#0f3a18',
     kind: 'short',
   },
@@ -375,6 +407,7 @@ export const titles: Title[] = [
     videos: [{ label: 'Watch short film', id: 'HRoF-10zm_M' }],
     poster: waiting,
     shape: 492 / 720,
+    scene: waitingScene,
     color: '#4a1220',
     kind: 'short',
   },
@@ -386,6 +419,7 @@ export const titles: Title[] = [
     // A still from the film, until there's a poster
     poster: immortal,
     shape: 1280 / 720,
+    scene: immortalScene,
     color: '#4a3020',
     kind: 'short',
   },
@@ -396,6 +430,7 @@ export const titles: Title[] = [
     videos: [{ label: 'Watch short film', id: 'YXFClWqNWLY' }],
     poster: gapewideopen,
     shape: 538 / 720,
+    scene: gapewideopenScene,
     color: '#343c4c',
     kind: 'short',
   },
@@ -406,6 +441,7 @@ export const titles: Title[] = [
     videos: [{ label: 'Watch teaser', id: '5wJACYyjYDU' }],
     poster: hunterofthesun,
     shape: 492 / 720,
+    scene: hunterofthesunScene,
     color: '#22401a',
     kind: 'short',
   },

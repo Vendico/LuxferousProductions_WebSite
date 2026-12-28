@@ -286,3 +286,15 @@ test('an unknown address says so', () => {
   open('/nope');
   expect(heading()).toBe('Page not found');
 });
+
+test('only the scenes on either side of the current one are loaded', () => {
+  open('/titles/creeps');
+  const scenes = [...document.querySelectorAll<HTMLImageElement>('.scene')];
+  const srcOf = (name: string) => titles.find(t => t.name === name)!.scene;
+  expect(scenes.map(img => img.getAttribute('src'))).toEqual(
+    ['Penny Man', 'Creeps', 'Top Secret Crush'].map(srcOf),
+  );
+  expect(document.querySelector('.scene.lit')!.getAttribute('src')).toBe(
+    srcOf('Creeps'),
+  );
+});
