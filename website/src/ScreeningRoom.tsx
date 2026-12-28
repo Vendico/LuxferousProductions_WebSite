@@ -93,6 +93,21 @@ export function ScreeningRoom({ room, showing }: Props) {
         <Backdrop titles={all} now={now} />
         <Header />
         <main className="hero">
+          <div className="controls">
+            <Arrow
+              label="Previous title"
+              path="M15 4l-8 8 8 8"
+              onClick={() => step(-1)}
+            />
+            <Arrow
+              label="Next title"
+              path="M9 4l8 8-8 8"
+              onClick={() => step(1)}
+            />
+            <span className="count">
+              {all.indexOf(now) + 1} of {all.length}
+            </span>
+          </div>
           <div ref={copy} className="copy" aria-live="polite">
             <h1 ref={heading} tabIndex={-1}>
               {now.name}
@@ -131,21 +146,6 @@ export function ScreeningRoom({ room, showing }: Props) {
             onSelect={show}
             onStep={step}
           />
-          <div className="controls">
-            <Arrow
-              label="Previous title"
-              path="M15 4l-8 8 8 8"
-              onClick={() => step(-1)}
-            />
-            <Arrow
-              label="Next title"
-              path="M9 4l8 8-8 8"
-              onClick={() => step(1)}
-            />
-            <span className="count">
-              {all.indexOf(now) + 1} of {all.length}
-            </span>
-          </div>
         </main>
       </div>
       {room.shelves.map(shelf => (
