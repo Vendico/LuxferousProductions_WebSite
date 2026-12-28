@@ -13,9 +13,10 @@ Built with React, TypeScript and [Vite](https://vite.dev).
 - **2021 to 2023: [Vendico](https://github.com/Vendico)** built the first
   version, with its image slider and film-strip border. It started from the
   [React Boilerplate template for Create React App](https://github.com/react-boilerplate/react-boilerplate-cra-template)
-  (MIT, © 2019 Maximilian Stoiber). The slider was adapted from
+  (MIT, © 2019 Maximilian Stoiber). That version's slider was adapted from
   [3D Cover Flow in React!](https://codepen.io/team/keyframers/pen/rNxmVZN) by
-  David Khourshid and Stephen Shaw (@keyframers).
+  David Khourshid and Stephen Shaw (@keyframers). The current site doesn't use
+  any of that code.
 - **December 2026: [Claude](https://claude.com/claude-code)**, Anthropic's AI
   model, designed and coded the current version, which replaced the earlier
   code. Vendico chose the design direction and what to build, and supplied
