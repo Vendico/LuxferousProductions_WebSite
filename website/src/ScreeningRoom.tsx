@@ -67,12 +67,15 @@ export function ScreeningRoom({ room, showing }: Props) {
   }
 
   const copy = useEntrance(now);
-  const heading = useRef<HTMLHeadingElement>(null);
+  /** The title to announce: the last one that the arrows or a drag brought. */
+  const [stepped, setStepped] = useState<Title>();
 
   const show = (position: number) => {
     setIndex(position);
+    setStepped(reel[position]);
     replacePath(addressIn(room, reel[position]));
   };
+  const place = `${all.indexOf(now) + 1} of ${all.length}`;
   const step = (by: number) => show((index + by + reel.length) % reel.length);
 
   useEffect(() => {
@@ -89,105 +92,112 @@ export function ScreeningRoom({ room, showing }: Props) {
 
   return (
     <>
-      <div className="stage" style={{ backgroundColor: now.color }}>
-        <Backdrop titles={all} now={now} />
+      <div className="room">
+        <div className="stage" style={{ backgroundColor: now.color }}>
+          <Backdrop titles={all} now={now} />
+        </div>
         <Header />
-        <main id="main-content" className="hero" tabIndex={-1}>
-          <div className="controls">
-            <Arrow
-              label="Previous title"
-              path="M15 4l-8 8 8 8"
-              onClick={() => step(-1)}
-            />
-            <Arrow
-              label="Next title"
-              path="M9 4l8 8-8 8"
-              onClick={() => step(1)}
-            />
-            <span className="count">
-              {all.indexOf(now) + 1} of {all.length}
-            </span>
-          </div>
-          <div ref={copy} className="copy" aria-live="polite">
-            <h1 ref={heading} tabIndex={-1}>
-              {now.name}
-            </h1>
-            {now.line && <p className="line">{now.line}</p>}
-            <div className="details">
-              <span>
-                <Details title={now} />
+        <main id="main-content" tabIndex={-1}>
+          <div className="hero">
+            <div className="controls">
+              <Arrow
+                label="Previous title"
+                path="M15 4l-8 8 8 8"
+                onClick={() => step(-1)}
+              />
+              <Arrow
+                label="Next title"
+                path="M9 4l8 8-8 8"
+                onClick={() => step(1)}
+              />
+              <span className="count">{place}</span>
+              {/* A link moves the focus to the heading, which says it already */}
+              <span className="visually-hidden" role="status">
+                {stepped === now && `${now.name}, ${place}`}
               </span>
-              {now.links && <Links links={now.links} />}
             </div>
-            {now.videos && (
-              <Videos key={now.name} name={now.name} videos={now.videos} />
-            )}
-            {now.description && <p>{now.description}</p>}
-            {now.credits && (
-              <ul className="credits">
-                {Object.entries(now.credits).map(([name, roles]) => (
-                  <li key={name}>
-                    <strong>{name}</strong> {roles}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {now.award && (
-              <p className="award">
-                {now.award.result} {now.award.honors.join(' and ')},{' '}
-                {now.award.festival}
-              </p>
-            )}
+            <div ref={copy} className="copy">
+              <h1 tabIndex={-1}>{now.name}</h1>
+              {now.line && <p className="line">{now.line}</p>}
+              <div className="details">
+                <span>
+                  <Details title={now} />
+                </span>
+                {now.links && <Links links={now.links} />}
+              </div>
+              {now.videos && (
+                <Videos key={now.name} name={now.name} videos={now.videos} />
+              )}
+              {now.description && <p>{now.description}</p>}
+              {now.credits && (
+                <ul className="credits">
+                  {Object.entries(now.credits).map(([name, roles]) => (
+                    <li key={name}>
+                      <strong>{name}</strong> {roles}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {now.award && (
+                <p className="award">
+                  {now.award.result} {now.award.honors.join(' and ')},{' '}
+                  {now.award.festival}
+                </p>
+              )}
+            </div>
+            <Filmstrip
+              key={room.base}
+              titles={reel}
+              index={index}
+              onSelect={show}
+              onStep={step}
+            />
           </div>
-          <Filmstrip
-            key={room.base}
-            titles={reel}
-            index={index}
-            onSelect={show}
-            onStep={step}
-          />
+          <div>
+            {room.shelves.map(shelf => (
+              <section
+                key={shelf.name}
+                className="shelf"
+                aria-label={shelf.name}
+              >
+                <h2>{shelf.name}</h2>
+                <ul>
+                  {shelf.titles.map(title => (
+                    <li key={title.name}>
+                      <Link
+                        href={addressIn(room, title)}
+                        className={title === now ? 'showing' : undefined}
+                      >
+                        <span className="thumb">
+                          {/* Fills the space beside posters of other shapes */}
+                          <img
+                            className="fill"
+                            src={title.poster}
+                            alt=""
+                            loading="lazy"
+                          />
+                          <img
+                            className={fitsTile(title) ? 'snug' : undefined}
+                            src={title.poster}
+                            alt=""
+                            loading="lazy"
+                          />
+                        </span>
+                        <span className="name">{title.name}</span>
+                        {title.kind !== 'series' && (
+                          <span className="details">
+                            <Details title={title} />
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </main>
       </div>
-      {room.shelves.map(shelf => (
-        <section key={shelf.name} className="shelf" aria-label={shelf.name}>
-          <h2>{shelf.name}</h2>
-          <ul>
-            {shelf.titles.map(title => (
-              <li key={title.name}>
-                <Link
-                  href={addressIn(room, title)}
-                  className={title === now ? 'showing' : undefined}
-                  onFollow={() =>
-                    heading.current?.focus({ preventScroll: true })
-                  }
-                >
-                  <span className="thumb">
-                    {/* Fills the space beside posters of other shapes */}
-                    <img
-                      className="fill"
-                      src={title.poster}
-                      alt=""
-                      loading="lazy"
-                    />
-                    <img
-                      className={fitsTile(title) ? 'snug' : undefined}
-                      src={title.poster}
-                      alt=""
-                      loading="lazy"
-                    />
-                  </span>
-                  <span className="name">{title.name}</span>
-                  {title.kind !== 'series' && (
-                    <span className="details">
-                      <Details title={title} />
-                    </span>
-                  )}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
       <Footer />
     </>
   );

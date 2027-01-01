@@ -35,6 +35,8 @@ import topsecretcrushScene from './scenes/topsecretcrush.jpg';
 import waitingScene from './scenes/waiting.jpg';
 
 export interface PageLink {
+  /** What screen readers say, when the label alone is unclear. */
+  spoken?: string;
   label: string;
   url: string;
 }

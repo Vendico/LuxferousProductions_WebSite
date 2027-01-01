@@ -151,6 +151,48 @@ const drag = (from: number, to: number) => {
   fireEvent.pointerUp(strip, at(to));
 };
 
+test('each page lists everything inside its main content', () => {
+  open('/');
+  const main = within(screen.getByRole('main'));
+  expect(main.getAllByRole('region')).toHaveLength(3);
+  expect(main.queryByRole('navigation')).toBeNull();
+});
+
+test('a link moves the focus to the heading of the new page', () => {
+  open('/films');
+  const names = ['Awards', 'Clips', 'Web series', 'Short films'];
+  for (const name of names) {
+    const menu = within(screen.getByRole('navigation'));
+    fireEvent.click(menu.getByRole('link', { name }));
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(document.activeElement, name).toBe(h1);
+  }
+});
+
+test('the arrows announce the title and its place, and nothing else', () => {
+  open('/films');
+  const status = screen.getByRole('status');
+  expect(status.textContent).toBe('');
+  const next = screen.getByRole('button', { name: 'Next title' });
+  next.focus();
+  fireEvent.click(next);
+  expect(status.textContent).toBe('Penny Man, 2 of 8');
+  expect(document.activeElement).toBe(next);
+  expect(document.querySelectorAll('[aria-live]')).toHaveLength(0);
+
+  // The heading gets the focus here, so there's nothing to announce
+  fireEvent.click(screen.getByRole('link', { name: /Creeps/ }));
+  expect(status.textContent).toBe('');
+});
+
+test('screen readers skip the posters in the filmstrip', () => {
+  open('/films');
+  const strip = document.querySelector('.strip')!;
+  expect(strip.getAttribute('aria-hidden')).toBe('true');
+  // Pressing a poster mustn't put the focus on something hidden
+  expect(fireEvent.mouseDown(strip.querySelector('button')!)).toBe(false);
+});
+
 test('dragging the filmstrip far enough changes the title', () => {
   open('/');
   drag(200, 180);
@@ -291,10 +333,12 @@ test('the Awards page lists every title that has an award', () => {
   expect(screen.getByText('Won Outstanding Drama Series')).toBeTruthy();
   const urlOf = (name: string) =>
     screen.getByRole('link', { name }).getAttribute('href');
-  expect(urlOf('Moxie Cinema')).toBe(
+  expect(urlOf('Devil’s Circus on Moxie Cinema')).toBe(
     'https://www.moxiecinema.com/films/devils-circus',
   );
   expect(urlOf('See the laurel on Facebook')).toContain('fbid=');
+  expect(urlOf('Stranger on IMDb')).toContain('tt3564022');
+  expect(urlOf('Grande Mal on IMDb')).toContain('tt4425140');
 
   fireEvent.click(screen.getByRole('link', { name: 'Stranger' }));
   expect(window.location.pathname).toBe('/web-series/stranger');

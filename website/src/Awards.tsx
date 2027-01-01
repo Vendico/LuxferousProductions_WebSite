@@ -10,7 +10,7 @@ export function Awards() {
     <>
       <Header />
       <main id="main-content" className="awards" tabIndex={-1}>
-        <h1>Awards</h1>
+        <h1 tabIndex={-1}>Awards</h1>
         <ul>
           {titles.map(title => {
             const { name, award, poster, color, links = [] } = title;
@@ -37,7 +37,16 @@ export function Awards() {
                     ))}
                   </ul>
                   <p className="festival">{award.festival}</p>
-                  <Links links={[...(award.proof ?? []), ...links]} />
+                  <Links
+                    links={[
+                      ...(award.proof ?? []),
+                      // Every entry has these, so say whose they are
+                      ...links.map(link => ({
+                        ...link,
+                        spoken: `${name} on ${link.label}`,
+                      })),
+                    ]}
+                  />
                 </div>
               </li>
             );

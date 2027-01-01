@@ -18,7 +18,7 @@ export function GalleryPage({ gallery }: { gallery: Gallery }) {
         className={gallery.upright ? 'gallery upright' : 'gallery'}
         tabIndex={-1}
       >
-        <h1>{gallery.name}</h1>
+        <h1 tabIndex={-1}>{gallery.name}</h1>
         <p>{gallery.intro}</p>
         <ul>
           {gallery.clips.map(clip => (
