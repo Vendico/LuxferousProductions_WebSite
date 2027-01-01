@@ -108,23 +108,25 @@ export function Filmstrip({ titles, index, onSelect, onStep }: Props) {
     dragged.current = false;
   };
 
+  // Keyboard and screen reader users have the arrows and the lists instead
   return (
     <div
+      aria-hidden="true"
       className={pull === null ? 'strip' : 'strip dragging'}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
       onClickCapture={onClickCapture}
+      // Nothing in here may have the focus while it's hidden from screen readers
+      onMouseDown={e => e.preventDefault()}
     >
       {titles.map((title, position) => (
-        // Keyboard users have the arrows and the lists, so Tab skips these
         <button
           key={position}
           type="button"
           tabIndex={-1}
-          aria-label={`Show ${title.name}`}
-          aria-current={position === index}
+          className={position === index ? 'current' : undefined}
           style={frameStyle(position)}
           onClick={() => onSelect(position)}
         >

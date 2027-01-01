@@ -3,6 +3,7 @@ import {
   type AnchorHTMLAttributes,
   type MouseEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 
 const NAVIGATED = 'navigated';
 
@@ -36,12 +37,14 @@ export function replacePath(path: string) {
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'onClick'> & {
   href: string;
-  /** Called when the link was followed in this tab. */
-  onFollow?: () => void;
 };
 
-/** A link to another page of this site that doesn't reload everything. */
-export function Link({ href, onFollow, ...rest }: LinkProps) {
+/**
+ * A link to another page of this site that doesn't reload everything. Like a
+ * real page load, it takes keyboard and screen reader users to the new page:
+ * the focus moves to its heading.
+ */
+export function Link({ href, ...rest }: LinkProps) {
   const path = usePath();
   const isCurrent = path === href;
   const isInside = path.startsWith(`${href}/`);
@@ -52,10 +55,11 @@ export function Link({ href, onFollow, ...rest }: LinkProps) {
     e.preventDefault();
     if (!isCurrent) {
       window.history.pushState(null, '', href);
-      window.dispatchEvent(new Event(NAVIGATED));
+      // The new page has to be there before its heading can have the focus
+      flushSync(() => window.dispatchEvent(new Event(NAVIGATED)));
     }
     window.scrollTo({ top: 0 });
-    onFollow?.();
+    document.querySelector('h1')?.focus({ preventScroll: true });
   };
 
   return (

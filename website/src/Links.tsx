@@ -4,8 +4,8 @@ import type { PageLink } from './titles';
 export function Links({ links }: { links: PageLink[] }) {
   return (
     <p className="links">
-      {links.map(({ label, url }) => (
-        <a key={url} href={url}>
+      {links.map(({ label, spoken, url }) => (
+        <a key={url} href={url} aria-label={spoken}>
           {label}
         </a>
       ))}

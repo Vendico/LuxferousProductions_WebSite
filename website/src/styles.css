@@ -126,17 +126,53 @@ main:focus {
   font-size: 15px;
 }
 
+/* For screen readers only */
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* The film on show */
+
+/*
+ * The stage lies behind the header and the hero. The hero is inside the main
+ * content and the header isn't, so they share the rows of one grid.
+ */
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  isolation: isolate;
+}
+
+.room main {
+  display: grid;
+  grid-row: 2 / 4;
+  grid-column: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+}
+
+.room > .header {
+  grid-row: 1;
+  grid-column: 1;
+}
 
 .stage {
   position: relative;
-  isolation: isolate;
-  padding-bottom: 56px;
+  z-index: -1;
+  grid-row: 1 / 3;
+  grid-column: 1;
   transition: background-color 0.6s;
 }
 
 /* Text stays above the film grain */
-.stage .header,
+.room > .header,
 .copy,
 .controls {
   position: relative;
@@ -150,7 +186,6 @@ main:focus {
 .backdrop {
   position: absolute;
   inset: 0;
-  z-index: -1;
   overflow: hidden;
 }
 
@@ -217,14 +252,18 @@ main:focus {
 }
 
 /* Film grain, over the background and the posters */
-.stage::after,
+.room::after,
 .tinted::before {
-  position: absolute;
-  inset: 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3 0 0 0 -1.4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   content: '';
   opacity: 0.08;
   pointer-events: none;
+}
+
+.room::after {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 1;
 }
 
 .hero {
@@ -234,7 +273,7 @@ main:focus {
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   grid-template-rows: auto 1fr;
   column-gap: 4vw;
-  padding: 28px 0 0 var(--gutter);
+  padding: 28px 0 56px var(--gutter);
 }
 
 .copy p {
@@ -335,7 +374,7 @@ main:focus {
     opacity 0.4s;
 }
 
-.strip button[aria-current='true'] {
+.strip .current {
   cursor: grab;
 }
 
@@ -344,11 +383,11 @@ main:focus {
 }
 
 @media (hover: hover) {
-  .strip:not(.dragging) button[aria-current='false']:hover {
+  .strip:not(.dragging) button:not(.current):hover {
     background: none;
   }
 
-  .strip:not(.dragging) button[aria-current='false']:hover img {
+  .strip:not(.dragging) button:not(.current):hover img {
     transform: translateY(-14px);
   }
 }
@@ -538,6 +577,8 @@ main:focus {
 
 /* The grain fades out with the light */
 .tinted::before {
+  position: absolute;
+  inset: 0;
   z-index: -1;
   height: 640px;
   mask-image: linear-gradient(#000, transparent);
