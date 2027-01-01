@@ -169,6 +169,20 @@ test('a link moves the focus to the heading of the new page', () => {
   }
 });
 
+test('Back moves the focus to the heading, but the skip link keeps it', async () => {
+  open('/films');
+  fireEvent.click(screen.getByRole('link', { name: 'Awards' }));
+  window.history.back();
+  await waitFor(() => expect(heading()).toBe('King Toad'));
+  const h1 = screen.getByRole('heading', { level: 1 });
+  expect(document.activeElement).toBe(h1);
+
+  const main = screen.getByRole('main');
+  main.focus();
+  fireEvent.popState(window);
+  expect(document.activeElement).toBe(main);
+});
+
 test('the arrows announce the title and its place, and nothing else', () => {
   open('/films');
   const status = screen.getByRole('status');
