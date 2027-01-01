@@ -183,6 +183,21 @@ test('Back moves the focus to the heading, but the skip link keeps it', async ()
   expect(document.activeElement).toBe(main);
 });
 
+test('Tab goes from the heading to the arrows, then to the links', () => {
+  open('/web-series');
+  const inOrder = [
+    screen.getByRole('heading', { level: 1 }),
+    screen.getByRole('button', { name: 'Previous title' }),
+    screen.getByRole('button', { name: 'Next title' }),
+    screen.getByRole('link', { name: 'Moxie Cinema' }),
+    screen.getByRole('button', { name: 'Watch trailer' }),
+  ];
+  const focusable = [
+    ...screen.getByRole('main').querySelectorAll('h1, a, button'),
+  ];
+  expect(focusable.slice(0, inOrder.length)).toEqual(inOrder);
+});
+
 test('the arrows announce the title and its place, and nothing else', () => {
   open('/films');
   const status = screen.getByRole('status');
