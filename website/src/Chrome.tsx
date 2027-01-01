@@ -1,19 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
-import { Link, usePath } from './navigation';
+import { Link } from './navigation';
 
 export function Header() {
-  const nav = useRef<HTMLElement>(null);
-  const path = usePath();
-
-  // On phones the menu slides sideways, so bring the current page into view
-  useLayoutEffect(() => {
-    const menu = nav.current!;
-    const link = menu.querySelector<HTMLElement>('[aria-current]');
-    if (!link) return;
-    menu.scrollLeft =
-      link.offsetLeft - (menu.clientWidth - link.offsetWidth) / 2;
-  }, [path]);
-
   return (
     <header className="header">
       <a className="skip-link" href="#main-content">
@@ -23,7 +10,7 @@ export function Header() {
         <Logo />
         Luxferous Productions
       </Link>
-      <nav ref={nav} aria-label="Main">
+      <nav aria-label="Main">
         {/* Events and About come back here once their pages exist */}
         <Link href="/films">Films</Link>
         <Link href="/web-series">Web series</Link>
