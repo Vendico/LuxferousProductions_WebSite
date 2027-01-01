@@ -27,14 +27,14 @@ interface Props {
 
 /** Slides the text in, piece by piece, whenever the title changes. */
 function useEntrance(now: Title) {
-  const copy = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLDivElement>(null);
   const last = useRef(now);
 
   useLayoutEffect(() => {
     if (last.current === now) return;
     last.current = now;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    [...copy.current!.children].forEach((piece, i) =>
+    hero.current!.querySelectorAll('h1, .copy > *').forEach((piece, i) =>
       piece.animate(
         [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1 }],
         {
@@ -47,7 +47,7 @@ function useEntrance(now: Title) {
     );
   }, [now]);
 
-  return copy;
+  return hero;
 }
 
 /** One title at a time in a looping filmstrip, with every title listed below. */
@@ -66,7 +66,7 @@ export function ScreeningRoom({ room, showing }: Props) {
     setIndex(index);
   }
 
-  const copy = useEntrance(now);
+  const hero = useEntrance(now);
   /** The title to announce: the last one that the arrows or a drag brought. */
   const [stepped, setStepped] = useState<Title>();
 
@@ -98,7 +98,9 @@ export function ScreeningRoom({ room, showing }: Props) {
         </div>
         <Header />
         <main id="main-content" tabIndex={-1}>
-          <div className="hero">
+          <div ref={hero} className="hero">
+            {/* Comes first, so that Tab goes from here to the arrows */}
+            <h1 tabIndex={-1}>{now.name}</h1>
             <div className="controls">
               <Arrow
                 label="Previous title"
@@ -116,8 +118,7 @@ export function ScreeningRoom({ room, showing }: Props) {
                 {stepped === now && `${now.name}, ${place}`}
               </span>
             </div>
-            <div ref={copy} className="copy">
-              <h1 tabIndex={-1}>{now.name}</h1>
+            <div className="copy">
               {now.line && <p className="line">{now.line}</p>}
               <div className="details">
                 <span>

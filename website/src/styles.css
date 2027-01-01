@@ -173,6 +173,7 @@ main:focus {
 
 /* Text stays above the film grain */
 .room > .header,
+.hero h1,
 .copy,
 .controls {
   position: relative;
@@ -271,9 +272,18 @@ main:focus {
   --frame-height: 540px;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: 4vw;
   padding: 28px 0 56px var(--gutter);
+}
+
+/* The arrows are above the title, but come after it for keyboard users */
+.hero h1 {
+  grid-row: 2;
+}
+
+.copy {
+  grid-row: 3;
 }
 
 .copy p {
@@ -324,6 +334,7 @@ main:focus {
 }
 
 .controls {
+  grid-row: 1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -355,7 +366,7 @@ main:focus {
 .strip {
   position: relative;
   isolation: isolate;
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
   grid-column: 2;
   height: var(--frame-height);
   overflow: hidden;
@@ -779,9 +790,14 @@ main:focus {
     height: 640px;
   }
 
-  .copy {
+  .hero h1 {
     order: 3;
     margin-top: 18px;
+    padding-right: 20px;
+  }
+
+  .copy {
+    order: 4;
     padding-right: 20px;
   }
 
