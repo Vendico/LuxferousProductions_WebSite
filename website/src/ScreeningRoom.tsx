@@ -27,14 +27,14 @@ interface Props {
 
 /** Slides the text in, piece by piece, whenever the title changes. */
 function useEntrance(now: Title) {
-  const hero = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
   const last = useRef(now);
 
   useLayoutEffect(() => {
     if (last.current === now) return;
     last.current = now;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    hero.current!.querySelectorAll('h1, .copy > *').forEach((piece, i) =>
+    [...copy.current!.children].forEach((piece, i) =>
       piece.animate(
         [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1 }],
         {
@@ -47,7 +47,7 @@ function useEntrance(now: Title) {
     );
   }, [now]);
 
-  return hero;
+  return copy;
 }
 
 /** One title at a time in a looping filmstrip, with every title listed below. */
@@ -66,7 +66,7 @@ export function ScreeningRoom({ room, showing }: Props) {
     setIndex(index);
   }
 
-  const hero = useEntrance(now);
+  const copy = useEntrance(now);
   /** The address to announce: the last one the arrows or a drag brought. */
   const [stepped, setStepped] = useState<string>();
 
@@ -99,10 +99,13 @@ export function ScreeningRoom({ room, showing }: Props) {
         </div>
         <Header />
         <main id="main-content" tabIndex={-1}>
-          <div ref={hero} className="hero">
-            {/* Comes first, so that Tab goes from here to the arrows */}
-            <h1 tabIndex={-1}>{now.name}</h1>
-            <div className="controls">
+          <div className="hero">
+            {/* The name says which title is showing to those who land on a button */}
+            <div
+              className="controls"
+              role="group"
+              aria-label={`${now.name}, ${place}`}
+            >
               <Arrow
                 label="Previous title"
                 path="M15 4l-8 8 8 8"
@@ -119,7 +122,8 @@ export function ScreeningRoom({ room, showing }: Props) {
                 {stepped === addressIn(room, now) && `${now.name}, ${place}`}
               </span>
             </div>
-            <div className="copy">
+            <div ref={copy} className="copy">
+              <h1 tabIndex={-1}>{now.name}</h1>
               {now.line && <p className="line">{now.line}</p>}
               <div className="details">
                 <span>

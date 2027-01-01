@@ -34,20 +34,30 @@ export function replacePath(path: string) {
   window.dispatchEvent(new CustomEvent(NAVIGATED));
 }
 
-/**
- * Shows the page at the current address, and puts the focus somewhere useful.
- * After a menu link it stays on that link, so that people can look through the
- * menu. Otherwise it moves to the page's heading, like a real page load would
- * take people to the new page.
- */
-function showPage(menuLink?: string) {
+/** Shows the page at the current address, with the focus on its heading. */
+function showPage() {
   // The new page has to be there before anything on it can have the focus
-  flushSync(() =>
-    window.dispatchEvent(new CustomEvent(NAVIGATED, { detail: menuLink })),
-  );
+  flushSync(() => window.dispatchEvent(new CustomEvent(NAVIGATED)));
+  focusOn('h1');
+}
+
+/**
+ * Shows the page that a menu link leads to. The focus stays on the link, so
+ * that people can look through the menu. Pressed again, the link skips to the
+ * filmstrip's buttons, or to the heading on a page without them.
+ */
+function showFromMenu(link: string, again: boolean) {
+  const detail = again ? undefined : link;
+  flushSync(() => window.dispatchEvent(new CustomEvent(NAVIGATED, { detail })));
   // Some pages bring their own copy of the menu, so look the link up again
-  const target = menuLink ? `.header a[href="${menuLink}"]` : 'h1';
-  document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
+  if (!again) focusOn(`.header a[href="${link}"]`);
+  // Scrolls if need be: on a small or zoomed-in screen it may be further down
+  else focusOn('.controls button, h1', false);
+}
+
+/** Puts the focus on the first match on the page. */
+function focusOn(selector: string, preventScroll = true) {
+  document.querySelector<HTMLElement>(selector)?.focus({ preventScroll });
 }
 
 /**
@@ -80,10 +90,7 @@ export function useArrivals() {
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'onClick'> & {
   href: string;
-  /**
-   * The link is in the header, and keeps the focus. Pressed again, it skips to
-   * the page's heading.
-   */
+  /** The link is in the header, and keeps the focus until pressed again. */
   inMenu?: boolean;
 };
 
@@ -98,8 +105,9 @@ export function Link({ href, inMenu, children, ...rest }: LinkProps) {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (!isCurrent) window.history.pushState(null, '', href);
-    showPage(inMenu && !isCurrent ? href : undefined);
     window.scrollTo({ top: 0 });
+    if (inMenu) showFromMenu(href, isCurrent);
+    else showPage();
   };
   // Holding Enter down a little long isn't a second press
   const onKeyDown = (e: KeyboardEvent) => {
