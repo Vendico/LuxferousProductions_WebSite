@@ -42,6 +42,9 @@ npm run preview  # serve build/ locally
 
 File paths below are inside `website/`.
 
+GitHub builds the site and runs the tests on every pull request
+(`.github/workflows/ci.yml`, at the top of the repository).
+
 ## Changing the films
 
 Everything about each title (name, description, tagline, award, background
