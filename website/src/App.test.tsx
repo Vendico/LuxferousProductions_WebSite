@@ -194,11 +194,41 @@ test('pressing a menu link again skips to the content', () => {
   expect(fireEvent.keyDown(link, { key: 'Enter', repeat: true })).toBe(false);
   expect(document.activeElement).toBe(link);
 
+  // The buttons come first, and their group says which title is showing
   fireEvent.click(link);
-  const h1 = screen.getByRole('heading', { level: 1 });
-  expect(document.activeElement).toBe(h1);
+  const group = screen.getByRole('group', { name: 'Devil’s Circus, 1 of 5' });
+  const previous = within(group).getByRole('button', {
+    name: 'Previous title',
+  });
+  expect(document.activeElement).toBe(previous);
   expect(announced()).toEqual([]);
   expect(window.location.pathname).toBe('/web-series');
+
+  // Awards has no such buttons
+  const awards = () =>
+    within(screen.getByRole('navigation')).getByRole('link', {
+      name: 'Awards',
+    });
+  fireEvent.click(awards());
+  expect(document.activeElement).toBe(awards());
+  fireEvent.click(awards());
+  const h1 = screen.getByRole('heading', { level: 1 });
+  expect(document.activeElement).toBe(h1);
+});
+
+test('the keyboard follows the order on screen', () => {
+  open('/web-series');
+  const inOrder = [
+    screen.getByRole('button', { name: 'Previous title' }),
+    screen.getByRole('button', { name: 'Next title' }),
+    screen.getByRole('heading', { level: 1 }),
+    screen.getByRole('link', { name: 'Moxie Cinema' }),
+    screen.getByRole('button', { name: 'Watch trailer' }),
+  ];
+  const focusable = [
+    ...screen.getByRole('main').querySelectorAll('h1, a, button'),
+  ];
+  expect(focusable.slice(0, inOrder.length)).toEqual(inOrder);
 });
 
 test('a link in the page moves the focus to the new heading', () => {
@@ -233,21 +263,6 @@ test('Back moves the focus to the heading, but the skip link keeps it', async ()
   main.focus();
   fireEvent.popState(window);
   expect(document.activeElement).toBe(main);
-});
-
-test('Tab goes from the heading to the arrows, then to the links', () => {
-  open('/web-series');
-  const inOrder = [
-    screen.getByRole('heading', { level: 1 }),
-    screen.getByRole('button', { name: 'Previous title' }),
-    screen.getByRole('button', { name: 'Next title' }),
-    screen.getByRole('link', { name: 'Moxie Cinema' }),
-    screen.getByRole('button', { name: 'Watch trailer' }),
-  ];
-  const focusable = [
-    ...screen.getByRole('main').querySelectorAll('h1, a, button'),
-  ];
-  expect(focusable.slice(0, inOrder.length)).toEqual(inOrder);
 });
 
 test('the arrows announce the title and its place, and nothing else', () => {
