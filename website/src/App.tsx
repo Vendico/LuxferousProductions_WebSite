@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Awards } from './Awards';
 import { Footer, Header } from './Chrome';
 import { GalleryPage } from './GalleryPage';
-import { Link, usePath } from './navigation';
+import { Link, useFocusOnReturn, usePath } from './navigation';
 import { NOT_FOUND, places } from './pages';
 import { ScreeningRoom } from './ScreeningRoom';
 
@@ -10,6 +10,7 @@ export function App() {
   const place = places.get(usePath());
   const title = place?.title ?? NOT_FOUND;
 
+  useFocusOnReturn();
   useEffect(() => {
     document.title = title;
   }, [title]);
