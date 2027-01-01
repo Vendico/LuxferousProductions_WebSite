@@ -95,5 +95,18 @@ for (const room of [...places.values()].map(p => p.room)) {
   }
 }
 
+/** Says which page this is and what's on it, for screen readers. */
+export function summaryOf(place: Place) {
+  const { title, room, gallery } = place;
+  if (gallery) {
+    return `${gallery.name}, ${gallery.clips.length} videos. ${gallery.intro}`;
+  }
+  const name = place === home ? 'Home' : title.replace(` - ${SITE}`, '');
+  const shown = room
+    ? room.shelves.flatMap(s => s.titles)
+    : titles.filter(t => t.award);
+  return `${name}, ${shown.length} titles.`;
+}
+
 /** Every address on the site, and what it shows. */
 export { places };

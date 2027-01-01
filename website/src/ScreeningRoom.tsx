@@ -67,13 +67,14 @@ export function ScreeningRoom({ room, showing }: Props) {
   }
 
   const hero = useEntrance(now);
-  /** The title to announce: the last one that the arrows or a drag brought. */
-  const [stepped, setStepped] = useState<Title>();
+  /** The address to announce: the last one the arrows or a drag brought. */
+  const [stepped, setStepped] = useState<string>();
 
   const show = (position: number) => {
     setIndex(position);
-    setStepped(reel[position]);
-    replacePath(addressIn(room, reel[position]));
+    const address = addressIn(room, reel[position]);
+    setStepped(address);
+    replacePath(address);
   };
   const place = `${all.indexOf(now) + 1} of ${all.length}`;
   const step = (by: number) => show((index + by + reel.length) % reel.length);
@@ -115,7 +116,7 @@ export function ScreeningRoom({ room, showing }: Props) {
               <span className="count">{place}</span>
               {/* A link moves the focus to the heading, which says it already */}
               <span className="visually-hidden" role="status">
-                {stepped === now && `${now.name}, ${place}`}
+                {stepped === addressIn(room, now) && `${now.name}, ${place}`}
               </span>
             </div>
             <div className="copy">

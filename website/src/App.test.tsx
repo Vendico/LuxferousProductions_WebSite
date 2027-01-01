@@ -158,15 +158,67 @@ test('each page lists everything inside its main content', () => {
   expect(main.queryByRole('navigation')).toBeNull();
 });
 
-test('a link moves the focus to the heading of the new page', () => {
-  open('/films');
-  const names = ['Awards', 'Clips', 'Web series', 'Short films'];
-  for (const name of names) {
-    const menu = within(screen.getByRole('navigation'));
-    fireEvent.click(menu.getByRole('link', { name }));
-    const h1 = screen.getByRole('heading', { level: 1 });
-    expect(document.activeElement, name).toBe(h1);
+/** What screen readers are told, apart from what has the focus. */
+const announced = () =>
+  screen
+    .getAllByRole('status')
+    .map(status => status.textContent)
+    .filter(Boolean);
+
+const again = 'Press Enter again to skip to the content.';
+
+test('a menu link keeps the focus, and the new page is announced', () => {
+  open('/titles/creeps');
+  const pages = {
+    Films: 'Films, 8 titles.',
+    'Web series': 'Web series, 5 titles.',
+    Awards: 'Awards, 3 titles.',
+    Clips: 'Clips, 21 videos. Short moments from the films and web series.',
+    'Luxferous Productions': `Home, ${titles.length} titles.`,
+  };
+  for (const [name, summary] of Object.entries(pages)) {
+    const header = within(screen.getByRole('banner'));
+    fireEvent.click(header.getByRole('link', { name }));
+    const link = within(screen.getByRole('banner')).getByRole('link', { name });
+    expect(document.activeElement, name).toBe(link);
+    expect(announced()).toEqual([`${summary} ${again}`]);
   }
+});
+
+test('pressing a menu link again skips to the content', () => {
+  open('/films');
+  const menu = within(screen.getByRole('navigation'));
+  const link = menu.getByRole('link', { name: 'Web series' });
+  fireEvent.click(link);
+  // Holding Enter down isn't a second press
+  expect(fireEvent.keyDown(link, { key: 'Enter', repeat: true })).toBe(false);
+  expect(document.activeElement).toBe(link);
+
+  fireEvent.click(link);
+  const h1 = screen.getByRole('heading', { level: 1 });
+  expect(document.activeElement).toBe(h1);
+  expect(announced()).toEqual([]);
+  expect(window.location.pathname).toBe('/web-series');
+});
+
+test('a link in the page moves the focus to the new heading', () => {
+  open('/awards');
+  fireEvent.click(screen.getByRole('link', { name: 'Stranger' }));
+  const h1 = screen.getByRole('heading', { level: 1 });
+  expect(document.activeElement).toBe(h1);
+  expect(announced()).toEqual([]);
+});
+
+test('only one thing is announced at a time', () => {
+  open('/');
+  fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Previous title' }));
+  expect(announced()).toEqual([`King Toad, 1 of ${titles.length}`]);
+  // This page starts with the same title
+  fireEvent.click(screen.getByRole('link', { name: 'Films' }));
+  expect(announced()).toEqual([`Films, 8 titles. ${again}`]);
+  fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+  expect(announced()).toEqual(['Penny Man, 2 of 8']);
 });
 
 test('Back moves the focus to the heading, but the skip link keeps it', async () => {
@@ -200,18 +252,17 @@ test('Tab goes from the heading to the arrows, then to the links', () => {
 
 test('the arrows announce the title and its place, and nothing else', () => {
   open('/films');
-  const status = screen.getByRole('status');
-  expect(status.textContent).toBe('');
+  expect(announced()).toEqual([]);
   const next = screen.getByRole('button', { name: 'Next title' });
   next.focus();
   fireEvent.click(next);
-  expect(status.textContent).toBe('Penny Man, 2 of 8');
+  expect(announced()).toEqual(['Penny Man, 2 of 8']);
   expect(document.activeElement).toBe(next);
   expect(document.querySelectorAll('[aria-live]')).toHaveLength(0);
 
   // The heading gets the focus here, so there's nothing to announce
   fireEvent.click(screen.getByRole('link', { name: /Creeps/ }));
-  expect(status.textContent).toBe('');
+  expect(announced()).toEqual([]);
 });
 
 test('screen readers skip the posters in the filmstrip', () => {

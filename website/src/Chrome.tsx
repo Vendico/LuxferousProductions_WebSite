@@ -6,19 +6,33 @@ export function Header() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <Link className="brand" href="/">
+      <Link inMenu className="brand" href="/">
         <Logo />
         Luxferous Productions
       </Link>
       <nav aria-label="Main">
         {/* Events and About come back here once their pages exist */}
-        <Link href="/films">Films</Link>
-        <Link href="/web-series">Web series</Link>
-        <Link href="/short-films">Short films</Link>
-        <Link href="/clips">Clips</Link>
-        <Link href="/music">Music</Link>
-        <Link href="/vintage">Vintage</Link>
-        <Link href="/awards">Awards</Link>
+        <Link inMenu href="/films">
+          Films
+        </Link>
+        <Link inMenu href="/web-series">
+          Web series
+        </Link>
+        <Link inMenu href="/short-films">
+          Short films
+        </Link>
+        <Link inMenu href="/clips">
+          Clips
+        </Link>
+        <Link inMenu href="/music">
+          Music
+        </Link>
+        <Link inMenu href="/vintage">
+          Vintage
+        </Link>
+        <Link inMenu href="/awards">
+          Awards
+        </Link>
       </nav>
     </header>
   );
