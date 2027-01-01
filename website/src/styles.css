@@ -695,29 +695,12 @@ h1:focus {
   }
 }
 
-/* One line that slides sideways when the menu doesn't fit */
+/* Keep every navigation link visible on narrow screens */
 @media (max-width: 1000px) {
   .header nav {
-    position: relative;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 24px;
-    width: calc(100% + 2 * var(--gutter));
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 var(--gutter),
-      #000 calc(100% - 2 * var(--gutter)),
-      transparent
-    );
-  }
-
-  /* Browsers disagree on whether padding counts at the end of the line */
-  .header nav a:last-child {
-    margin-right: var(--gutter);
+    width: 100%;
   }
 }
 
