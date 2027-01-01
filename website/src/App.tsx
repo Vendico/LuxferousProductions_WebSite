@@ -27,7 +27,7 @@ function NotFound() {
   return (
     <>
       <Header />
-      <main className="not-found">
+      <main id="main-content" className="not-found" tabIndex={-1}>
         <h1>Page not found</h1>
         <p>There’s nothing at this address.</p>
         <p>

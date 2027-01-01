@@ -57,6 +57,26 @@ test('Previous goes from the first title to the last', () => {
   expect(heading()).toBe(titles[titles.length - 1].name);
 });
 
+test.each(['/', '/clips', '/awards', '/not-found'])(
+  '%s has a working skip-link target',
+  path => {
+    open(path);
+    const skipLink = screen.getByRole('link', {
+      name: 'Skip to main content',
+    });
+    const navigation = screen.getByRole('navigation', { name: 'Main' });
+    const main = screen.getByRole('main');
+
+    expect(skipLink.getAttribute('href')).toBe('#main-content');
+    expect(
+      skipLink.compareDocumentPosition(navigation) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(main.id).toBe('main-content');
+    expect(main.tabIndex).toBe(-1);
+  },
+);
+
 test('one step never moves a visible poster across the strip', () => {
   const count = titles.length;
   for (let index = 0; index < count; index++) {

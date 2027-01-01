@@ -92,7 +92,7 @@ export function ScreeningRoom({ room, showing }: Props) {
       <div className="stage" style={{ backgroundColor: now.color }}>
         <Backdrop titles={all} now={now} />
         <Header />
-        <main className="hero">
+        <main id="main-content" className="hero" tabIndex={-1}>
           <div className="controls">
             <Arrow
               label="Previous title"

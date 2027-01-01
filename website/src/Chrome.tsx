@@ -16,6 +16,9 @@ export function Header() {
 
   return (
     <header className="header">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <Link className="brand" href="/">
         <Logo />
         Luxferous Productions
