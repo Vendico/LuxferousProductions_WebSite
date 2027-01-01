@@ -13,7 +13,11 @@ export function GalleryPage({ gallery }: { gallery: Gallery }) {
       style={{ '--tint': gallery.color } as CSSProperties}
     >
       <Header />
-      <main className={gallery.upright ? 'gallery upright' : 'gallery'}>
+      <main
+        id="main-content"
+        className={gallery.upright ? 'gallery upright' : 'gallery'}
+        tabIndex={-1}
+      >
         <h1>{gallery.name}</h1>
         <p>{gallery.intro}</p>
         <ul>

@@ -55,7 +55,8 @@ h1 {
   text-wrap: balance;
 }
 
-h1:focus {
+h1:focus,
+main:focus {
   outline: none;
 }
 
@@ -99,6 +100,22 @@ h1:focus {
   flex-wrap: wrap;
   gap: 0 min(28px, 4.5vw);
   white-space: nowrap;
+}
+
+.header .skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: var(--gutter);
+  padding: 8px 16px;
+  background: #fff;
+  color: #0d0c0e;
+  font-weight: 700;
+  transform: translateY(calc(-100% - 8px));
+}
+
+.header .skip-link:focus {
+  transform: translateY(0);
 }
 
 .footer {
@@ -679,29 +696,11 @@ h1:focus {
   }
 }
 
-/* One line that slides sideways when the menu doesn't fit */
+/* Keep every navigation link visible on narrow screens */
 @media (max-width: 1000px) {
   .header nav {
-    position: relative;
-    flex-wrap: nowrap;
-    gap: 24px;
-    width: calc(100% + 2 * var(--gutter));
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 var(--gutter),
-      #000 calc(100% - 2 * var(--gutter)),
-      transparent
-    );
-  }
-
-  /* Browsers disagree on whether padding counts at the end of the line */
-  .header nav a:last-child {
-    margin-right: var(--gutter);
+    gap: 0 24px;
+    width: 100%;
   }
 }
 

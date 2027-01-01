@@ -9,7 +9,7 @@ export function Awards() {
   return (
     <>
       <Header />
-      <main className="awards">
+      <main id="main-content" className="awards" tabIndex={-1}>
         <h1>Awards</h1>
         <ul>
           {titles.map(title => {
