@@ -141,11 +141,11 @@ export function pageFiles(): Plugin {
           };
           html = index
             .replace(
-              /<title>.*<\\/title>/,
+              /<title>.*<\/title>/,
               () => `<title>${escapeHtml(title)}</title>`,
             )
             .replace(
-              /<link rel="canonical" href="[^"]*" \\/>/,
+              /<link rel="canonical" href="[^"]*" \/>/,
               `<link rel="canonical" href="${SITE_URL}${address === '/' ? '/' : address}" />`,
             )
             .replace(
@@ -184,7 +184,7 @@ export function pageFiles(): Plugin {
           );
           if (about) {
             html = html.replace(
-              /(name="description"\\s+content=)"[^"]*"/,
+              /(name="description"\s+content=)"[^"]*"/,
               (_, start) => `${start}"${escapeHtml(about)}"`,
             );
           }
@@ -212,19 +212,19 @@ export function pageFiles(): Plugin {
 
       const notFound = index
         .replace(
-          /<meta name="robots" content="[^"]*" \\/>/,
+          /<meta name="robots" content="[^"]*" \/>/,
           '<meta name="robots" content="noindex, follow" />',
         )
         .replace(
-          /<meta name="googlebot" content="[^"]*" \\/>/,
+          /<meta name="googlebot" content="[^"]*" \/>/,
           '<meta name="googlebot" content="noindex, follow" />',
         )
         .replace(
-          /<meta name="bingbot" content="[^"]*" \\/>/,
+          /<meta name="bingbot" content="[^"]*" \/>/,
           '<meta name="bingbot" content="noindex, follow" />',
         )
         .replace(
-          /<link rel="canonical" href="[^"]*" \\/>/,
+          /<link rel="canonical" href="[^"]*" \/>/,
           '',
         );
       write('404.html', notFound);
