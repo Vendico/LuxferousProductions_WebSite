@@ -471,6 +471,15 @@ test('the page tags follow the address', () => {
   expect(tag('twitter:image')).toBe(tag('og:image'));
 });
 
+test('search engines get real descriptions, not placeholders', () => {
+  const describe = (path: string) => metaOf(places.get(path)).tags.description;
+  expect(describe('/films')).toContain('King Toad');
+  expect(describe('/films/king-toad')).toContain('redemption');
+  for (const path of places.keys()) {
+    expect(describe(path)).not.toContain('to come');
+  }
+});
+
 test('other forms of an address share its main one', () => {
   for (const path of [
     '/films',

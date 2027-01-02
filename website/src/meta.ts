@@ -1,8 +1,29 @@
 import { addressOf, NOT_FOUND, places, type Place } from './pages';
 import { CARD, namedBy, SITE_NAME, SITE_URL } from './site';
+import { titles, TO_COME, type Title } from './titles';
 
 const DESCRIPTION =
   'The films, short film collections and web series of Luxferous Productions, including King Toad, Penny Man, Bury the Hatchet and Devil’s Circus.';
+
+const namesOf = (list: Title[]) => list.map(t => t.name).join(', ');
+
+/** What search engines show under a place's name. */
+function describe(place: Place) {
+  const { showing, gallery, room } = place;
+  if (showing) {
+    const { details, description, line } = showing;
+    const about = description === TO_COME ? line : (description ?? line);
+    return about ? `${details}. ${about}` : `${details} from ${SITE_NAME}.`;
+  }
+  if (gallery) return gallery.intro;
+  if (place === places.get('/')) return DESCRIPTION;
+  if (!room) {
+    const awarded = namesOf(titles.filter(t => t.award));
+    return `Awards, nominations and festival selections for titles from ${SITE_NAME}: ${awarded}.`;
+  }
+  const [shelf] = room.shelves;
+  return `${shelf.name} from ${SITE_NAME}: ${namesOf(shelf.titles)}.`;
+}
 
 /** The one address that search engines should list for a place. */
 export function mainAddress(place: Place) {
@@ -22,24 +43,31 @@ export const cardOf = (address: string) =>
  */
 export function metaOf(place?: Place) {
   const showing = place?.showing;
-  const about = showing
-    ? (showing.line ?? `${showing.details} from ${SITE_NAME}.`)
-    : place?.gallery?.intro;
+  const gallery = place?.gallery;
+  const description = place
+    ? describe(place)
+    : 'There’s nothing at this address.';
   const address = place && mainAddress(place);
   const url = address && SITE_URL + address;
 
   const title = place?.title ?? NOT_FOUND;
   const name = showing?.name ?? title;
-  const summary = place
-    ? (about ?? 'Films, shorts and web series.')
-    : 'There’s nothing at this address.';
+  /** A link preview has less room, so a title's big line says enough. */
+  const summary =
+    place === places.get('/')
+      ? 'Films, shorts and web series.'
+      : (showing?.line ?? description);
   const picture = address && SITE_URL + cardOf(address);
   const pictured =
     place &&
-    (showing ? `Poster for ${showing.name}` : `Posters from ${SITE_NAME}`);
+    (showing
+      ? `Poster for ${showing.name}`
+      : gallery
+        ? `Pictures from the videos on the ${gallery.name} page`
+        : `Posters from ${SITE_NAME}`);
 
   const tags: Record<string, string | undefined> = {
-    description: place ? (about ?? DESCRIPTION) : summary,
+    description,
     robots: place
       ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
       : 'noindex, follow',
@@ -58,7 +86,7 @@ export function metaOf(place?: Place) {
     'twitter:image': picture,
     'twitter:image:alt': pictured,
   };
-  return { title, name, summary, url, picture, tags };
+  return { title, name, description, url, picture, tags };
 }
 
 /** Makes the open page's title and tags match a place. */

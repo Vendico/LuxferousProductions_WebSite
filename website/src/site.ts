@@ -6,6 +6,7 @@
  */
 export const SITE_URL = 'https://vendico.github.io';
 export const SITE_NAME = 'Luxferous Productions';
+export const YOUTUBE = 'https://www.youtube.com/@LuxferousProductions';
 
 /** The size that Facebook and others show as a large picture. */
 export const CARD = { width: 1200, height: 630 };

@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { runnerImport, type Plugin } from 'vite';
 import type { metaOf } from './src/meta';
 import type { Place } from './src/pages';
-import { CARD, namedBy, SITE_NAME, SITE_URL } from './src/site.ts';
+import { CARD, namedBy, SITE_NAME, SITE_URL, YOUTUBE } from './src/site.ts';
 import type { Title } from './src/titles';
 
 type Meta = ReturnType<typeof metaOf>;
@@ -42,7 +42,7 @@ function addHead(index: string, { title, url, tags }: Meta, data?: object) {
 
 /** Describes the page to search engines, in the terms of schema.org. */
 function structuredData({ showing }: Place, meta: Meta) {
-  const { name, summary, url, picture } = meta;
+  const { name, description, url, picture } = meta;
   const publisher = { '@id': `${SITE_URL}/#organization` };
   return {
     '@context': 'https://schema.org',
@@ -52,7 +52,9 @@ function structuredData({ showing }: Place, meta: Meta) {
         ...publisher,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/lp.png`,
+        // Google wants at least 112 pixels each way, which lp.png isn't
+        logo: `${SITE_URL}/logo.png`,
+        sameAs: [YOUTUBE],
       },
       {
         '@type': 'WebSite',
@@ -68,9 +70,11 @@ function structuredData({ showing }: Place, meta: Meta) {
             ? 'TVSeries'
             : 'Movie',
         name,
-        description: summary,
+        description,
         url,
         image: picture,
+        // The same title on IMDb and elsewhere
+        sameAs: showing?.links?.map(link => link.url),
       },
     ],
   };
