@@ -128,16 +128,42 @@ async function drawCard(titles: Picture[]) {
  */
 export function pageFiles(): Plugin {
   let outDir: string;
+  /** Where the build put each picture in src/. */
+  const pictures = new Map<string, string>();
   return {
     name: 'page-files',
     apply: 'build',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
+    generateBundle(_, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type !== 'asset') continue;
+        for (const source of file.originalFileNames) {
+          pictures.set(source, file.fileName);
+        }
+      }
+    },
     async closeBundle() {
-      const { module } =
-        await runnerImport<typeof import('./src/meta')>('./src/meta.ts');
-      const { places, mainAddress, metaOf, cardOf } = module;
+      const { module } = await runnerImport<typeof import('./src/prerender')>(
+        './src/prerender.tsx',
+      );
+      const { places, mainAddress, metaOf, cardOf, renderAt } = module;
+      /** Fills in the page's content. The build gives pictures new addresses. */
+      const addBody = (html: string, path: string) => {
+        const body = renderAt(path).replace(
+          /\/(src\/[^"]+\.jpg)/g,
+          (_, source) => {
+            const built = pictures.get(source);
+            if (!built) throw new Error(`The build has no ${source}`);
+            return `/${built}`;
+          },
+        );
+        return html.replace(
+          '<div id="root"></div>',
+          () => `<div id="root">${body}</div>`,
+        );
+      };
       const index = readFileSync(resolve(outDir, 'index.html'), 'utf8');
       const write = (file: string, content: string | Buffer) => {
         const path = resolve(outDir, file);
@@ -146,7 +172,7 @@ export function pageFiles(): Plugin {
       };
 
       const home = places.get('/')!.room!.shelves.flatMap(s => s.titles);
-      /** The page for each place, by its main address. */
+      /** Each place's file, still without its content, by its main address. */
       const pages = new Map<string, string>();
       for (const [path, place] of places) {
         const { room, gallery, showing } = place;
@@ -170,13 +196,14 @@ export function pageFiles(): Plugin {
           pages.set(address, html);
         }
 
-        write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, html);
+        const page = addBody(html, path);
+        write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page);
         // A folder of titles must open too, if it's asked for before the file
         if (path !== '/' && room?.base === path) {
-          write(`${path.slice(1)}/index.html`, html);
+          write(`${path.slice(1)}/index.html`, page);
         }
       }
-      write('404.html', addHead(index, metaOf()));
+      write('404.html', addBody(addHead(index, metaOf()), '/404'));
 
       const urls = [...pages.keys()].map(
         address =>

@@ -1,4 +1,6 @@
 import {
+  createContext,
+  useContext,
   useEffect,
   useState,
   useSyncExternalStore,
@@ -16,7 +18,7 @@ function subscribe(onChange: () => void) {
 }
 
 /** The current address, without a trailing slash or .html. */
-function currentPath() {
+export function currentPath() {
   return (
     window.location.pathname
       .replace(/(\/index)?\.html$/, '')
@@ -24,8 +26,16 @@ function currentPath() {
   );
 }
 
+/** The address to draw during the build, where no page is open. */
+export const BuiltFor = createContext<string | undefined>(undefined);
+
 export function usePath() {
-  return useSyncExternalStore(subscribe, currentPath);
+  const builtFor = useContext(BuiltFor);
+  return useSyncExternalStore(
+    subscribe,
+    currentPath,
+    () => builtFor ?? currentPath(),
+  );
 }
 
 /** Changes the address without adding a step for the Back button. */

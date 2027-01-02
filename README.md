@@ -69,7 +69,10 @@ Their videos are in `src/galleries.ts`, each with a picture in
 ## Adding a page
 
 Add its address to `src/pages.ts` and show it from `src/App.tsx`. The build makes
-an HTML file for every address, because GitHub Pages only serves files.
+an HTML file for every address, because GitHub Pages only serves files. Each file
+already holds the page's text, for search engines and people without JavaScript,
+and the app takes over once it loads. So a page's first drawing can't depend on
+the browser, such as its window size or the time.
 
 ## Link previews and search engines
 
