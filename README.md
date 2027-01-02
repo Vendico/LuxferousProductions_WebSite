@@ -71,11 +71,16 @@ Their videos are in `src/galleries.ts`, each with a picture in
 Add its address to `src/pages.ts` and show it from `src/App.tsx`. The build makes
 an HTML file for every address, because GitHub Pages only serves files.
 
-## Link previews
+## Link previews and search engines
 
 The build also draws the picture that Facebook and others show when someone
 shares a link, into `build/previews/` (see `pageFiles.ts`). Previews need the
-site's full address, so change `SITE_URL` there when the domain changes.
+site's full address, so change `SITE_URL` in `src/site.ts` when the domain
+changes.
+
+Each page's title, description and other tags come from `src/meta.ts`. The build
+writes them into the page's file, along with `sitemap.xml`, and the app updates
+them as people move around the site.
 
 ## Publishing
 

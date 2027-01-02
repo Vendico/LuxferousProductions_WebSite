@@ -96,6 +96,9 @@ export const slugOf = ({ name }: Title) =>
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-');
 
+/** Stands in for a missing description. Search engines don't get it. */
+export const TO_COME = 'Description to come.';
+
 /** In filmstrip order. */
 export const titles: Title[] = [
   {
@@ -376,7 +379,7 @@ export const titles: Title[] = [
   {
     name: 'Barbarians',
     details: 'Web series',
-    description: 'Description to come.',
+    description: TO_COME,
     videos: [
       { label: 'Watch “Something Wicked”', id: 'sw4RMTMlSAw' },
     ],

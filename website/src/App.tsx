@@ -2,18 +2,18 @@ import { useEffect } from 'react';
 import { Awards } from './Awards';
 import { Footer, Header } from './Chrome';
 import { GalleryPage } from './GalleryPage';
+import { showMeta } from './meta';
 import { Link, useArrivals, usePath } from './navigation';
-import { NOT_FOUND, places, summaryOf, type Place } from './pages';
+import { places, summaryOf, type Place } from './pages';
 import { ScreeningRoom } from './ScreeningRoom';
 
 export function App() {
   const place = places.get(usePath());
-  const title = place?.title ?? NOT_FOUND;
 
   const opened = places.get(useArrivals() ?? '');
   useEffect(() => {
-    document.title = title;
-  }, [title]);
+    showMeta(place);
+  }, [place]);
 
   return (
     <>

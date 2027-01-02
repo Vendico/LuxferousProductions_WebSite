@@ -1,3 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
+# The build adds the sitemap's address
 User-agent: *
-Disallow:
+Allow: /

@@ -1,4 +1,5 @@
 import { clips, music, vintage, type Gallery } from './galleries';
+import { SITE_NAME as SITE } from './site';
 import { slugOf, titles, type Title } from './titles';
 
 export interface Shelf {
@@ -20,7 +21,6 @@ interface Page {
   gallery?: Gallery;
 }
 
-const SITE = 'Luxferous Productions';
 export const NOT_FOUND = `Page not found - ${SITE}`;
 
 const films: Shelf = { name: 'Films', titles: titles.filter(t => !t.kind) };
