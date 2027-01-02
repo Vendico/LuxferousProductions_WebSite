@@ -13,6 +13,7 @@ import { slotOf } from './Filmstrip';
 import { metaOf } from './meta';
 import { addressOf, places } from './pages';
 import { clips, music, vintage } from './galleries';
+import { renderAt } from './prerender';
 import { titles } from './titles';
 
 const open = (path: string) => {
@@ -477,6 +478,24 @@ test('search engines get real descriptions, not placeholders', () => {
   expect(describe('/films/king-toad')).toContain('redemption');
   for (const path of places.keys()) {
     expect(describe(path)).not.toContain('to come');
+  }
+});
+
+test('the app takes over the page that the build drew', () => {
+  const complain = vi.spyOn(console, 'error');
+  for (const path of places.keys()) {
+    window.history.replaceState(null, '', path);
+    const container = document.createElement('div');
+    container.innerHTML = renderAt(path);
+    document.body.append(container);
+    const drawn = container.querySelector('h1');
+    expect(drawn?.textContent).toBeTruthy();
+    render(<App />, { container, hydrate: true });
+    // React complains about any difference, or draws the page again
+    expect(container.querySelector('h1')).toBe(drawn);
+    expect(complain).not.toHaveBeenCalled();
+    cleanup();
+    container.remove();
   }
 });
 
