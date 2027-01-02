@@ -18,6 +18,20 @@ const CARD_POSTERS = 4;
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+const replaceMeta = (
+  html: string,
+  attribute: 'name' | 'property',
+  key: string,
+  content: string,
+) =>
+  html.replace(
+    new RegExp(
+      `<meta\\s+${attribute}="${key}"\\s+content="[^"]*"\\s*/>`,
+      'i',
+    ),
+    `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`,
+  );
+
 /** Up to four titles, spread evenly over the list. */
 const pick = (titles: Picture[]) => {
   const count = Math.min(CARD_POSTERS, titles.length);
@@ -77,6 +91,7 @@ export function pageFiles(): Plugin {
         await runnerImport<typeof import('./src/pages')>('./src/pages.ts');
       const { places, addressOf } = module;
       const index = readFileSync(resolve(outDir, 'index.html'), 'utf8');
+      const sitemapAddresses = new Set<string>();
       const write = (file: string, content: string | Buffer) => {
         const path = resolve(outDir, file);
         mkdirSync(dirname(path), { recursive: true });
@@ -116,7 +131,7 @@ export function pageFiles(): Plugin {
             'og:site_name': 'Luxferous Productions',
             'og:title': showing?.name ?? title,
             'og:description': about ?? 'Films, shorts and web series.',
-            'og:url': SITE_URL + address,
+            'og:url': SITE_URL + (address === '/' ? '/' : address),
             'og:image': SITE_URL + card,
             'og:image:width': `${CARD.width}`,
             'og:image:height': `${CARD.height}`,
@@ -126,27 +141,55 @@ export function pageFiles(): Plugin {
           };
           html = index
             .replace(
-              /<title>.*<\/title>/,
+              /<title>.*<\\/title>/,
               () => `<title>${escapeHtml(title)}</title>`,
+            )
+            .replace(
+              /<link rel="canonical" href="[^"]*" \\/>/,
+              `<link rel="canonical" href="${SITE_URL}${address === '/' ? '/' : address}" />`,
             )
             .replace(
               '</head>',
               () =>
-                Object.entries(tags)
-                  .map(
-                    ([name, value]) =>
-                      `  <meta property="${name}" content="${escapeHtml(value)}" />\n  `,
-                  )
-                  .join('') +
-                '  <meta name="twitter:card" content="summary_large_image" />\n  </head>',
+                `  <script type="application/ld+json">${JSON.stringify({
+                  '@context': 'https://schema.org',
+                  '@type': showing ? 'Movie' : 'WebPage',
+                  name: showing?.name ?? title,
+                  description: about ?? 'Films, shorts and web series.',
+                  url: SITE_URL + (address === '/' ? '/' : address),
+                  ...(showing ? { image: SITE_URL + card } : {}),
+                })}</script>\n  </head>`,
             );
+          for (const [name, value] of Object.entries(tags)) {
+            html = replaceMeta(html, 'property', name, value);
+          }
+          html = replaceMeta(
+            html,
+            'name',
+            'twitter:title',
+            showing?.name ?? title,
+          );
+          html = replaceMeta(
+            html,
+            'name',
+            'twitter:description',
+            about ?? 'Films, shorts and web series.',
+          );
+          html = replaceMeta(html, 'name', 'twitter:image', SITE_URL + card);
+          html = replaceMeta(
+            html,
+            'name',
+            'twitter:image:alt',
+            showing ? `Poster for ${showing.name}` : 'Posters from Luxferous Productions',
+          );
           if (about) {
             html = html.replace(
-              /(name="description"\s+content=)"[^"]*"/,
+              /(name="description"\\s+content=)"[^"]*"/,
               (_, start) => `${start}"${escapeHtml(about)}"`,
             );
           }
           pages.set(address, html);
+          sitemapAddresses.add(address);
         }
 
         write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, html);
@@ -155,7 +198,36 @@ export function pageFiles(): Plugin {
           write(`${path.slice(1)}/index.html`, html);
         }
       }
-      write('404.html', index);
+      const urls = [...sitemapAddresses]
+        .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)))
+        .map(
+          address =>
+            `  <url>\n    <loc>${escapeHtml(SITE_URL + (address === '/' ? '/' : address))}</loc>\n  </url>`,
+        )
+        .join('\n');
+      write(
+        'sitemap.xml',
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      );
+
+      const notFound = index
+        .replace(
+          /<meta name="robots" content="[^"]*" \\/>/,
+          '<meta name="robots" content="noindex, follow" />',
+        )
+        .replace(
+          /<meta name="googlebot" content="[^"]*" \\/>/,
+          '<meta name="googlebot" content="noindex, follow" />',
+        )
+        .replace(
+          /<meta name="bingbot" content="[^"]*" \\/>/,
+          '<meta name="bingbot" content="noindex, follow" />',
+        )
+        .replace(
+          /<link rel="canonical" href="[^"]*" \\/>/,
+          '',
+        );
+      write('404.html', notFound);
     },
   };
 }
