@@ -52,7 +52,7 @@ function structuredData({ showing }: Place, meta: Meta) {
         ...publisher,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        // Google wants at least 112 pixels each way, which lp.png isn't
+        // Google wants at least 112 pixels each way
         logo: `${SITE_URL}/logo.png`,
         sameAs: [YOUTUBE],
       },
