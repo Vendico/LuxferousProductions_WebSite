@@ -1,5 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
+# The build adds the sitemap's address
 User-agent: *
 Allow: /
-
-Sitemap: https://vendico.github.io/sitemap.xml

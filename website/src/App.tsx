@@ -2,19 +2,18 @@ import { useEffect } from 'react';
 import { Awards } from './Awards';
 import { Footer, Header } from './Chrome';
 import { GalleryPage } from './GalleryPage';
+import { showMeta } from './meta';
 import { Link, useArrivals, usePath } from './navigation';
-import { NOT_FOUND, places, summaryOf, addressOf, type Place } from './pages';
+import { places, summaryOf, type Place } from './pages';
 import { ScreeningRoom } from './ScreeningRoom';
 
 export function App() {
   const place = places.get(usePath());
-  const title = place?.title ?? NOT_FOUND;
 
   const opened = places.get(useArrivals() ?? '');
   useEffect(() => {
-    document.title = title;
-    setPageMeta(place);
-  }, [title, place]);
+    showMeta(place);
+  }, [place]);
 
   return (
     <>
@@ -27,53 +26,6 @@ export function App() {
       </p>
     </>
   );
-}
-
-function setMeta(attribute: 'name' | 'property', key: string, content: string) {
-  let meta = document.head.querySelector<HTMLMetaElement>(
-    `meta[${attribute}="${key}"]`,
-  );
-  if (!meta) {
-    meta = document.createElement('meta');
-    meta.setAttribute(attribute, key);
-    document.head.appendChild(meta);
-  }
-  meta.content = content;
-}
-
-function setPageMeta(place?: Place) {
-  const showing = place?.showing;
-  const about =
-    showing?.line ??
-    showing?.details ??
-    place?.gallery?.intro ??
-    (place ? 'Films, shorts and web series.' : 'Page not found.');
-
-  setMeta('name', 'description', about);
-  setMeta('property', 'og:title', showing?.name ?? place?.title ?? 'Page not found');
-  setMeta('property', 'og:description', about);
-  setMeta('name', 'twitter:title', showing?.name ?? place?.title ?? 'Page not found');
-  setMeta('name', 'twitter:description', about);
-
-  let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.appendChild(robots);
-  }
-  robots.content = place
-    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-    : 'noindex, follow';
-
-  const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (canonical) {
-    const path = showing
-      ? addressOf(showing)
-      : place?.room?.base === '/titles'
-        ? '/'
-        : window.location.pathname;
-    canonical.href = `https://vendico.github.io${path}`;
-  }
 }
 
 function Page({ place }: { place?: Place }) {

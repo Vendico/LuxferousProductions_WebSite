@@ -2,15 +2,15 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import sharp from 'sharp';
 import { runnerImport, type Plugin } from 'vite';
+import type { metaOf } from './src/meta';
+import type { Place } from './src/pages';
+import { CARD, namedBy, SITE_NAME, SITE_URL } from './src/site.ts';
 import type { Title } from './src/titles';
+
+type Meta = ReturnType<typeof metaOf>;
 
 type Picture = Pick<Title, 'poster' | 'shape'>;
 
-/** Link previews need full addresses. Change this when the domain changes. */
-const SITE_URL = 'https://vendico.github.io';
-
-/** The size that Facebook and others show as a large picture. */
-const CARD = { width: 1200, height: 630 };
 const CARD_MARGIN = 30;
 const CARD_GAP = 24;
 const CARD_POSTERS = 4;
@@ -18,19 +18,63 @@ const CARD_POSTERS = 4;
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const replaceMeta = (
-  html: string,
-  attribute: 'name' | 'property',
-  key: string,
-  content: string,
-) =>
-  html.replace(
-    new RegExp(
-      `<meta\\s+${attribute}="${key}"\\s+content="[^"]*"\\s*/>`,
-      'i',
-    ),
-    `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`,
+/** Puts everything in the head that depends on the page. */
+function addHead(index: string, { title, url, tags }: Meta, data?: object) {
+  const lines = [`<title>${escapeHtml(title)}</title>`];
+  for (const [tag, content] of Object.entries(tags)) {
+    if (!content) continue;
+    lines.push(
+      `<meta ${namedBy(tag)}="${tag}" content="${escapeHtml(content)}" />`,
+    );
+  }
+  if (url) lines.push(`<link rel="canonical" href="${escapeHtml(url)}" />`);
+  if (data) {
+    // "<" could end the script early
+    const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+    lines.push(`<script type="application/ld+json">${json}</script>`);
+  }
+  // A function, because "$" has a meaning in replacement text
+  return index.replace(
+    '</head>',
+    () => `${lines.map(line => `  ${line}\n  `).join('')}</head>`,
   );
+}
+
+/** Describes the page to search engines, in the terms of schema.org. */
+function structuredData({ showing }: Place, meta: Meta) {
+  const { name, summary, url, picture } = meta;
+  const publisher = { '@id': `${SITE_URL}/#organization` };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        ...publisher,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/lp.png`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        publisher,
+      },
+      {
+        '@type': !showing
+          ? 'WebPage'
+          : showing.kind === 'series'
+            ? 'TVSeries'
+            : 'Movie',
+        name,
+        description: summary,
+        url,
+        image: picture,
+      },
+    ],
+  };
+}
 
 /** Up to four titles, spread evenly over the list. */
 const pick = (titles: Picture[]) => {
@@ -88,10 +132,9 @@ export function pageFiles(): Plugin {
     },
     async closeBundle() {
       const { module } =
-        await runnerImport<typeof import('./src/pages')>('./src/pages.ts');
-      const { places, addressOf } = module;
+        await runnerImport<typeof import('./src/meta')>('./src/meta.ts');
+      const { places, mainAddress, metaOf, cardOf } = module;
       const index = readFileSync(resolve(outDir, 'index.html'), 'utf8');
-      const sitemapAddresses = new Set<string>();
       const write = (file: string, content: string | Buffer) => {
         const path = resolve(outDir, file);
         mkdirSync(dirname(path), { recursive: true });
@@ -102,94 +145,25 @@ export function pageFiles(): Plugin {
       /** The page for each place, by its main address. */
       const pages = new Map<string, string>();
       for (const [path, place] of places) {
-        const { title, room, gallery, showing } = place;
-        // The home page is also at /filmography, and a film also at /titles/…
-        const address = showing
-          ? addressOf(showing)
-          : [...places.keys()].find(p => places.get(p) === place)!;
+        const { room, gallery, showing } = place;
+        const address = mainAddress(place);
 
         let html = pages.get(address);
         if (!html) {
-          const card = `/previews/${address.slice(1).replaceAll('/', '-') || 'home'}.jpg`;
           const onPage = room
             ? room.shelves.flatMap(s => s.titles)
             : (gallery?.clips.map(c => ({
                 poster: c.still,
                 shape: gallery.upright ? 9 / 16 : 16 / 9,
-              })) ??
-              home.filter(t => t.award));
+              })) ?? home.filter(t => t.award));
           write(
-            card.slice(1),
+            cardOf(address).slice(1),
             await drawCard(showing ? [showing] : pick(onPage)),
           );
 
-          const about = showing
-            ? (showing.line ?? `${showing.details} from Luxferous Productions.`)
-            : gallery?.intro;
-          const tags = {
-            'og:type': 'website',
-            'og:site_name': 'Luxferous Productions',
-            'og:title': showing?.name ?? title,
-            'og:description': about ?? 'Films, shorts and web series.',
-            'og:url': SITE_URL + (address === '/' ? '/' : address),
-            'og:image': SITE_URL + card,
-            'og:image:width': `${CARD.width}`,
-            'og:image:height': `${CARD.height}`,
-            'og:image:alt': showing
-              ? `Poster for ${showing.name}`
-              : 'Posters from Luxferous Productions',
-          };
-          html = index
-            .replace(
-              /<title>.*<\/title>/,
-              () => `<title>${escapeHtml(title)}</title>`,
-            )
-            .replace(
-              /<link rel="canonical" href="[^"]*" \/>/,
-              `<link rel="canonical" href="${SITE_URL}${address === '/' ? '/' : address}" />`,
-            )
-            .replace(
-              '</head>',
-              () =>
-                `  <script type="application/ld+json">${JSON.stringify({
-                  '@context': 'https://schema.org',
-                  '@type': showing ? 'Movie' : 'WebPage',
-                  name: showing?.name ?? title,
-                  description: about ?? 'Films, shorts and web series.',
-                  url: SITE_URL + (address === '/' ? '/' : address),
-                  ...(showing ? { image: SITE_URL + card } : {}),
-                })}</script>\n  </head>`,
-            );
-          for (const [name, value] of Object.entries(tags)) {
-            html = replaceMeta(html, 'property', name, value);
-          }
-          html = replaceMeta(
-            html,
-            'name',
-            'twitter:title',
-            showing?.name ?? title,
-          );
-          html = replaceMeta(
-            html,
-            'name',
-            'twitter:description',
-            about ?? 'Films, shorts and web series.',
-          );
-          html = replaceMeta(html, 'name', 'twitter:image', SITE_URL + card);
-          html = replaceMeta(
-            html,
-            'name',
-            'twitter:image:alt',
-            showing ? `Poster for ${showing.name}` : 'Posters from Luxferous Productions',
-          );
-          if (about) {
-            html = html.replace(
-              /(name="description"\s+content=)"[^"]*"/,
-              (_, start) => `${start}"${escapeHtml(about)}"`,
-            );
-          }
+          const meta = metaOf(place);
+          html = addHead(index, meta, structuredData(place, meta));
           pages.set(address, html);
-          sitemapAddresses.add(address);
         }
 
         write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, html);
@@ -198,36 +172,20 @@ export function pageFiles(): Plugin {
           write(`${path.slice(1)}/index.html`, html);
         }
       }
-      const urls = [...sitemapAddresses]
-        .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)))
-        .map(
-          address =>
-            `  <url>\n    <loc>${escapeHtml(SITE_URL + (address === '/' ? '/' : address))}</loc>\n  </url>`,
-        )
-        .join('\n');
+      write('404.html', addHead(index, metaOf()));
+
+      const urls = [...pages.keys()].map(
+        address =>
+          `  <url><loc>${escapeHtml(SITE_URL + address)}</loc></url>\n`,
+      );
       write(
         'sitemap.xml',
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          `${urls.join('')}</urlset>\n`,
       );
-
-      const notFound = index
-        .replace(
-          /<meta name="robots" content="[^"]*" \/>/,
-          '<meta name="robots" content="noindex, follow" />',
-        )
-        .replace(
-          /<meta name="googlebot" content="[^"]*" \/>/,
-          '<meta name="googlebot" content="noindex, follow" />',
-        )
-        .replace(
-          /<meta name="bingbot" content="[^"]*" \/>/,
-          '<meta name="bingbot" content="noindex, follow" />',
-        )
-        .replace(
-          /<link rel="canonical" href="[^"]*" \/>/,
-          '',
-        );
-      write('404.html', notFound);
+      const robots = readFileSync(resolve(outDir, 'robots.txt'), 'utf8');
+      write('robots.txt', `${robots}\nSitemap: ${SITE_URL}/sitemap.xml\n`);
     },
   };
 }

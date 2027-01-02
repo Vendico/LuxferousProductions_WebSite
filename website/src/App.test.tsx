@@ -10,7 +10,8 @@ import {
 import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { App } from './App';
 import { slotOf } from './Filmstrip';
-import { addressOf } from './pages';
+import { metaOf } from './meta';
+import { addressOf, places } from './pages';
 import { clips, music, vintage } from './galleries';
 import { titles } from './titles';
 
@@ -444,6 +445,60 @@ test('the Awards page lists every title that has an award', () => {
 test('an unknown address says so', () => {
   open('/nope');
   expect(heading()).toBe('Page not found');
+});
+
+const tag = (name: string) =>
+  document.head
+    .querySelector(`meta[name="${name}"], meta[property="${name}"]`)
+    ?.getAttribute('content');
+const canonical = () =>
+  document.head.querySelector('link[rel="canonical"]')?.getAttribute('href');
+const SITE = 'https://vendico.github.io';
+
+test('the page tags follow the address', () => {
+  open('/');
+  expect(tag('description')).toContain('King Toad');
+  expect(canonical()).toBe(`${SITE}/`);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Next title' }));
+  // The home page has its own address for each film, but search engines
+  // should list only the main one
+  expect(window.location.pathname).toBe('/titles/penny-man');
+  expect(canonical()).toBe(`${SITE}/films/penny-man`);
+  expect(tag('og:url')).toBe(`${SITE}/films/penny-man`);
+  expect(tag('og:title')).toBe('Penny Man');
+  expect(tag('og:image')).toBe(`${SITE}/previews/films-penny-man.jpg`);
+  expect(tag('twitter:image')).toBe(tag('og:image'));
+});
+
+test('other forms of an address share its main one', () => {
+  for (const path of [
+    '/films',
+    '/films/',
+    '/films.html',
+    '/films/index.html',
+  ]) {
+    open(path);
+    expect(canonical()).toBe(`${SITE}/films`);
+    cleanup();
+  }
+});
+
+test('search engines skip unknown addresses, but not the next page', () => {
+  open('/nope');
+  expect(tag('robots')).toContain('noindex');
+  expect(canonical()).toBeUndefined();
+  expect(tag('og:url')).toBeUndefined();
+  fireEvent.click(screen.getByRole('link', { name: 'See all the titles' }));
+  expect(tag('robots')).not.toContain('noindex');
+  expect(canonical()).toBe(`${SITE}/`);
+});
+
+test('every main address is itself a page', () => {
+  for (const place of places.values()) {
+    const { url } = metaOf(place);
+    expect(metaOf(places.get(url!.replace(SITE, ''))).url).toBe(url);
+  }
 });
 
 test('only the scenes on either side of the current one are loaded', () => {
